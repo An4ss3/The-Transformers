@@ -1,0 +1,1 @@
+"""BlindJudge decision interface."""

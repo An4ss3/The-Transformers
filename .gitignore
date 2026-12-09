@@ -11,3 +11,52 @@ participants-github.csv
 invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx
 participants-email-list*.txt
+
+# --- The Transformers (M1) additions; official rules above are unchanged ---
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches and build artifacts
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Test, coverage and lint caches
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.ruff_cache/
+.mypy_cache/
+
+# Local secrets (in addition to .env rules above)
+*.pem
+*.key
+kaggle.json
+
+# Local runtime artifacts. JSONL is NOT ignored globally: synthetic fixtures and safe
+# evaluation results may be versioned. Only runtime logs and temporary outputs are excluded.
+runs/
+traces/
+logs/
+tmp/
+*.runtime.jsonl
+*.tmp.jsonl
+results/runs/
+results/tmp/
+
+# Downloaded AI models
+models/
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+*.pth
+*.ckpt
+
+# Downloaded VehiDE files (keep the official README tracked)
+data/vehide/*
+!data/vehide/README.md
