@@ -5,6 +5,7 @@
   "mode": "mock",
   "simulated": false,
   "live_inference": false,
+  "live_no_call_needed": false,
   "notice": null,
   "claim_id": "CLM-SYN-004",
   "source_file": "data/synthetic-dataset/claims.json",

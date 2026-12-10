@@ -22,7 +22,7 @@ def render_audit(run: AnalysisRun) -> None:
     cols[3].metric("External requests", run.execution.external_requests)
     e = run.execution
     if e.live_unavailable_reason:
-        st.warning(e.live_unavailable_reason)
+        st.warning(style.markdown_text(e.live_unavailable_reason))
     if e.attempt_budget is not None:
         st.caption(
             f"Attempt budget {e.attempt_budget}; used {e.attempts_used}; "
@@ -100,7 +100,7 @@ def render_audit(run: AnalysisRun) -> None:
                 run, state.coordinator().contract, config
             )
         except ActionError as exc:
-            st.error(str(exc))
+            st.error(style.markdown_text(exc))
     report = state.per_run("replay").get(run.run_id)
     if report is not None:
         if report.kind == "identical_replay" and report.identical:
@@ -114,7 +114,7 @@ def render_audit(run: AnalysisRun) -> None:
 
 def render_exports(run: AnalysisRun) -> None:
     st.caption(
-        "File names carry the provenance marker (DETERMINISTIC, SIMULATED, LIVE, LIVE-DEGRADED). "
+        "File names carry the provenance marker shown for the run. "
         "The official decision file is produced only for an L3-validated run; otherwise a "
         "diagnostic file explains why there is no decision."
     )
@@ -141,7 +141,7 @@ def render_exports(run: AnalysisRun) -> None:
     try:
         store = exports.evidence_store_output(run)
     except exports.ExportError as exc:
-        st.error(f"EvidenceStore export unavailable: {exc}")
+        st.error(f"EvidenceStore export unavailable: {style.markdown_text(exc)}")
     else:
         st.download_button(
             "Official EvidenceStore (validated against contracts/evidence-store.schema.json)",

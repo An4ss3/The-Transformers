@@ -35,6 +35,7 @@ module-root = "src"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["acceptance: release acceptance checks for M5"]
 addopts = "-ra --strict-markers --strict-config"
 xfail_strict = true
 filterwarnings = ["error"]

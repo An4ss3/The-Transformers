@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 import streamlit as st
@@ -47,6 +48,7 @@ MARKER = {
     "SIMULATED": ("SIMULATED evidence", "violet"),
     "LIVE": ("Live Gemini inference (all calls succeeded)", "green"),
     "LIVE-PARTIAL": ("Live Gemini: some calls failed or images not analysed", "orange"),
+    "LIVE-NO-CALL": ("Live requested: no model inference needed", "blue"),
     "LIVE-DEGRADED": ("Live requested: no successful model call", "orange"),
 }
 RELATION_STYLE = {
@@ -64,6 +66,11 @@ def inject_css() -> None:
 def badge(mapping: dict[str, tuple[str, str]], value: str | None, default: str = "n/a") -> None:
     label, color = mapping.get(value or "", (value or default, "gray"))
     st.badge(label, color=color)  # type: ignore[arg-type]
+
+
+def markdown_text(value: object) -> str:
+    """Render a dynamic value literally inside a Markdown component."""
+    return re.sub(r"([\\\x60*_\[\]{}()<>!#+|~])", r"\\\1", str(value))
 
 
 def fmt_amount(value: Any, currency: str | None = "EUR") -> str:

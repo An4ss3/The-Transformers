@@ -84,6 +84,9 @@ def test_saved_live_handoffs_reevaluate_offline_without_calls(
     assert len(made[0].calls) == calls  # no new provider call
     assert again["reevaluated_from_handoffs"] is True
     assert again["new_external_requests"] == 0
+    syn004 = next(row for row in again["rows"] if row["claim_id"] == "CLM-SYN-004")
+    assert syn004["marker"] == "LIVE-NO-CALL"
+    assert syn004["image_evidence_source"] == "no live inference"
     before = {r["claim_id"]: (r["coverage"], r["route"], r["fraud_score"]) for r in report["rows"]}
     after = {r["claim_id"]: (r["coverage"], r["route"], r["fraud_score"]) for r in again["rows"]}
     assert before == after

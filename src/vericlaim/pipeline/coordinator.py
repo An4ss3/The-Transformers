@@ -317,14 +317,7 @@ class Coordinator:
         provider, info, unavailable = self._provider(ctx, mode, loader, max_attempts, live_session)
         attempts_before = provider.used_attempts if isinstance(provider, BudgetedProvider) else 0
         refused_before = provider.refused_calls if isinstance(provider, BudgetedProvider) else 0
-        stages.append(
-            StageTiming(
-                stage="provider_setup",
-                status="unavailable" if unavailable else "ok",
-                duration_ms=_ms(t),
-                detail=unavailable or (info.provider or "no AI provider (deterministic)"),
-            )
-        )
+        provider_setup_ms = _ms(t)
 
         t = time.perf_counter()
         handoff = extract_claim(
@@ -336,6 +329,19 @@ class Coordinator:
         )
         extraction_ms = _ms(t)
         info = _with_usage(info, handoff, provider, attempts_before, refused_before)
+        provider_status = "unavailable" if unavailable else "ok"
+        provider_detail = unavailable or (info.provider or "no AI provider (deterministic)")
+        if handoff.live_no_call_needed:
+            provider_status = "skipped"
+            provider_detail = "no provider inference needed"
+        stages.append(
+            StageTiming(
+                stage="provider_setup",
+                status=provider_status,
+                duration_ms=provider_setup_ms,
+                detail=provider_detail,
+            )
+        )
         stages.append(
             StageTiming(
                 stage="extraction",
@@ -674,7 +680,9 @@ def _with_usage(
         )
         calls_ok = all(c.outcome == "success" for c in handoff.provider_calls)
         update["live_complete"] = handoff.live_inference and vision_ok and calls_ok
-    if handoff.mode is ExtractionMode.LIVE and not handoff.live_inference:
+    if handoff.live_no_call_needed:
+        update["live_unavailable_reason"] = None
+    elif handoff.mode is ExtractionMode.LIVE and not handoff.live_inference:
         update["live_unavailable_reason"] = info.live_unavailable_reason or (
             "no successful live provider call (see provider errors)"
         )

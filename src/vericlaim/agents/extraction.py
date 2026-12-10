@@ -75,6 +75,8 @@ class ExtractionHandoff(ContractModel):
     """True when any AI-derived evidence comes from a mock provider."""
     live_inference: bool
     """True only when at least one genuine (non-simulated) provider call succeeded."""
+    live_no_call_needed: bool = False
+    """Live extraction completed without needing provider inference."""
     notice: NonEmptyStr | None = None
     claim_id: Identifier
     source_file: NonEmptyStr
@@ -211,6 +213,12 @@ def extract_claim(
         mode=mode,
         simulated=simulated,
         live_inference=any(not c.simulated and c.outcome == "success" for c in calls),
+        live_no_call_needed=(
+            mode is ExtractionMode.LIVE
+            and not errors
+            and not calls
+            and not any(run.inference_needed for run in runs)
+        ),
         notice=SIMULATED_NOTICE if simulated else None,
         claim_id=claim.claim_id,
         source_file=context.source_file,

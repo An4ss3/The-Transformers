@@ -26,7 +26,7 @@ def render(run: AnalysisRun) -> None:
     top = st.columns([3, 2])
     with top[0]:
         st.subheader(f"Claim {run.claim_id}")
-        st.caption(f"Run {run.run_id} - source {run.claim_source}")
+        st.caption(f"Run {run.run_id} - source {style.markdown_text(run.claim_source)}")
     with top[1]:
         style.badge(style.MARKER, run.marker)
         if run.simulated:
@@ -99,21 +99,22 @@ def render(run: AnalysisRun) -> None:
         st.info("The fraud assessment is incomplete, so the risk is unknown (not low).")
 
     st.markdown("#### Explanation")
-    st.write(d.explanation)
+    st.text(d.explanation)
     st.markdown("#### Reasoning and cited evidence")
     by_id = {e.evidence_id: e for e in views.evidences(run)}
     for item in d.reasoning:
-        with st.expander(f"{item.rule_id}: {item.statement[:110]}"):
-            st.write(item.statement)
+        with st.expander(f"{item.rule_id}: {style.markdown_text(item.statement[:110])}"):
+            st.text(item.statement)
             for eid in item.evidence_ids:
                 e = by_id.get(eid)
                 if e is None:
                     st.error(f"{eid}: not in the EvidenceStore")
                     continue
                 st.markdown(
-                    f"- `{eid}` ({e.source_type.value}) - {e.source_ref or 'no source ref'}"
+                    f"- `{eid}` ({e.source_type.value}) - "
+                    f"{style.markdown_text(e.source_ref or 'no source ref')}"
                 )
-                st.caption(e.claim)
+                st.caption(style.markdown_text(e.claim))
     _validation(run)
     _modalities(run)
     metrics = st.columns(4)
@@ -127,7 +128,10 @@ def render(run: AnalysisRun) -> None:
     if run.missing_evidence:
         with st.expander(f"Missing or unobserved information ({len(run.missing_evidence)})"):
             for m in run.missing_evidence:
-                st.markdown(f"- {m.description}" + (f" (rule {m.rule_id})" if m.rule_id else ""))
+                st.markdown(
+                    f"- {style.markdown_text(m.description)}"
+                    + (f" (rule {m.rule_id})" if m.rule_id else "")
+                )
 
 
 def _validation(run: AnalysisRun) -> None:
@@ -157,11 +161,14 @@ def _no_decision(run: AnalysisRun) -> None:
         st.markdown("#### Rejected candidate (diagnostic only)")
         _validation(run)
         for i in r.validation.issues if r.validation else ():
-            st.markdown(f"- **{i.level.value}** `{i.code.value}` at `{i.path}`: {i.message}")
+            st.markdown(
+                f"- **{i.level.value}** `{i.code.value}` at {style.markdown_text(i.path)}: "
+                f"{style.markdown_text(i.message)}"
+            )
     if run.errors:
         st.markdown("#### Errors")
         for e in run.errors:
-            st.markdown(f"- `{e.code.value}` ({e.component}): {e.message}")
+            st.markdown(f"- `{e.code.value}` ({e.component}): {style.markdown_text(e.message)}")
 
 
 def _modalities(run: AnalysisRun) -> None:
@@ -183,7 +190,7 @@ def _modalities(run: AnalysisRun) -> None:
             state = "not observed"
         col.metric(label, state, help=f"agent {m.agent}: {m.status}, {m.evidence_count} evidence")
         if m.skip_reason:
-            col.caption(m.skip_reason)
+            col.caption(style.markdown_text(m.skip_reason))
     agent_errors = list(run.handoff.store.agent_failures) if run.handoff else []
     for e in agent_errors:
-        st.caption(f"{e.code.value}: {e.message}")
+        st.caption(f"{e.code.value}: {style.markdown_text(e.message)}")

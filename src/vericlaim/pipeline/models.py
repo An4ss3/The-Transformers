@@ -201,6 +201,8 @@ class AnalysisRun(ContractModel):
         if self.execution.live_inference:
             return "LIVE" if self.execution.live_complete else "LIVE-PARTIAL"
         if self.execution.requested_mode is RunMode.LIVE:
+            if self.handoff and self.handoff.live_no_call_needed:
+                return "LIVE-NO-CALL"
             return "LIVE-DEGRADED"
         return "DETERMINISTIC"
 

@@ -51,7 +51,8 @@ app/main.py (Streamlit)    vericlaim.api.main (FastAPI)    scripts/m4_e2e.py (CL
   parsing leaves fields missing. Without a key and model the run degrades to deterministic
   extraction and records the reason (marker `LIVE-DEGRADED`); it never uses mock evidence.
   A run where some live calls succeeded and others failed (or some images were not
-  analysed) is marked `LIVE-PARTIAL`; only `LIVE` means every call succeeded. The
+  analysed) is marked `LIVE-PARTIAL`. `LIVE-NO-CALL` means extraction completed without
+  needing model inference. `LIVE` means every call succeeded. The
   benchmark CLI shares one provider and one global attempt budget across all claims
   (`Coordinator.live_session`); see `M4_HANDOFF.md`.
 - The provider is created only inside `analyze`, which runs only on an explicit request

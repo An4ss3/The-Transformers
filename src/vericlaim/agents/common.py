@@ -42,6 +42,7 @@ class AgentRun:
     result: AgentResult
     gaps: tuple[IngestionGap, ...] = ()
     provider_calls: tuple[ProviderCallRecord, ...] = ()
+    inference_needed: bool = False
 
 
 @dataclass
@@ -53,6 +54,7 @@ class RunState:
     errors: list[StructuredError] = field(default_factory=list)
     gaps: list[IngestionGap] = field(default_factory=list)
     calls: list[ProviderCallRecord] = field(default_factory=list)
+    inference_needed: bool = False
     provider: str | None = None
     model: str | None = None
     simulated: bool = False
@@ -109,7 +111,12 @@ class RunState:
             metadata=metadata,
             skip_reason=skip_reason,
         )
-        return AgentRun(result=result, gaps=tuple(self.gaps), provider_calls=tuple(self.calls))
+        return AgentRun(
+            result=result,
+            gaps=tuple(self.gaps),
+            provider_calls=tuple(self.calls),
+            inference_needed=self.inference_needed,
+        )
 
 
 def record_provider_call(

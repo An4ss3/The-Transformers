@@ -76,7 +76,9 @@ Every artifact is checked before writing: the CLI refuses to write any file cont
 repository path, the home path or the API key. Failed observations stay failed; nothing is
 replaced with simulated evidence. Markers: `LIVE` (every call succeeded, every image
 analysed), `LIVE-PARTIAL` (some live inference, some failures), `LIVE-DEGRADED` (no
-successful live call). Only `LIVE` rows are a full live multimodal result.
+successful live call when inference was required or extraction was incomplete).
+`LIVE-NO-CALL` means extraction completed without needing inference. Only `LIVE` rows
+are a full live multimodal result.
 
 Re-evaluate the recorded run later, offline, without repeating any Gemini call:
 

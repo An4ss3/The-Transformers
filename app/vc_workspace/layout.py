@@ -120,7 +120,8 @@ def _mode_controls(prefix: str, claim_id: str | None) -> tuple[RunMode, bool, in
                 f"{plan.document_requests_max} document request(s), "
                 f"{plan.attempts_per_request} attempt(s) per request worst case, "
                 f"hard cap **{plan.max_attempts}** outbound attempt(s); model "
-                f"`{plan.model or 'not set'}`; timeout {plan.timeout_seconds:.0f} s."
+                f"{style.markdown_text(plan.model or 'not set')}; "
+                f"timeout {plan.timeout_seconds:.0f} s."
             )
             max_attempts = int(
                 st.number_input(

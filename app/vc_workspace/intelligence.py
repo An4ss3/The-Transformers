@@ -49,7 +49,7 @@ def render_fraud(run: AnalysisRun) -> None:
             "from the rules that could run). Unknown risk is not low risk."
         )
         for m in f["missing_prerequisites"]:
-            st.markdown(f"- Missing prerequisite: {m}")
+            st.markdown(f"- Missing prerequisite: {style.markdown_text(m)}")
 
     st.markdown("#### Category contributions")
     if f["contributions"]:
@@ -95,7 +95,8 @@ def render_fraud(run: AnalysisRun) -> None:
         st.markdown("#### Signals (indicators to verify, not proof)")
         for s in f["signals"]:
             st.markdown(
-                f"- **{s['rule_id']}** ({s['category']}, {s['severity']}): {s['explanation']}"
+                f"- **{s['rule_id']}** ({s['category']}, {s['severity']}): "
+                f"{style.markdown_text(s['explanation'])}"
             )
             st.caption("Evidence: " + ", ".join(s["evidence_ids"]))
     left, right = st.columns(2)
@@ -162,7 +163,7 @@ def render_contract(run: AnalysisRun) -> None:
         with st.expander(title):
             st.markdown("**Clause text** (`" + r["evidence_id"] + "`)")
             st.text(r["text"] or "")
-            st.markdown(f"**Assessment**: {r['explanation']}")
+            st.markdown(f"**Assessment**: {style.markdown_text(r['explanation'])}")
             if r["case_evidence_ids"]:
                 st.markdown(
                     "**Conditions grounded in**: "
@@ -171,7 +172,9 @@ def render_contract(run: AnalysisRun) -> None:
             if r["rule_ids"]:
                 st.markdown("**Related rules**: " + ", ".join(r["rule_ids"]))
             if r["missing"]:
-                st.markdown("**Unresolved / missing**: " + ", ".join(r["missing"]))
+                st.markdown(
+                    "**Unresolved / missing**: " + ", ".join(map(style.markdown_text, r["missing"]))
+                )
     deductible = [e for e in views.evidence_rows(run) if e["field"] == "policy_deductible"]
     for e in deductible:
         st.caption(f"Policy deductible: {style.fmt_amount(e['value'])} (`{e['evidence_id']}`)")
@@ -282,7 +285,7 @@ def render_advisor_whatif(run: AnalysisRun) -> None:
         try:
             comparison = run_what_if(run, (change,), state.coordinator().contract)
         except (ActionError, ValueError) as exc:
-            st.error(f"Scenario refused: {exc}")
+            st.error(f"Scenario refused: {style.markdown_text(exc)}")
         else:
             state.per_run("whatif")[run.run_id] = comparison
     comparison = state.per_run("whatif").get(run.run_id)
@@ -329,7 +332,9 @@ def render_advisor_whatif(run: AnalysisRun) -> None:
     if blockers:
         st.markdown("**Remaining blockers in the scenario**")
         for b in blockers:
-            st.markdown(f"- {b['rule_id']} ({b['outcome']}): {b['explanation']}")
+            st.markdown(
+                f"- {b['rule_id']} ({b['outcome']}): {style.markdown_text(b['explanation'])}"
+            )
     st.download_button(
         "Download hypothetical scenario (JSON)",
         data=json.dumps(exports.whatif_output(run, comparison), indent=2),

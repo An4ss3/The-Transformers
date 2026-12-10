@@ -52,7 +52,7 @@ Open http://127.0.0.1:8501 (the server binds to 127.0.0.1 only).
 5. **Exports** tab: download the official decision (only for an L3-validated run), the
    official EvidenceStore (validated against `contracts/evidence-store.schema.json`), the
    application analysis, the audit manifest and the graph. File names carry the mode marker
-   (DETERMINISTIC, SIMULATED, LIVE, LIVE-PARTIAL, LIVE-DEGRADED, HYPOTHETICAL).
+   (DETERMINISTIC, SIMULATED, LIVE, LIVE-PARTIAL, LIVE-DEGRADED, LIVE-NO-CALL, HYPOTHETICAL).
 6. **Evaluation Center** (sidebar) shows the committed benchmark `results/m3/benchmark.json`
    and any local end-to-end runs.
 
@@ -106,7 +106,8 @@ uv run python scripts/m4_e2e.py --mode live --confirm-free-tier-synthetic --max-
 `--max-attempts` is one global cap for the whole benchmark, retries included. Live mode never
 falls back to simulated evidence. Without a usable key, it extracts form and document
 evidence and reports vision as unavailable (marker LIVE-DEGRADED); a run where only some
-calls succeeded is marked LIVE-PARTIAL. See `docs/M4_HANDOFF.md` for the saved artifacts and
+calls succeeded is marked LIVE-PARTIAL. If extraction completed without needing the model,
+the marker is LIVE-NO-CALL. See `docs/M4_HANDOFF.md` for the saved artifacts and
 offline re-evaluation (`--from-handoffs`).
 
 ## Tests
@@ -128,3 +129,7 @@ Default tests make no external network request and need no key.
 - Local single-user prototype: no authentication, runs kept in memory (lost on restart).
 - The strict official decision file has no provenance field; its file name carries the
   marker, and the paired analysis file and the EvidenceStore (`[SIMULATED]` claims) state it.
+
+## M5 release evaluation
+
+See [M5 handoff](M5_HANDOFF.md) for the offline evaluation, clean-checkout recipe and denominators.
