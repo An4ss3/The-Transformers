@@ -5,9 +5,12 @@ description = "VeriClaim - evidence-first, explainable automobile claim analysis
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "google-genai>=3.9.0",
     "jsonschema>=4.23,<5",
+    "pillow>=13.0.0",
     "pydantic>=2.9,<3",
     "pydantic-settings>=2.6,<3",
+    "pymupdf>=1.26,<2",
 ]
 
 [dependency-groups]

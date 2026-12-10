@@ -1,0 +1,788 @@
+{
+  "_fixture_notice": "SYNTHETIC M2->M3 HANDOFF FIXTURE. Form and document evidence: deterministic M2 agents on official synthetic data. Vision evidence: hand-authored SIMULATED responses (tests/fixtures/m2/simulated_vision_responses.json), not AI inference and not ground truth. Timing fields and attachment_sha256 nulled for reproducibility.",
+  "handoff_version": "m2.handoff.v1",
+  "vocabulary_version": "m2.v1",
+  "mode": "mock",
+  "simulated": false,
+  "live_inference": false,
+  "notice": null,
+  "claim_id": "CLM-SYN-004",
+  "source_file": "data/synthetic-dataset/claims.json",
+  "record_pointer": "/3",
+  "claim": {
+    "claim_id": "CLM-SYN-004",
+    "domain": "auto",
+    "input_format": "synthetic_dataset",
+    "policy": {
+      "policy_id": "POL-SYN-AUTO-004",
+      "coverage_label": null,
+      "deductible_eur": null
+    },
+    "incident": {
+      "date": "2026-11-28",
+      "incident_type": "mechanical_failure",
+      "description": "Engine failure without a collision.",
+      "location": null
+    },
+    "financials": {
+      "declared_amount": 3100.0,
+      "currency": "EUR"
+    },
+    "attachments": [
+      {
+        "attachment_id": "att-1",
+        "attachment_type": "pdf",
+        "type_origin": "inferred_from_extension",
+        "source_ref": "../sample-claim/repair-estimate.txt",
+        "media_type": "text/plain"
+      }
+    ],
+    "declared_at": null,
+    "reported_by": "policyholder"
+  },
+  "policy_record": {
+    "policy_id": "POL-SYN-AUTO-004",
+    "product": "auto-basic",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverages": [
+      "third_party_liability"
+    ],
+    "deductible_eur": 0.0,
+    "source_file": "data/synthetic-dataset/policies.json",
+    "pointer": "/3",
+    "unmapped_fields": []
+  },
+  "policy_resolution": "resolved",
+  "defaults_applied": [
+    {
+      "field": "domain",
+      "value": "auto",
+      "reason": "input format has no domain field; 'auto' is the only domain of the official schema"
+    }
+  ],
+  "unmapped_fields": [],
+  "rejected_attachments": [],
+  "gaps": [
+    {
+      "gap_id": "gap-declared-at-not-provided",
+      "kind": "not_provided",
+      "field": "declared_at",
+      "description": "declaration timestamp not provided",
+      "attachment_id": null,
+      "expected_source_type": null,
+      "source_location": null,
+      "raw_value": null
+    },
+    {
+      "gap_id": "gap-incident-location-not-provided",
+      "kind": "not_provided",
+      "field": "incident.location",
+      "description": "incident location not provided",
+      "attachment_id": null,
+      "expected_source_type": null,
+      "source_location": null,
+      "raw_value": null
+    },
+    {
+      "gap_id": "gap-attachments-image-no-attachment-of-type",
+      "kind": "no_attachment_of_type",
+      "field": "attachments.image",
+      "description": "the claim provides no image attachment",
+      "attachment_id": null,
+      "expected_source_type": "image",
+      "source_location": null,
+      "raw_value": null
+    }
+  ],
+  "agents": [
+    {
+      "agent_name": "form-agent",
+      "status": "success",
+      "evidence_ids": [
+        "ev-form-claim-id",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-incident-description",
+        "ev-form-declared-amount",
+        "ev-form-reported-by",
+        "ev-form-policy-id",
+        "ev-policy-record-product",
+        "ev-policy-record-start-date",
+        "ev-policy-record-end-date",
+        "ev-policy-record-coverages",
+        "ev-policy-record-deductible"
+      ],
+      "errors": [],
+      "metadata": {
+        "started_at": null,
+        "finished_at": null,
+        "latency_ms": null,
+        "provider": null,
+        "model": null,
+        "simulated": false,
+        "attempts": 1
+      },
+      "skip_reason": null
+    },
+    {
+      "agent_name": "document-agent",
+      "status": "success",
+      "evidence_ids": [
+        "ev-pdf-att-1-document-type",
+        "ev-pdf-att-1-estimate-reference",
+        "ev-pdf-att-1-repair-parts",
+        "ev-pdf-att-1-repair-amount",
+        "ev-pdf-att-1-estimate-date"
+      ],
+      "errors": [],
+      "metadata": {
+        "started_at": null,
+        "finished_at": null,
+        "latency_ms": null,
+        "provider": null,
+        "model": null,
+        "simulated": false,
+        "attempts": 1
+      },
+      "skip_reason": null
+    },
+    {
+      "agent_name": "vision-agent",
+      "status": "skipped",
+      "evidence_ids": [],
+      "errors": [],
+      "metadata": {
+        "started_at": null,
+        "finished_at": null,
+        "latency_ms": null,
+        "provider": null,
+        "model": null,
+        "simulated": false,
+        "attempts": 1
+      },
+      "skip_reason": "the claim has no image attachment"
+    }
+  ],
+  "store": {
+    "claim_id": "CLM-SYN-004",
+    "domain": "auto",
+    "analysis_status": "in_progress",
+    "evidences": [
+      {
+        "evidence_id": "ev-form-claim-id",
+        "source_type": "form",
+        "claim": "The claim form identifies the claim as CLM-SYN-004.",
+        "confidence": 1.0,
+        "source_ref": "data/synthetic-dataset/claims.json#/3/claim_id",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "claim_id",
+          "value": "CLM-SYN-004",
+          "value_type": "identifier",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "claim_id",
+            "extracted_value": "CLM-SYN-004",
+            "source_location": "/3/claim_id",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-incident-date",
+        "source_type": "form",
+        "claim": "The claim form states the incident date 2026-11-28.",
+        "confidence": 1.0,
+        "source_ref": "data/synthetic-dataset/claims.json#/3/incident/date",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "incident_date",
+          "value": "2026-11-28",
+          "value_type": "date",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "incident.date",
+            "extracted_value": "2026-11-28",
+            "source_location": "/3/incident/date",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-incident-type",
+        "source_type": "form",
+        "claim": "The claim form declares the incident type 'mechanical_failure'.",
+        "confidence": 1.0,
+        "source_ref": "data/synthetic-dataset/claims.json#/3/incident/type",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "incident_type",
+          "value": "mechanical_failure",
+          "value_type": "enum",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "incident.incident_type",
+            "extracted_value": "mechanical_failure",
+            "source_location": "/3/incident/type",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-incident-description",
+        "source_type": "form",
+        "claim": "The claim form describes the incident as: \"Engine failure without a collision.\"",
+        "confidence": 1.0,
+        "source_ref": "data/synthetic-dataset/claims.json#/3/incident/description",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "incident_description",
+          "value": "Engine failure without a collision.",
+          "value_type": "text",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "incident.description",
+            "extracted_value": "Engine failure without a collision.",
+            "source_location": "/3/incident/description",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-declared-amount",
+        "source_type": "form",
+        "claim": "The claim form declares an estimated amount of 3100 EUR.",
+        "confidence": 1.0,
+        "source_ref": "data/synthetic-dataset/claims.json#/3/estimated_amount_eur",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "declared_amount",
+          "value": 3100.0,
+          "value_type": "money",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form",
+          "currency": "EUR",
+          "currency_basis": "source field name suffix _eur",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "financials.declared_amount",
+            "extracted_value": 3100,
+            "source_location": "/3/estimated_amount_eur",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-reported-by",
+        "source_type": "form",
+        "claim": "The claim form states it was reported by policyholder.",
+        "confidence": 1.0,
+        "source_ref": "data/synthetic-dataset/claims.json#/3/reported_by",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "reported_by",
+          "value": "policyholder",
+          "value_type": "text",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "reported_by",
+            "extracted_value": "policyholder",
+            "source_location": "/3/reported_by",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-policy-id",
+        "source_type": "form",
+        "claim": "The claim references policy POL-SYN-AUTO-004.",
+        "confidence": 1.0,
+        "source_ref": "data/synthetic-dataset/claims.json#/3/policy_id",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "policy_id",
+          "value": "POL-SYN-AUTO-004",
+          "value_type": "identifier",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form",
+          "policy_resolution": "resolved",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "policy.policy_id",
+            "extracted_value": "POL-SYN-AUTO-004",
+            "source_location": "/3/policy_id",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-policy-record-product",
+        "source_type": "form",
+        "claim": "Policy POL-SYN-AUTO-004 is product 'auto-basic'.",
+        "confidence": 1.0,
+        "source_ref": "data/synthetic-dataset/policies.json#/3/product",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "policy_product",
+          "value": "auto-basic",
+          "value_type": "text",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:policy_register_field",
+          "source_category": "policy_record",
+          "policy_id": "POL-SYN-AUTO-004",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "policy_register_json",
+            "field_name": "product",
+            "extracted_value": "auto-basic",
+            "source_location": "/3/product",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-policy-record-start-date",
+        "source_type": "form",
+        "claim": "Policy POL-SYN-AUTO-004 is effective from 2026-01-01.",
+        "confidence": 1.0,
+        "source_ref": "data/synthetic-dataset/policies.json#/3/effective_from",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "policy_start_date",
+          "value": "2026-01-01",
+          "value_type": "date",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:policy_register_field",
+          "source_category": "policy_record",
+          "policy_id": "POL-SYN-AUTO-004",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "policy_register_json",
+            "field_name": "effective_from",
+            "extracted_value": "2026-01-01",
+            "source_location": "/3/effective_from",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-policy-record-end-date",
+        "source_type": "form",
+        "claim": "Policy POL-SYN-AUTO-004 is effective until 2026-12-31.",
+        "confidence": 1.0,
+        "source_ref": "data/synthetic-dataset/policies.json#/3/effective_to",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "policy_end_date",
+          "value": "2026-12-31",
+          "value_type": "date",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:policy_register_field",
+          "source_category": "policy_record",
+          "policy_id": "POL-SYN-AUTO-004",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "policy_register_json",
+            "field_name": "effective_to",
+            "extracted_value": "2026-12-31",
+            "source_location": "/3/effective_to",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-policy-record-coverages",
+        "source_type": "form",
+        "claim": "Policy POL-SYN-AUTO-004 lists the coverages: third_party_liability.",
+        "confidence": 1.0,
+        "source_ref": "data/synthetic-dataset/policies.json#/3/coverage",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "policy_coverages",
+          "value": [
+            "third_party_liability"
+          ],
+          "value_type": "list",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:policy_register_field",
+          "source_category": "policy_record",
+          "policy_id": "POL-SYN-AUTO-004",
+          "raw_values": [
+            "third_party_liability"
+          ],
+          "unrecognized_values": [],
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "policy_register_json",
+            "field_name": "coverage",
+            "extracted_value": [
+              "third_party_liability"
+            ],
+            "source_location": "/3/coverage",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-policy-record-deductible",
+        "source_type": "form",
+        "claim": "Policy POL-SYN-AUTO-004 states a deductible of 0 EUR.",
+        "confidence": 1.0,
+        "source_ref": "data/synthetic-dataset/policies.json#/3/deductible_eur",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "policy_deductible",
+          "value": 0.0,
+          "value_type": "money",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:policy_register_field",
+          "source_category": "policy_record",
+          "policy_id": "POL-SYN-AUTO-004",
+          "currency": "EUR",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "policy_register_json",
+            "field_name": "deductible_eur",
+            "extracted_value": 0.0,
+            "source_location": "/3/deductible_eur",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-att-1-document-type",
+        "source_type": "pdf",
+        "claim": "The document data/sample-claim/repair-estimate.txt is a repair estimate.",
+        "confidence": 0.95,
+        "source_ref": "data/sample-claim/repair-estimate.txt#line=1",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "document_type",
+          "value": "repair_estimate",
+          "value_type": "enum",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:labeled_line",
+          "attachment_id": "att-1",
+          "source_category": "document",
+          "media_type": "text/plain",
+          "document_kind": "text",
+          "raw_text": "DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION",
+          "parsing_rule": "heading_keyword",
+          "provenance": {
+            "extraction_method": "deterministic_parser",
+            "source_format": "text/plain",
+            "field_name": "(heading)",
+            "extracted_value": "DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION",
+            "source_location": "line=1",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-att-1-estimate-reference",
+        "source_type": "pdf",
+        "claim": "The document data/sample-claim/repair-estimate.txt has reference DEV-001.",
+        "confidence": 0.95,
+        "source_ref": "data/sample-claim/repair-estimate.txt#line=2",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "estimate_reference",
+          "value": "DEV-001",
+          "value_type": "identifier",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:labeled_line",
+          "attachment_id": "att-1",
+          "source_category": "document",
+          "media_type": "text/plain",
+          "document_kind": "text",
+          "raw_text": "Reference: DEV-001",
+          "parsing_rule": "labeled_line",
+          "provenance": {
+            "extraction_method": "deterministic_parser",
+            "source_format": "text/plain",
+            "field_name": "Reference",
+            "extracted_value": "DEV-001",
+            "source_location": "line=2",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-att-1-repair-parts",
+        "source_type": "pdf",
+        "claim": "The document data/sample-claim/repair-estimate.txt lists repair parts: aile avant gauche, portiere avant gauche.",
+        "confidence": 0.85,
+        "source_ref": "data/sample-claim/repair-estimate.txt#line=4",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "repair_parts",
+          "value": [
+            "left_front_door",
+            "left_front_fender"
+          ],
+          "value_type": "list",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:labeled_line_item",
+          "attachment_id": "att-1",
+          "source_category": "document",
+          "media_type": "text/plain",
+          "document_kind": "text",
+          "raw_text": "Zone: aile avant gauche et portiere avant gauche",
+          "parsing_rule": "labeled_line_item",
+          "raw_values": [
+            "aile avant gauche",
+            "portiere avant gauche"
+          ],
+          "items": [
+            {
+              "canonical": "left_front_fender",
+              "raw": "aile avant gauche",
+              "location": "line=4"
+            },
+            {
+              "canonical": "left_front_door",
+              "raw": "portiere avant gauche",
+              "location": "line=4"
+            }
+          ],
+          "unmapped_raw_values": [],
+          "locations": [
+            "line=4"
+          ],
+          "provenance": {
+            "extraction_method": "deterministic_parser",
+            "source_format": "text/plain",
+            "field_name": "Zone",
+            "extracted_value": "aile avant gauche",
+            "source_location": "line=4",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-att-1-repair-amount",
+        "source_type": "pdf",
+        "claim": "The document data/sample-claim/repair-estimate.txt states a total repair amount of 1850 EUR TTC.",
+        "confidence": 0.95,
+        "source_ref": "data/sample-claim/repair-estimate.txt#line=5",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "repair_amount",
+          "value": 1850.0,
+          "value_type": "money",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:labeled_line",
+          "attachment_id": "att-1",
+          "source_category": "document",
+          "media_type": "text/plain",
+          "document_kind": "text",
+          "raw_text": "Montant total TTC: 1850 EUR",
+          "parsing_rule": "labeled_line",
+          "currency": "EUR",
+          "amount_basis": "TTC",
+          "provenance": {
+            "extraction_method": "deterministic_parser",
+            "source_format": "text/plain",
+            "field_name": "Montant total TTC",
+            "extracted_value": "1850 EUR",
+            "source_location": "line=5",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-att-1-estimate-date",
+        "source_type": "pdf",
+        "claim": "The document data/sample-claim/repair-estimate.txt is dated 2026-11-18.",
+        "confidence": 0.95,
+        "source_ref": "data/sample-claim/repair-estimate.txt#line=6",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "estimate_date",
+          "value": "2026-11-18",
+          "value_type": "date",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:labeled_line",
+          "attachment_id": "att-1",
+          "source_category": "document",
+          "media_type": "text/plain",
+          "document_kind": "text",
+          "raw_text": "Date du devis: 2026-11-18",
+          "parsing_rule": "labeled_line:iso_8601",
+          "provenance": {
+            "extraction_method": "deterministic_parser",
+            "source_format": "text/plain",
+            "field_name": "Date du devis",
+            "extracted_value": "2026-11-18",
+            "source_location": "line=6",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      }
+    ],
+    "graph": {
+      "relations": []
+    },
+    "fraud": {
+      "status": "not_assessed",
+      "score": null,
+      "risk": "unknown",
+      "signals": [],
+      "missing_inputs": [],
+      "scoring_version": null
+    },
+    "consistency_status": null,
+    "consistency_issues": [],
+    "missing_evidence": [
+      {
+        "requirement_id": "gap-declared-at-not-provided",
+        "description": "[not_provided] declaration timestamp not provided",
+        "expected_source_type": null,
+        "rule_id": null
+      },
+      {
+        "requirement_id": "gap-incident-location-not-provided",
+        "description": "[not_provided] incident location not provided",
+        "expected_source_type": null,
+        "rule_id": null
+      },
+      {
+        "requirement_id": "gap-attachments-image-no-attachment-of-type",
+        "description": "[no_attachment_of_type] the claim provides no image attachment",
+        "expected_source_type": "image",
+        "rule_id": null
+      }
+    ],
+    "agent_failures": [],
+    "executions": [
+      {
+        "agent_name": "form-agent",
+        "status": "success",
+        "metadata": {
+          "started_at": null,
+          "finished_at": null,
+          "latency_ms": null,
+          "provider": null,
+          "model": null,
+          "simulated": false,
+          "attempts": 1
+        }
+      },
+      {
+        "agent_name": "document-agent",
+        "status": "success",
+        "metadata": {
+          "started_at": null,
+          "finished_at": null,
+          "latency_ms": null,
+          "provider": null,
+          "model": null,
+          "simulated": false,
+          "attempts": 1
+        }
+      },
+      {
+        "agent_name": "vision-agent",
+        "status": "skipped",
+        "metadata": {
+          "started_at": null,
+          "finished_at": null,
+          "latency_ms": null,
+          "provider": null,
+          "model": null,
+          "simulated": false,
+          "attempts": 1
+        }
+      }
+    ]
+  },
+  "validation": {
+    "subject": "internal_evidence_store",
+    "levels_checked": [
+      "L1_structural",
+      "L2_referential"
+    ],
+    "issues": []
+  },
+  "evidence_issues": [],
+  "provider_calls": [],
+  "started_at": null,
+  "finished_at": null,
+  "latency_ms": null
+}

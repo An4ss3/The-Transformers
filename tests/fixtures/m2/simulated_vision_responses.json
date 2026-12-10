@@ -1,0 +1,54 @@
+{
+  "_notice": "HAND-AUTHORED SIMULATED VISION RESPONSES. Written by the team to exercise M3 reasoning without Gemini. They are NOT model inference, NOT ground truth and NOT read by production code. Keys are SHA-256 digests of the LF-normalized original SVG files; observations describe the drawn shapes of the label-free renderings. The front/rear assignment of the damaged door follows the drawing's evident intent and is itself simulated.",
+  "responses": {
+    "929b7e6954c199efb48750dcf1e7647bdae9b2548c187259484a5d45bfef484b": {
+      "file_hint": "data/sample-claim/damage-left-side.svg",
+      "self_reported_confidence": 0.7,
+      "fields": {
+        "image_quality": "acceptable",
+        "quality_issues": ["synthetic vector drawing, not a photograph"],
+        "vehicle_visible": true,
+        "view": "left_side",
+        "visible_parts": ["left_front_door", "left_rear_door", "left_front_fender", "left_front_wheel", "left_rear_wheel"],
+        "observations": [
+          {"part": "left_front_door", "status": "damage_visible", "damage_type": "deformation", "severity": "moderate", "confidence": 0.7,
+           "bbox": {"x_min": 0.3875, "y_min": 0.4, "x_max": 0.5167, "y_max": 0.5643}},
+          {"part": "left_rear_door", "status": "no_damage_visible", "damage_type": "none", "severity": "none", "confidence": 0.6},
+          {"part": "left_front_fender", "status": "no_damage_visible", "damage_type": "none", "severity": "none", "confidence": 0.5},
+          {"part": "front_bumper", "status": "region_not_visible", "damage_type": "unknown", "severity": "unknown"}
+        ]
+      }
+    },
+    "46500cb0fb12a3df9950b6c5018d4d2355692c7629b08d5dd7a2bf75b4ce3ed6": {
+      "file_hint": "data/sample-claim/damage-front-bumper.svg",
+      "self_reported_confidence": 0.7,
+      "fields": {
+        "image_quality": "acceptable",
+        "quality_issues": ["synthetic vector drawing, not a photograph"],
+        "vehicle_visible": true,
+        "view": "front",
+        "visible_parts": ["front_bumper", "hood", "windshield", "left_headlight", "right_headlight"],
+        "observations": [
+          {"part": "front_bumper", "status": "no_damage_visible", "damage_type": "none", "severity": "none", "confidence": 0.75},
+          {"part": "hood", "status": "no_damage_visible", "damage_type": "none", "severity": "none", "confidence": 0.7},
+          {"part": "left_front_door", "status": "region_not_visible", "damage_type": "unknown", "severity": "unknown"}
+        ]
+      }
+    },
+    "14271d74bfdf7d23e06517d945bdf0752fc0b7167837067e8090cbe4ad017952": {
+      "file_hint": "data/sample-claim/damage-rear-view.svg",
+      "self_reported_confidence": 0.7,
+      "fields": {
+        "image_quality": "acceptable",
+        "quality_issues": ["synthetic vector drawing, not a photograph"],
+        "vehicle_visible": true,
+        "view": "rear",
+        "visible_parts": ["rear_bumper", "trunk", "rear_window", "left_taillight", "right_taillight"],
+        "observations": [
+          {"part": "rear_bumper", "status": "no_damage_visible", "damage_type": "none", "severity": "none", "confidence": 0.75},
+          {"part": "trunk", "status": "no_damage_visible", "damage_type": "none", "severity": "none", "confidence": 0.7}
+        ]
+      }
+    }
+  }
+}
