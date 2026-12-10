@@ -3,21 +3,24 @@
 import { useMemo, useState } from "react";
 import {
   Activity, ArrowUpRight, ChevronRight, CircleCheck, ClipboardList, ExternalLink,
-  FileChartColumnIncreasing, FolderOpen, Layers3, ListChecks, Plus, RefreshCw, Search,
+  Bot, FileChartColumnIncreasing, FileUp, FolderOpen, Layers3, ListChecks, Plus, RefreshCw, Search,
   ShieldCheck, Workflow,
 } from "lucide-react";
 import type { Claim, Evaluation, Run, Workspace } from "@/lib/contracts";
 import { readableError, request } from "@/lib/http";
 import { date, euros, incidentLabels } from "@/lib/presentation";
 import { AnalyzeDialog } from "./analyze-dialog";
+import { ImportDialog } from "./import-dialog";
+import { ChatPanel } from "./chat-panel";
 import { RunPanel } from "./run-panel";
 import { Empty, ErrorMessage, Tag } from "./ui";
 
-type View = "claims" | "runs" | "evaluation";
+type View = "claims" | "runs" | "evaluation" | "assistant";
 const navigation = [
   { key: "claims", label: "Dossiers", icon: FolderOpen },
   { key: "runs", label: "Analyses", icon: Activity },
   { key: "evaluation", label: "Évaluation", icon: FileChartColumnIncreasing },
+  { key: "assistant", label: "Assistant", icon: Bot },
 ] as const;
 const repo = "https://github.com/An4ss3/The-Transformers/tree/BRANCH_The-Transformers";
 
@@ -26,6 +29,7 @@ export function Dashboard({ initial, evaluation }: { initial: Workspace; evaluat
   const [view, setView] = useState<View>("claims");
   const [active, setActive] = useState<Run>();
   const [dialog, setDialog] = useState<string>();
+  const [importing, setImporting] = useState(false);
   const [query, setQuery] = useState("");
   const [criterion, setCriterion] = useState<"all" | "pending" | "review">("all");
   const [busy, setBusy] = useState(false);
@@ -72,17 +76,22 @@ export function Dashboard({ initial, evaluation }: { initial: Workspace; evaluat
     setView("runs");
   }
 
-  function complete(run: Run) {
+  function remember(run: Run) {
     setWorkspace((previous) => ({
       ...previous, runs: [run, ...previous.runs.filter((item) => item.run_id !== run.run_id)],
     }));
+  }
+
+  function complete(run: Run) {
+    remember(run);
     setDialog(undefined);
+    setImporting(false);
     showRun(run);
   }
 
   const reviewCount = [...latest.values()].filter(review).length;
   const validated = workspace.runs.filter((run) => run.published && run.validation_status === "l3_validated").length;
-  const title = active?.claim_id ?? (view === "claims" ? "Dossiers de sinistre" : view === "runs" ? "Historique des analyses" : "Évaluation du moteur");
+  const title = active?.claim_id ?? (view === "claims" ? "Dossiers de sinistre" : view === "runs" ? "Historique des analyses" : view === "evaluation" ? "Évaluation du moteur" : "Assistant");
 
   return (
     <div className="shell">
@@ -115,14 +124,19 @@ export function Dashboard({ initial, evaluation }: { initial: Workspace; evaluat
           </span>
         </header>
         <div className="container">
-          {active ? <RunPanel key={active.run_id} run={active} back={() => setActive(undefined)} /> : <>
+          {active ? <RunPanel key={active.run_id} run={active} back={() => setActive(undefined)} onOpen={showRun} onRemember={remember} /> : <>
             <div className={view === "claims" ? "page-heading claims-heading" : "page-heading"}>
               <div><h1>{title}</h1>
                 <p>{view === "claims" ? "Sélectionnez un dossier, lancez l’analyse et vérifiez les preuves de la décision."
                   : view === "runs" ? "Retrouvez les décisions et les preuves produites par les analyses de cette session API."
-                  : "Résultats M5 sur les dossiers synthétiques et les décisions altérées."}</p></div>
-              {view !== "evaluation" && <button type="button" className="button primary" disabled={!workspace.online || !workspace.claims.length}
-                onClick={() => setDialog(workspace.claims[0]?.claim_id)}><Plus size={19} />Nouvelle analyse</button>}
+                  : view === "evaluation" ? "Résultats M5 sur les dossiers synthétiques et les décisions altérées."
+                  : "Posez une question sur VeriClaim ou demandez une action sur un dossier du catalogue."}</p></div>
+              {(view === "claims" || view === "runs") && <div className="button-row">
+                <button type="button" className="button secondary" disabled={!workspace.online}
+                  onClick={() => setImporting(true)}><FileUp size={18} />Importer un dossier</button>
+                <button type="button" className="button primary" disabled={!workspace.online || !workspace.claims.length}
+                  onClick={() => setDialog(workspace.claims[0]?.claim_id)}><Plus size={19} />Nouvelle analyse</button>
+              </div>}
             </div>
 
             {view !== "evaluation" && !workspace.online && <div className="offline-banner">
@@ -194,10 +208,12 @@ export function Dashboard({ initial, evaluation }: { initial: Workspace; evaluat
             </section>}
 
             {view === "evaluation" && <EvaluationView evaluation={evaluation} />}
+            {view === "assistant" && <div className="card padded"><ChatPanel onOpen={showRun} onRemember={remember} /></div>}
           </>}
           <footer className="main-footer"><span>VeriClaim · Prototype local</span><span>HackShield 2026 / Data & IA</span></footer>
         </div>
       </main>
+      {importing && <ImportDialog close={() => setImporting(false)} onRun={complete} />}
       {dialog && <AnalyzeDialog claims={workspace.claims} initialId={dialog} close={() => setDialog(undefined)} onRun={complete} />}
     </div>
   );

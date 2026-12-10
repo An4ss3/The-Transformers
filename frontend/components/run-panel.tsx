@@ -1,41 +1,36 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
-  AlertTriangle, BrainCircuit, ChevronLeft, ClipboardCheck, Download, FileSearch,
-  FlaskConical, Network, RotateCcw, Scale, ShieldCheck,
+  AlertTriangle, Bot, BrainCircuit, ChevronLeft, ClipboardCheck, Download, FileSearch,
+  FlaskConical, Images, Network, RotateCcw, Scale, ShieldCheck,
 } from "lucide-react";
 import type {
-  AuditResponse, DecisionResponse, EvidenceResponse, GraphResponse, ReasoningResponse, Run, WhatIf,
+  AuditResponse, DecisionResponse, EvidenceResponse, GraphResponse, ImagePreview, ReasoningResponse, Run, ScenarioOptions,
 } from "@/lib/contracts";
-import { download, post, readableError, request } from "@/lib/http";
+import { download, post, readableError } from "@/lib/http";
+import { useResource } from "@/lib/use-resource";
+import { ChatPanel } from "./chat-panel";
+import { ImagePreviews } from "./image-previews";
+import { WhatIfPanel } from "./what-if-panel";
 import { date, euros, label, score } from "@/lib/presentation";
 import { Empty, ErrorMessage, Loading, Tag } from "./ui";
 
 const tabs = [
   { key: "decision", name: "Décision", icon: Scale },
   { key: "evidence", name: "Preuves", icon: FileSearch },
+  { key: "images", name: "Images", icon: Images },
   { key: "reasoning", name: "Raisonnement", icon: BrainCircuit },
   { key: "graph", name: "Relations", icon: Network },
   { key: "simulation", name: "What-If", icon: FlaskConical },
   { key: "audit", name: "Audit", icon: ClipboardCheck },
+  { key: "assistant", name: "Assistant", icon: Bot },
 ] as const;
 type DetailTab = typeof tabs[number]["key"];
 
-function useResource<T>(path: string) {
-  const [data, setData] = useState<T>();
-  const [error, setError] = useState("");
-  useEffect(() => {
-    const instance = new AbortController();
-    request<T>(path, { signal: instance.signal })
-      .then((result) => { if (!instance.signal.aborted) setData(result); })
-      .catch((reason) => { if (!instance.signal.aborted) setError(readableError(reason)); });
-    return () => instance.abort();
-  }, [path]);
-  return { data, error };
-}
-
-export function RunPanel({ run, back }: { run: Run; back: () => void }) {
+export function RunPanel({ run, back, onOpen, onRemember }: {
+  run: Run; back: () => void; onOpen: (run: Run) => void; onRemember: (run: Run) => void;
+}) {
   const [tab, setTab] = useState<DetailTab>("decision");
   const [proof, setProof] = useState("");
   const base = `runs/${run.run_id}`;
@@ -71,9 +66,11 @@ export function RunPanel({ run, back }: { run: Run; back: () => void }) {
           {tab === "decision" && (run.published ? <Decision base={base} run={run} inspect={inspect} /> :
             <Empty title="Pas de décision exportable">{run.errors?.[0] || "La validation du dossier n’a pas abouti."}</Empty>)}
           {tab === "evidence" && <EvidencePanel base={base} run={run} initialQuery={proof} />}
+          {tab === "images" && <ImagesPanel base={base} />}
+          {tab === "assistant" && <ChatPanel run={run} onOpen={onOpen} onRemember={onRemember} />}
           {tab === "reasoning" && <Reasoning base={base} inspect={inspect} />}
           {tab === "graph" && <Graph base={base} inspect={inspect} />}
-          {tab === "simulation" && <Simulator base={base} run={run} />}
+          {tab === "simulation" && <Simulator base={base} />}
           {tab === "audit" && <Audit base={base} run={run} />}
         </section>
       </div>
@@ -178,53 +175,21 @@ function Graph({ base, inspect }: { base: string; inspect: (id: string) => void 
   </>;
 }
 
-function Simulator({ base, run }: { base: string; run: Run }) {
-  const { data, error } = useResource<EvidenceResponse>(`${base}/evidence`);
-  const [amount, setAmount] = useState("");
-  const [scenario, setScenario] = useState<WhatIf>();
-  const [problem, setProblem] = useState("");
-  const [busy, setBusy] = useState(false);
-  const declared = data?.evidence.find((item) => item.field === "declared_amount" && item.source_type === "form");
-  const parsed = Number(amount);
-  const valid = amount.trim() !== "" && Number.isFinite(parsed) && parsed >= 0;
+function Simulator({ base }: { base: string }) {
+  const proof = useResource<EvidenceResponse>(`${base}/evidence`);
+  const options = useResource<ScenarioOptions>("scenarios/options");
+  if (proof.error || options.error) return <ErrorMessage message={proof.error || options.error} />;
+  if (!proof.data || !options.data) return <Loading />;
+  return <WhatIfPanel base={base} evidence={proof.data.evidence} options={options.data} />;
+}
 
-  async function simulate() {
-    if (!declared || !valid || busy) return;
-    setBusy(true);
-    setProblem("");
-    setScenario(undefined);
-    try {
-      setScenario(await post<WhatIf>(`${base}/what-if`, {
-        changes: [{ kind: "replace_value", evidence_id: declared.evidence_id, value: parsed }],
-      }));
-    } catch (reason) {
-      setProblem(readableError(reason));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return <>
-    <h2>Simuler une modification</h2><p className="muted">Remplacez le montant déclaré dans un scénario hypothétique. La décision publiée reste inchangée.</p>
-    {error && <ErrorMessage message={error} />}
-    {!error && !data && <Loading />}
-    {data && !declared && <Empty title="Montant déclaré introuvable">Aucune preuve de formulaire modifiable dans cette analyse.</Empty>}
-    {declared && <form className="simulation-form" onSubmit={(event) => { event.preventDefault(); void simulate(); }}>
-      <label className="field-label" htmlFor="scenario-amount">Montant hypothétique{run.facts.declared_currency ? ` (${run.facts.declared_currency})` : ""}</label>
-      <div><input id="scenario-amount" type="number" min="0" step="0.01" required value={amount}
-        placeholder={typeof declared.value === "number" ? String(declared.value) : undefined}
-        disabled={busy} onChange={(event) => setAmount(event.target.value)} />
-        <button type="submit" className="button primary" disabled={!valid || busy}><FlaskConical size={17} />{busy ? "Calcul…" : "Simuler"}</button>
-      </div>
-    </form>}
-    {problem && <ErrorMessage message={problem} />}
-    {scenario && <div className="scenario-result">
-      <Tag value="SIMULATED">Hypothèse</Tag>
-      <div className="scenario-grid"><div><small>Analyse d’origine</small><strong>{score(scenario.original.fraud_score)}</strong><Tag value={scenario.original.route} /></div>
-        <div><small>Résultat hypothétique</small><strong>{score(scenario.hypothetical_outcome.fraud_score)}</strong><Tag value={scenario.hypothetical_outcome.route} /></div></div>
-      {scenario.hypothetical_explanation && <p>{scenario.hypothetical_explanation}</p>}
-    </div>}
-  </>;
+function ImagesPanel({ base }: { base: string }) {
+  const images = useResource<{ images: ImagePreview[] }>(`${base}/images`);
+  const proof = useResource<EvidenceResponse>(`${base}/evidence`);
+  if (images.error) return <ErrorMessage message={images.error} />;
+  if (!images.data) return <Loading />;
+  if (images.data.images.length && !proof.data && !proof.error) return <Loading />;
+  return <ImagePreviews base={base} images={images.data.images} evidence={proof.data?.evidence ?? []} />;
 }
 
 function Audit({ base, run }: { base: string; run: Run }) {

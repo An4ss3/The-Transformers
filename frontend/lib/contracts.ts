@@ -20,6 +20,7 @@ export type Run = {
   claim_id: string;
   created_at: string;
   status: string;
+  input_origin: "catalogue" | "upload" | "other";
   marker: string;
   published: boolean;
   validation_status: string;
@@ -67,6 +68,12 @@ export type Evidence = {
   role: string;
   cited_by_decision: boolean;
   simulated: boolean;
+  attachment_id: string | null;
+  observation_status: string | null;
+  model_input_size: [number, number] | null;
+  bbox: {
+    x_min: number; x_max: number; y_min: number; y_max: number; coordinate_system: string;
+  } | null;
 };
 export type EvidenceResponse = { evidence: Evidence[]; official_evidence_store: unknown };
 
@@ -111,4 +118,30 @@ export type Evaluation = {
   rejected123: number;
   invalid: number;
   timings: { label: string; count: number; median: number | null; p95: number | null }[];
+};
+
+export type ImagePreview = {
+  attachment_id: string;
+  file_name: string;
+  width: number;
+  height: number;
+  has_original: boolean;
+};
+
+export type ScenarioOptions = {
+  parts: string[];
+  damage_types: string[];
+  severities: string[];
+  image_qualities: string[];
+};
+
+export type AssistantReply = {
+  answer: string;
+  citations: string[];
+  result:
+    | { kind: "run"; run: Run }
+    | { kind: "download"; name: string; payload: unknown }
+    | { kind: "replay"; identical: boolean }
+    | { kind: "what_if"; outcome: WhatIf }
+    | null;
 };

@@ -262,3 +262,61 @@ button.chip:hover { background: #dff3eb; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }
 }
+.import-hint { margin-top: 7px; font-size: .88rem; line-height: 1.55; }
+.analysis-dialog input:not([type=radio], [type=checkbox]), .analysis-dialog > form > select {
+  display: block; width: 100%; min-height: 39px; padding: 7px 9px;
+  color: var(--ink); background: #f8fbfb; border: 1px solid var(--line); border-radius: 7px;
+  font-size: .88rem;
+}
+.analysis-dialog input[type=file]::file-selector-button {
+  margin-right: 8px; border: 1px solid var(--line); background: white; border-radius: 5px;
+  padding: 4px 6px; color: var(--ink); font: inherit; cursor: pointer;
+}
+.analysis-dialog .live-budget input[type=number] { width: 90px; margin: 5px 0; }
+
+.image-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
+.image-controls > label { font-size: .86rem; font-weight: 800; }
+.image-controls select { margin-left: 6px; max-width: min(270px, 60vw); }
+.preview-frame { padding: 12px; background: #e8f0f1; border: 1px solid #d6e4e6;
+  border-radius: 9px; display: flex; justify-content: center; }
+.preview-image { position: relative; display: inline-block; max-width: min(100%, 780px); }
+.preview-image img { max-width: 100%; height: auto; display: block; border-radius: 5px; }
+.preview-box { position: absolute; border: 2px solid #a85c11; border-radius: 2px;
+  box-shadow: 0 0 0 1px #fff9; pointer-events: none; }
+.preview-box.damage { border-color: #a82f3c; }
+.preview-box.simulated { border-style: dashed; }
+.preview-box span { background: #1a3841; color: #fff; font-size: .67rem;
+  font-weight: 800; line-height: 1; padding: 3px; position: absolute; left: 1px; top: 1px; }
+.preview-caption { margin: 9px 0 13px; font-size: .86rem; }
+
+.scenario-form { display: grid; justify-items: start; gap: 11px; margin: 15px 0; }
+.scenario-form fieldset { border: 0; padding: 0; margin: 0; width: 100%; }
+.scenario-form label { display: grid; gap: 5px; font-size: .85rem; font-weight: 800; min-width: 0; }
+.scenario-form > fieldset > label { max-width: 320px; }
+.scenario-form select { width: 100%; }
+.scenario-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 12px; margin-top: 11px; }
+.scenario-fields input, .scenario-fields select { width: 100%; min-width: 0; }
+.scenario-fields select[multiple] { min-height: 105px; }
+
+.chat .section-head h2 { display: flex; align-items: center; gap: 8px; }
+.chat-suggestions { display: flex; gap: 7px; flex-wrap: wrap; margin: 11px 0; }
+.chat-suggestions .chip { font-family: inherit; font-size: .84rem; font-weight: 750; }
+.chat-thread { display: grid; max-height: 530px; overflow-y: auto; align-content: start;
+  gap: 10px; margin: 12px 0; padding: 8px; border: 1px solid #e1e9eb; border-radius: 9px; background: #f6f9f9; }
+.chat-turn { justify-self: start; padding: 10px 13px; max-width: min(92%, 630px); border-radius: 8px;
+  background: white; border: 1px solid #dae7e8; overflow-wrap: anywhere; }
+.chat-turn.user { justify-self: end; background: #e1f5ed; border-color: #cce9df; }
+.chat-turn > strong { color: var(--teal-dark); font-size: .8rem; }
+.chat-turn > p { margin-top: 5px; white-space: pre-line; line-height: 1.55; font-size: .9rem; }
+.chat-turn .chip-list, .chat-turn .button, .chat-result, .chat-turn .scenario-result { margin-top: 8px; }
+.chat-result { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.chat-form { display: grid; gap: 8px; margin-top: 13px; }
+.chat-form > div { display: flex; gap: 8px; align-items: stretch; }
+.chat-form textarea { flex: 1; min-width: 0; min-height: 54px; resize: vertical;
+  padding: 8px 10px; border: 1px solid #d5e1e5; border-radius: 7px; font: inherit; color: var(--ink); }
+.chat-consent { display: flex; align-items: start; gap: 6px; font-size: .83rem; color: var(--muted); }
+.chat-consent input { min-height: 0; margin-top: 3px; }
+@media (max-width: 590px) {
+  .scenario-fields { grid-template-columns: minmax(0, 1fr); }
+  .chat-turn { max-width: 95%; }
+}

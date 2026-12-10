@@ -14,13 +14,18 @@ expose publicly.
 
 from __future__ import annotations
 
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import Body, FastAPI, HTTPException, Path, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import Field
+from starlette.concurrency import run_in_threadpool
 
+from vericlaim.agents.vocabulary import CANONICAL_PARTS, DAMAGE_TYPES, IMAGE_QUALITIES, SEVERITIES
+from vericlaim.api.assistant import reply as assistant_reply
+from vericlaim.api.uploads import MAX_UPLOAD_BODY_BYTES, UploadRequestError, read_upload
+from vericlaim.assistant.service import Assistant, AssistantError, AssistantRequest
 from vericlaim.core.base import ContractModel
 from vericlaim.pipeline import exports, views
 from vericlaim.pipeline.actions import MAX_CHANGES, ActionError, run_replay, run_what_if
@@ -35,6 +40,7 @@ from vericlaim.pipeline.models import (
     RunStatus,
 )
 from vericlaim.pipeline.runs import RunStore
+from vericlaim.pipeline.uploads import UploadError, analyze_upload
 from vericlaim.reasoning.config import ReasoningConfig, Thresholds
 from vericlaim.reasoning.replay import ReplayReport
 from vericlaim.reasoning.whatif import AddObservation, AddRepairEstimate, ReplaceValue
@@ -68,9 +74,15 @@ def _error(status: int, code: str, message: str, details: Any = None) -> HTTPExc
     )
 
 
-def create_app(coordinator: Coordinator | None = None, store: RunStore | None = None) -> FastAPI:
+def create_app(
+    coordinator: Coordinator | None = None,
+    store: RunStore | None = None,
+    *,
+    assistant: Assistant | None = None,
+) -> FastAPI:
     coord = coordinator or Coordinator()
-    runs = store or RunStore()
+    runs = store if store is not None else RunStore()
+    chat = assistant or Assistant()
     app = FastAPI(
         title="VeriClaim API",
         version="0.4.0",
@@ -87,7 +99,12 @@ def create_app(coordinator: Coordinator | None = None, store: RunStore | None = 
     @app.middleware("http")
     async def limit_body(request: Request, call_next):  # type: ignore[no-untyped-def]
         length = request.headers.get("content-length")
-        if length is not None and (not length.isdigit() or int(length) > MAX_BODY_BYTES):
+        limit = (
+            MAX_UPLOAD_BODY_BYTES if request.url.path == "/api/claims/upload" else MAX_BODY_BYTES
+        )
+        if length is not None and (
+            not length.isascii() or not length.isdigit() or len(length) > 10 or int(length) > limit
+        ):
             return JSONResponse(
                 status_code=413,
                 content={"error": {"code": "invalid_input", "message": "request body too large"}},
@@ -137,6 +154,17 @@ def create_app(coordinator: Coordinator | None = None, store: RunStore | None = 
             "run_capacity": runs.capacity,
         }
 
+    @app.get("/api/assistant", tags=["assistant"])
+    def assistant_status() -> dict[str, str | bool | None]:
+        return chat.status()
+
+    @app.post("/api/assistant", tags=["assistant"])
+    def assistant_message(request: AssistantRequest) -> dict[str, Any]:
+        try:
+            return assistant_reply(chat, request, coord, runs)
+        except AssistantError as exc:
+            raise _error(exc.status, "assistant_unavailable", str(exc)) from None
+
     @app.get("/api/claims", tags=["claims"])
     def list_claims() -> list[ClaimEntry]:
         """Official sample and synthetic claims (no expected label)."""
@@ -161,8 +189,79 @@ def create_app(coordinator: Coordinator | None = None, store: RunStore | None = 
             raise _error(404, "not_found", run.errors[0].message if run.errors else "invalid claim")
         if run.status is RunStatus.LIVE_NOT_AUTHORIZED:
             raise _error(400, "live_not_authorized", run.errors[0].message)
+        run = run.model_copy(update={"input_origin": "catalogue"})
         runs.add(run)
         return views.summary(run)
+
+    @app.post(
+        "/api/claims/upload",
+        status_code=201,
+        tags=["claims"],
+        openapi_extra={
+            "requestBody": {
+                "required": True,
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": ["claim"],
+                            "properties": {
+                                "claim": {"type": "string", "format": "binary"},
+                                "attachments": {
+                                    "type": "array",
+                                    "items": {"type": "string", "format": "binary"},
+                                },
+                                "mode": {
+                                    "type": "string",
+                                    "enum": [mode.value for mode in RunMode],
+                                },
+                                "claim_id": {"type": "string"},
+                                "confirm_live_synthetic": {"type": "boolean"},
+                                "max_attempts": {"type": "integer"},
+                            },
+                        }
+                    }
+                },
+            }
+        },
+    )
+    async def upload(request: Request) -> dict[str, Any]:
+        """Stage a synthetic JSON dossier and its attachments, then use the same M4 pipeline."""
+        try:
+            name, claim, attachments, options = await read_upload(request)
+            run = await run_in_threadpool(
+                analyze_upload,
+                coord,
+                name,
+                claim,
+                attachments,
+                mode=options.mode,
+                claim_id=options.claim_id,
+                confirm_live_synthetic=options.confirm_live_synthetic,
+                max_attempts=options.max_attempts,
+            )
+        except UploadRequestError as exc:
+            raise _error(exc.status, "invalid_input", str(exc)) from None
+        except UploadError as exc:
+            raise _error(422, "invalid_input", str(exc)) from None
+        if run.status is RunStatus.INVALID_INPUT:
+            raise _error(422, "invalid_input", "the uploaded file contains no matching valid claim")
+        if run.status is RunStatus.LIVE_NOT_AUTHORIZED:
+            raise _error(
+                400, "live_not_authorized", "live mode requires synthetic-data confirmation"
+            )
+        run = run.model_copy(update={"input_origin": "upload"})
+        runs.add(run)
+        return views.summary(run)
+
+    @app.get("/api/scenarios/options", tags=["runs"])
+    def scenario_options() -> dict[str, tuple[str, ...]]:
+        return {
+            "parts": CANONICAL_PARTS,
+            "damage_types": DAMAGE_TYPES,
+            "severities": SEVERITIES,
+            "image_qualities": IMAGE_QUALITIES,
+        }
 
     @app.get("/api/runs", tags=["runs"])
     def list_runs() -> list[dict[str, Any]]:
@@ -215,6 +314,44 @@ def create_app(coordinator: Coordinator | None = None, store: RunStore | None = 
             if r and r.decision
             else [],
         }
+
+    @app.get("/api/runs/{run_id}/images", tags=["runs"])
+    def list_images(run_id: RunId) -> dict[str, Any]:
+        return {
+            "images": [
+                {
+                    **preview.model_dump(mode="json"),
+                    "has_original": preview.original_png is not None,
+                }
+                for preview in get_run(run_id).images
+            ]
+        }
+
+    @app.get(
+        "/api/runs/{run_id}/images/{attachment_id}/{variant}",
+        tags=["runs"],
+        response_class=Response,
+        responses={200: {"content": {"image/png": {}}}},
+    )
+    def get_image(
+        run_id: RunId,
+        attachment_id: str,
+        variant: Literal["inference", "original"],
+    ) -> Response:
+        preview = next(
+            (item for item in get_run(run_id).images if item.attachment_id == attachment_id),
+            None,
+        )
+        if preview is None:
+            raise _error(404, "not_found", "image preview not found")
+        content = preview.original_png if variant == "original" else preview.inference_png
+        if content is None:
+            raise _error(404, "not_found", "image preview variant not found")
+        return Response(
+            content,
+            media_type="image/png",
+            headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"},
+        )
 
     @app.get("/api/runs/{run_id}/graph", tags=["runs"])
     def get_graph(run_id: RunId) -> dict[str, Any]:

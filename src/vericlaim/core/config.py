@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     ai_provider: Literal["gemini", "mock"] = "gemini"
     gemini_api_key: SecretStr | None = None
     gemini_model: str | None = None
+    vericlaim_assistant_enabled: bool = False
+    vericlaim_assistant_model: str | None = None
     ai_timeout_seconds: float = Field(default=30.0, gt=0, le=600, allow_inf_nan=False)
     ai_max_retries: int = Field(default=1, ge=0, le=5)
 
@@ -32,7 +34,7 @@ class Settings(BaseSettings):
     def _blank_key_is_none(cls, value: object) -> object:
         return None if isinstance(value, str) and not value.strip() else value
 
-    @field_validator("gemini_model", mode="before")
+    @field_validator("gemini_model", "vericlaim_assistant_model", mode="before")
     @classmethod
     def _blank_model_is_none(cls, value: object) -> object:
         return None if isinstance(value, str) and not value.strip() else value

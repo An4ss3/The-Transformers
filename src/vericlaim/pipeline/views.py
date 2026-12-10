@@ -257,6 +257,7 @@ def summary(run: AnalysisRun) -> dict[str, Any]:
     return {
         "run_id": run.run_id,
         "claim_id": run.claim_id,
+        "input_origin": run.input_origin,
         "created_at": run.created_at.isoformat(),
         "status": run.status.value,
         "marker": run.marker,

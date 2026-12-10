@@ -38,3 +38,42 @@ npm run lint
 npm run build
 npm start
 ```
+
+## Import, aperçus et scénarios
+
+**Importer un dossier** accepte un fichier JSON UTF-8 de 256 Kio maximum et jusqu’à
+huit pièces de 5 Mio chacune. Le JSON doit référencer les pièces par leur nom simple.
+La zone “Images” présente les versions rasterisées par le pipeline, avec les cadres
+rapportés sur la version préparée. Les données binaires restent hors des exports JSON.
+
+What-If permet de remplacer un montant ou une date, d’ajouter un devis hypothétique
+ou d’ajouter une observation. Les résultats continuent à provenir du moteur M3.
+
+## Assistant Gemini facultatif
+
+Dans le fichier `.env` à la racine du dépôt, activer l’assistant et définir une clé
+privée côté API :
+
+```dotenv
+VERICLAIM_ASSISTANT_ENABLED=true
+GEMINI_API_KEY=
+VERICLAIM_ASSISTANT_MODEL=gemini-4-hydrogen
+```
+
+Si `VERICLAIM_ASSISTANT_MODEL` reste vide, le service utilise `GEMINI_MODEL`.
+Le service charge [le prompt système](../src/vericlaim/assistant/SYSTEM_PROMPT.md)
+et [le guide de capacités](../src/vericlaim/assistant/SKILLS.md) côté serveur.
+Le modèle choisit une action structurée. FastAPI valide les paramètres et exécute
+une action autorisée via le pipeline existant.
+
+Exemples de demandes :
+
+- « Analyse CLM-SYN-001 en mode déterministe » depuis la page Assistant.
+- « Explique cette orientation » depuis l’onglet Assistant d’une décision validée.
+- « Rejoue cette analyse », « exporte la décision » ou « simule une déclaration à
+  1 850 € » dans le contexte d’une analyse du catalogue.
+
+L’assistant requiert l’autorisation affichée avant d’envoyer la question à Gemini.
+Il reçoit seulement un contexte synthétique borné provenant du catalogue. Les
+dossiers importés ne servent pas de contexte à l’assistant. Les analyses et
+simulations lancées par le chat utilisent les modes hors ligne.

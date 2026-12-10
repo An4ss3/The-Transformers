@@ -15,6 +15,11 @@ export const statusLabels: Record<string, string> = {
   DERIVED_FROM: "Dérive de", GOVERNED_BY: "Régi par",
   applicable: "Applicable", not_applicable: "Non applicable", ambiguous: "Ambiguë",
   missing_information: "Information manquante", success: "Terminé", skipped: "Ignoré",
+  declared_amount: "Montant déclaré", repair_amount: "Montant du devis", incident_date: "Date du sinistre",
+  estimate_date: "Date du devis", policy_deductible: "Franchise", damage_visible: "Dommage visible",
+  no_damage_visible: "Aucun dommage visible", region_not_visible: "Zone hors champ",
+  inconclusive: "Non concluant", good: "Bonne", acceptable: "Acceptable", poor: "Faible",
+  unusable: "Inutilisable", minor: "Mineur", moderate: "Modéré", severe: "Sévère",
   unavailable: "Indisponible", failed: "Échec", rejected: "Rejeté", decided: "Décidé",
 };
 

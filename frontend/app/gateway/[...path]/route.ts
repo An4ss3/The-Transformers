@@ -1,12 +1,44 @@
 import { backendUrl } from "@/lib/backend";
 
 const claim = /^claims\/[A-Za-z0-9_-]+\/live-plan$/;
-const run = /^runs\/run-[a-f0-9]+(?:\/(decision|evidence|reasoning|graph|audit))?$/;
-const action = /^runs\/run-[a-f0-9]+\/(what-if|replay)$/;
+const run = /^runs\/run-[a-f0-9]{12}(?:\/(decision|evidence|reasoning|graph|audit|images))?$/;
+const image = /^runs\/run-[a-f0-9]{12}\/images\/[A-Za-z0-9_-]{1,100}\/(inference|original)$/;
+const action = /^runs\/run-[a-f0-9]{12}\/(what-if|replay)$/;
 const maxBytes = 64 * 1024;
+const uploadMaxBytes = (8 * 5 * 1024 + 256 + 64) * 1024;
 
 function problem(message: string, status: number) {
   return Response.json({ error: { message } }, { status });
+}
+
+async function boundedBody(req: Request, limit: number): Promise<Uint8Array<ArrayBuffer> | null> {
+  const declaredLength = Number(req.headers.get("content-length") || 0);
+  if (!Number.isSafeInteger(declaredLength) || declaredLength > limit) return null;
+  const reader = req.body?.getReader();
+  if (!reader) return new Uint8Array(0);
+  const chunks: Uint8Array[] = [];
+  let length = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      length += value.byteLength;
+      if (length > limit) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const body = new Uint8Array(length);
+  let position = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, position);
+    position += chunk.byteLength;
+  }
+  return body;
 }
 
 async function forward(req: Request, context: { params: Promise<{ path: string[] }> }) {
@@ -17,44 +49,31 @@ async function forward(req: Request, context: { params: Promise<{ path: string[]
   const { path } = await context.params;
   const key = path.join("/");
   const read = req.method === "GET";
-  const allowed = read ? key === "claims" || key === "runs" || claim.test(key) || run.test(key)
-    : key === "claims/analyze" || action.test(key);
+  const upload = key === "claims/upload";
+  const isImage = image.test(key);
+  const allowed = read
+    ? ["claims", "runs", "assistant", "scenarios/options"].includes(key) ||
+      claim.test(key) || run.test(key) || isImage
+    : ["claims/analyze", "assistant"].includes(key) || upload || action.test(key);
   if (!allowed) return problem("Endpoint indisponible.", 404);
 
-  let body: string | undefined;
-  if (!read) {
-    const origin = req.headers.get("origin");
-    if (origin && new URL(`http://${host}`).origin !== origin) {
-      return problem("Origine non autorisée.", 403);
-    }
-    if (!req.headers.get("content-type")?.startsWith("application/json")) {
-      return problem("Le corps de la requête doit être au format JSON.", 415);
-    }
-    const declaredLength = Number(req.headers.get("content-length") || 0);
-    if (declaredLength > maxBytes) return problem("Requête trop volumineuse.", 413);
-    const reader = req.body?.getReader();
-    const chunks: Uint8Array[] = [];
-    let length = 0;
-    if (reader) {
-      try {
-        for (;;) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          length += value.byteLength;
-          if (length > maxBytes) {
-            await reader.cancel();
-            return problem("Requête trop volumineuse.", 413);
-          }
-          chunks.push(value);
-        }
-      } finally {
-        reader.releaseLock();
-      }
-    }
-    body = Buffer.concat(chunks).toString("utf8");
-  }
-
+  let body: Uint8Array<ArrayBuffer> | undefined;
+  const type = req.headers.get("content-type") || "";
   try {
+    if (!read) {
+      const origin = req.headers.get("origin");
+      if (origin && new URL(`http://${host}`).origin !== origin) {
+        return problem("Origine non autorisée.", 403);
+      }
+      const expected = upload ? "multipart/form-data" : "application/json";
+      if (type.split(";")[0].trim().toLowerCase() !== expected) {
+        return problem("Format du corps de requête non autorisé.", 415);
+      }
+      const incoming = await boundedBody(req, upload ? uploadMaxBytes : maxBytes);
+      if (!incoming) return problem("Requête trop volumineuse.", 413);
+      body = incoming;
+    }
+
     const target = backendUrl(`/api/${key}`);
     if (read && claim.test(key)) {
       const max = new URL(req.url).searchParams.get("max_attempts");
@@ -62,15 +81,22 @@ async function forward(req: Request, context: { params: Promise<{ path: string[]
     }
     const response = await fetch(target, {
       method: req.method,
-      headers: read ? undefined : { "content-type": "application/json" },
+      headers: read ? undefined : { "content-type": type },
       body,
       cache: "no-store",
       redirect: "error",
       signal: AbortSignal.any([req.signal, AbortSignal.timeout(read ? 10_000 : 180_000)]),
     });
+    if (isImage && response.ok && response.headers.get("content-type") !== "image/png") {
+      return problem("Aperçu d’image non valide.", 502);
+    }
     return new Response(response.body, {
       status: response.status,
-      headers: { "content-type": "application/json", "cache-control": "no-store" },
+      headers: {
+        "content-type": isImage && response.ok ? "image/png" : "application/json",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+      },
     });
   } catch (error) {
     if (error instanceof Error && error.name === "TimeoutError") {
