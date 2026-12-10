@@ -1,0 +1,482 @@
+{
+  "format": "vericlaim.e2e.v1",
+  "notice": "End-to-end run of the official synthetic claims. Known development labels; not a measure of real-world accuracy.",
+  "mode": "simulation",
+  "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+  "external_requests": 0,
+  "attempts_used": 0,
+  "total_tokens": 0,
+  "summary": {
+    "claims": 5,
+    "labelled": 4,
+    "correct": 4,
+    "mismatches": {},
+    "published": 5,
+    "l3_validated": 5,
+    "evidence_store_schema_valid": 5,
+    "total_ms_mean": 85.003,
+    "total_ms_max": 197.588
+  },
+  "rows": [
+    {
+      "claim_id": "CLM-DEMO-001",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "requested_mode": "simulation",
+      "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+      "simulated": true,
+      "live_inference": false,
+      "live_complete": false,
+      "reevaluated_from_handoff": false,
+      "model": "mock-deterministic",
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [
+        {
+          "task": "damage_observation",
+          "outcome": "success",
+          "attempts": 1,
+          "http_status": null,
+          "latency_ms": 0.408,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        {
+          "task": "damage_observation",
+          "outcome": "success",
+          "attempts": 1,
+          "http_status": null,
+          "latency_ms": 0.545,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        {
+          "task": "damage_observation",
+          "outcome": "success",
+          "attempts": 1,
+          "http_status": null,
+          "latency_ms": 0.272,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        }
+      ],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "success"
+      },
+      "evidence_counts": {
+        "total": 35,
+        "case": 30,
+        "by_source": {
+          "form": 10,
+          "pdf": 5,
+          "image": 15,
+          "contract": 5
+        },
+        "simulated": 15
+      },
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-02"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 69.378,
+      "reasoning_ms": 7.925,
+      "total_ms": 197.588,
+      "errors": [],
+      "missing_information": [
+        "[not_provided] incident type not provided",
+        "[unresolved_reference] policy POL-SYN-001 not found in data/synthetic-dataset/policies.json",
+        "C-01: missing incident type",
+        "C-02: missing incident type"
+      ]
+    },
+    {
+      "claim_id": "CLM-SYN-001",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "requested_mode": "simulation",
+      "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+      "simulated": true,
+      "live_inference": false,
+      "live_complete": false,
+      "reevaluated_from_handoff": false,
+      "model": "mock-deterministic",
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [
+        {
+          "task": "damage_observation",
+          "outcome": "success",
+          "attempts": 1,
+          "http_status": null,
+          "latency_ms": 0.569,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        }
+      ],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "success"
+      },
+      "evidence_counts": {
+        "total": 28,
+        "case": 23,
+        "by_source": {
+          "form": 12,
+          "pdf": 5,
+          "image": 6,
+          "contract": 5
+        },
+        "simulated": 6
+      },
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 22.038,
+      "reasoning_ms": 10.062,
+      "total_ms": 80.957,
+      "errors": [],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided"
+      ],
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "eligible_amount_eur": 1550.0
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "requested_mode": "simulation",
+      "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+      "simulated": true,
+      "live_inference": false,
+      "live_complete": false,
+      "reevaluated_from_handoff": false,
+      "model": "mock-deterministic",
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [
+        {
+          "task": "damage_observation",
+          "outcome": "success",
+          "attempts": 1,
+          "http_status": null,
+          "latency_ms": 0.624,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        }
+      ],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "skipped",
+        "vision-agent": "success"
+      },
+      "evidence_counts": {
+        "total": 23,
+        "case": 18,
+        "by_source": {
+          "form": 13,
+          "pdf": 0,
+          "image": 5,
+          "contract": 5
+        },
+        "simulated": 5
+      },
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "unknown",
+      "fraud_status": "incomplete",
+      "fraud_score": null,
+      "fraud_concern": "unknown",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-03"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 22.397,
+      "reasoning_ms": 8.579,
+      "total_ms": 72.954,
+      "errors": [],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided",
+        "[no_attachment_of_type] the claim provides no document attachment",
+        "C-03: missing repair estimate with an amount",
+        "Fraud assessment prerequisite missing (FIN-001: documented repair amount)",
+        "Fraud assessment prerequisite missing (TMP-001: related estimate date)"
+      ],
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "requested_mode": "simulation",
+      "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+      "simulated": true,
+      "live_inference": false,
+      "live_complete": false,
+      "reevaluated_from_handoff": false,
+      "model": "mock-deterministic",
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [
+        {
+          "task": "damage_observation",
+          "outcome": "success",
+          "attempts": 1,
+          "http_status": null,
+          "latency_ms": 0.371,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        }
+      ],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "success"
+      },
+      "evidence_counts": {
+        "total": 29,
+        "case": 24,
+        "by_source": {
+          "form": 13,
+          "pdf": 5,
+          "image": 6,
+          "contract": 5
+        },
+        "simulated": 6
+      },
+      "coverage": "undetermined",
+      "route": "fraud_review",
+      "fraud_risk": "high",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.65,
+      "fraud_concern": "high",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 20.525,
+      "reasoning_ms": 6.145,
+      "total_ms": 64.528,
+      "errors": [],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided"
+      ],
+      "expected": {
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "requested_mode": "simulation",
+      "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+      "simulated": true,
+      "live_inference": false,
+      "live_complete": false,
+      "reevaluated_from_handoff": false,
+      "model": "mock-deterministic",
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "skipped"
+      },
+      "evidence_counts": {
+        "total": 22,
+        "case": 17,
+        "by_source": {
+          "form": 12,
+          "pdf": 5,
+          "image": 0,
+          "contract": 5
+        },
+        "simulated": 0
+      },
+      "coverage": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.15,
+      "fraud_concern": "low",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-02"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 2.914,
+      "reasoning_ms": 4.046,
+      "total_ms": 8.986,
+      "errors": [],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided",
+        "[no_attachment_of_type] the claim provides no image attachment"
+      ],
+      "expected": {
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "required_citations": [
+          "C-02"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true
+      },
+      "mismatches": [],
+      "correct": true
+    }
+  ]
+}

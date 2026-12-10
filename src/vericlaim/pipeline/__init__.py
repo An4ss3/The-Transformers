@@ -1,1 +1,1 @@
-"""Deterministic orchestration (planned for M4)."""
+"""M4 application layer: deterministic coordinator, run storage, exports and views."""

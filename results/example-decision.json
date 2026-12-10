@@ -1,0 +1,28 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 1550.0,
+  "citations": [
+    "ev-form-incident-type",
+    "ev-policy-record-coverages",
+    "ev-form-incident-date",
+    "ev-policy-record-start-date",
+    "ev-policy-record-end-date",
+    "ev-contract-c-01",
+    "ev-pdf-att-2-repair-amount",
+    "ev-policy-record-deductible",
+    "ev-form-declared-amount",
+    "ev-contract-c-05",
+    "ev-pdf-att-2-estimate-date",
+    "ev-pdf-att-2-repair-parts",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.85,
+  "needs_human_review": false,
+  "explanation": "Collision under collision_damage coverage, within the policy period, with consistent evidence: covered under C-01. Eligible amount = 1850.0 EUR supported amount - 300.0 EUR deductible = 1550.00 EUR. FraudDNA index 0.0 (low concern; heuristic, not a probability) from no eligible signal."
+}

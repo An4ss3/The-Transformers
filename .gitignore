@@ -52,6 +52,11 @@ results/m3/evaluation.json
 results/m3/deterministic/
 results/m3/fixtures-simulated/
 results/m3/handoff/
+# M4 runtime decision files. results/m4/e2e-*.json are the committed run records;
+# results/m4/live/ is kept (sanitized live handoffs, EvidenceStores and decisions).
+results/m4/deterministic/
+results/m4/simulation/
+results/m4/*-reevaluated/
 
 # Downloaded AI models
 models/
