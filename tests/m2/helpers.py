@@ -148,3 +148,42 @@ def vision_fields(**overrides: Any) -> dict[str, Any]:
     }
     data.update(overrides)
     return data
+
+
+def generation_fields(**overrides: Any) -> dict[str, Any]:
+    """``vision_fields()`` expressed in the provider-facing ``vision-gen-v1`` shape."""
+    data: dict[str, Any] = {
+        "image_quality": "good",
+        "quality_issues": [],
+        "vehicle_visible": True,
+        "view": "left_side",
+        "visible_parts": ["left_front_door", "left_rear_door", "left_front_wheel"],
+        "observations": [
+            {
+                "part": "left_front_door",
+                "status": "damage_visible",
+                "damage_type": "dent",
+                "severity": "moderate",
+                "confidence": 0.95,
+                "bbox": [0.38, 0.4, 0.52, 0.57],
+            },
+            {
+                "part": "left_rear_door",
+                "status": "no_damage_visible",
+                "damage_type": "none",
+                "severity": "none",
+                "confidence": 0.8,
+                "bbox": [],
+            },
+            {
+                "part": "right_front_door",
+                "status": "region_not_visible",
+                "damage_type": "unknown",
+                "severity": "unknown",
+                "confidence": 0.5,
+                "bbox": [],
+            },
+        ],
+    }
+    data.update(overrides)
+    return data

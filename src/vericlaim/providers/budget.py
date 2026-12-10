@@ -51,6 +51,10 @@ class BudgetedProvider:
     def call_records(self) -> list[ProviderCallRecord]:
         return getattr(self.inner, "call_records", [])
 
+    def generation_schema_version(self, task: str) -> str | None:
+        inner = getattr(self.inner, "generation_schema_version", None)
+        return inner(task) if callable(inner) else None
+
     @property
     def worst_case_attempts(self) -> int:
         return 1 + max(0, int(getattr(self.inner, "max_retries", 0)))

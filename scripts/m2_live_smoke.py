@@ -1,8 +1,9 @@
-"""Opt-in live Gemini smoke test (2 generation requests). NOT part of pytest.
+"""Opt-in live Gemini smoke test. NOT part of pytest.
 
-Outbound attempts are capped at ``2 * (1 + AI_MAX_RETRIES)``: 4 with the default
-``AI_MAX_RETRIES=1``, 2 with ``AI_MAX_RETRIES=0``. Retries happen only for transient
-errors.
+``--only vision`` / ``--only document`` sends a single generation request;
+the default (``both``) sends 2. Outbound attempts are capped at
+``requests * (1 + AI_MAX_RETRIES)``, so with ``AI_MAX_RETRIES=0`` and ``--only vision``
+exactly 1 attempt is possible. Retries happen only for transient errors.
 
 Run only after confirming that the configured Google project is on the FREE tier
 (no billing) and that sending synthetic test inputs to the Gemini API is allowed::
@@ -55,6 +56,12 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="list models available to the key (no generation request)",
     )
+    parser.add_argument(
+        "--only",
+        choices=("vision", "document", "both"),
+        default="both",
+        help="run only the vision or only the document request (default: both)",
+    )
     args = parser.parse_args(argv)
     if not args.confirmed:
         print(
@@ -78,7 +85,6 @@ def main(argv: list[str] | None = None) -> int:
     except ProviderError as exc:
         print(f"LIVE GEMINI NOT VERIFIED: {exc.error.message}")
         return 1
-    provider = BudgetedProvider(gemini, max_attempts=2 * (1 + gemini.max_retries))
     limits = AttachmentLimits()
     loaded = LoadedAttachment(
         attachment_id="att-1",
@@ -114,6 +120,17 @@ def main(argv: list[str] | None = None) -> int:
             SYNTHETIC_TEXT.encode(),
         ),
     ]
+    if args.only != "both":
+        requests = [
+            r
+            for r in requests
+            if r[0].task == (VISION_TASK if args.only == "vision" else DOCUMENT_TASK)
+        ]
+    provider = BudgetedProvider(gemini, max_attempts=len(requests) * (1 + gemini.max_retries))
+    print(
+        f"running {args.only}: {len(requests)} request(s), at most "
+        f"{provider.max_attempts} outbound attempt(s), model={gemini.model}"
+    )
     ok = 0
     for request, content in requests:
         try:

@@ -11,7 +11,7 @@ import pytest
 from google.genai import errors as genai_errors
 from pydantic import SecretStr
 
-from tests.m2.helpers import vision_fields
+from tests.m2.helpers import generation_fields, vision_fields
 from vericlaim.agents.prompts import (
     DOCUMENT_INSTRUCTIONS,
     DOCUMENT_OUTPUT_SCHEMA,
@@ -20,6 +20,7 @@ from vericlaim.agents.prompts import (
     VISION_INSTRUCTIONS,
     VISION_OUTPUT_SCHEMA,
 )
+from vericlaim.agents.vision_schema import VISION_GENERATION_SCHEMA
 from vericlaim.core.config import Settings
 from vericlaim.core.enums import ErrorCode
 from vericlaim.providers.base import ExtractionRequest, ProviderError, StructuredExtractionProvider
@@ -124,7 +125,7 @@ def _api_error(cls: type, code: int, status: str, details: list[Any] | None = No
 
 
 def test_valid_structured_output() -> None:
-    provider, client, _ = _provider(_response(json.dumps(vision_fields())))
+    provider, client, _ = _provider(_response(json.dumps(generation_fields())))
     assert isinstance(provider, StructuredExtractionProvider)
     response = provider.extract(_vision_request(), b"\x89PNG fake bytes")
     assert response.simulated is False
@@ -138,7 +139,14 @@ def test_valid_structured_output() -> None:
     assert call["model"] == MODEL
     config = call["config"]
     assert config.response_mime_type == "application/json"
-    assert config.response_json_schema["required"] == VISION_OUTPUT_SCHEMA["required"]
+    assert config.response_json_schema == VISION_GENERATION_SCHEMA  # compact, not strict
+    assert response.fields["observations"][0]["bbox"] == {
+        "x_min": 0.38,
+        "y_min": 0.4,
+        "x_max": 0.52,
+        "y_max": 0.57,
+    }
+    assert "bbox" not in response.fields["observations"][1]  # [] means no localization
     assert config.temperature == 0.0
     assert config.candidate_count == 1
     assert config.tools is None
@@ -169,12 +177,16 @@ def test_text_documents_are_wrapped_as_untrusted_data() -> None:
     ("response", "code", "fragment"),
     [
         (_response("{not json"), ErrorCode.SCHEMA_INVALID, "not valid JSON"),
-        (_response('{"image_quality": "great"}'), ErrorCode.SCHEMA_INVALID, "violates the schema"),
+        (
+            _response('{"image_quality": "great"}'),
+            ErrorCode.SCHEMA_INVALID,
+            "violates the vision-gen-v1 generation schema",
+        ),
         (_response("[1, 2]"), ErrorCode.SCHEMA_INVALID, "not an object"),
         (
-            _response(json.dumps({**vision_fields(), "coverage_decision": "covered"})),
+            _response(json.dumps({**generation_fields(), "coverage_decision": "covered"})),
             ErrorCode.SCHEMA_INVALID,
-            "violates the schema",
+            "cannot be mapped from vision-gen-v1: $: unexpected coverage_decision",
         ),
         (_response(""), ErrorCode.EXTRACTION_FAILED, "empty response text"),
         (_response(None, finish="NONE"), ErrorCode.EXTRACTION_FAILED, "no candidate"),
@@ -255,7 +267,7 @@ def test_non_transient_errors_are_not_retried(exc: Exception, code: ErrorCode) -
     ],
 )
 def test_transient_errors_retry_once_then_succeed(transient: Exception) -> None:
-    provider, client, sleeps = _provider(transient, _response(json.dumps(vision_fields())))
+    provider, client, sleeps = _provider(transient, _response(json.dumps(generation_fields())))
     response = provider.extract(_vision_request(), b"img")
     assert response.fields["image_quality"] == "good"
     assert len(client.calls) == 2
@@ -316,7 +328,7 @@ def test_client_is_lazy_and_creation_makes_no_request() -> None:
 def test_budget_counts_outbound_attempts_including_retries() -> None:
     """Budget 4: call 1 retries (2 attempts), call 2 succeeds (1), call 3 needs a worst case
     of 2 but only 1 attempt remains, so it is refused without being sent."""
-    ok = _response(json.dumps(vision_fields()))
+    ok = _response(json.dumps(generation_fields()))
     timeout = httpx2.ReadTimeout("timed out")
     provider, client, _ = _provider(timeout, ok, ok, ok, retries=1)
     budgeted = BudgetedProvider(provider, max_attempts=4)

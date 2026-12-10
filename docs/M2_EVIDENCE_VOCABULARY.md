@@ -170,7 +170,9 @@ The four observation statuses are never equivalent:
 approximate, model-estimated localization; it is never fabricated when absent.
 
 Grounding keys on every image item: `original_ref` (path as written in the claim),
-`attachment_sha256` (raw bytes processed), `preprocessing` (`source_format`,
+`generation_schema_version` (only when a provider-facing schema such as `vision-gen-v1` was
+used; `schema_version` always names the strict validation schema), `attachment_sha256`
+(raw bytes processed), `preprocessing` (`source_format`,
 `model_input_media_type`, `original_size`, `model_input_size`, `steps`,
 `synthetic_rendering`), `request_id`, `prompt_version`, `schema_version`,
 `observation_method` (`ai_vision` or `simulated_ai_vision`), `synthetic_rendering`.

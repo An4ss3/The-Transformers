@@ -64,10 +64,40 @@ and the attachment base directory, which the M1 `NormalizedClaim` deliberately d
   reference); instruction-like quotations are refused. On scanned pages, values are marked
   `model_asserted_no_text_layer`, `quality: partial`, confidence ≤ 0.6.
   A deterministic value is never overwritten. AI disagreement is stored as `cross_check`.
-* **Vision**: one structured request per image; the response must pass the JSON schema and
+* **Vision**: one structured request per image. Gemini receives a compact *generation*
+  schema (`vision-gen-v1`, see "Dual vision schemas" below). Each response is mapped
+  explicitly to the strict internal schema (`vision-schema-v1`) and must pass it plus
   semantic checks (consistent status/type/severity, parts visible, valid bbox rectangles,
   no conclusion on an unusable image, no duplicate parts). Any violation rejects the whole
   response for that image.
+
+## Dual vision schemas (M2.1 patch)
+
+The first live run (`gemini-4-hydrogen`) rejected the strict vision schema with
+`400 INVALID_ARGUMENT: ... too many states for serving`. The cause was the strict schema
+used as a decoding grammar: 86 enum values (two 27-value part enums, an 11-value view
+enum), `maxItems` 20/30/5 bounds, which duplicate the item grammar per position, 10
+numeric bounds, and 4 optional properties including a nested optional `bbox` object.
+
+| | Strict internal `vision-schema-v1` (unchanged) | Generation `vision-gen-v1` (sent to Gemini) |
+| --- | --- | --- |
+| Enum values | 86 | 21 (`image_quality`, `status`, `damage_type`, `severity`) |
+| Part / view codes | enums | plain strings; allowed codes listed in descriptions |
+| Array / numeric bounds | 3 `maxItems`, 10 `minimum`/`maximum` | none |
+| Optional properties | 4 | 0 (all required) |
+| `bbox` | optional nested object | required flat array: `[]` or `[x_min, y_min, x_max, y_max]` |
+| `notes` | optional | removed |
+| Objects | 3 | 2 |
+
+Only vision uses the adapter. The document schema is sent unchanged, and it worked live.
+The adapter (`agents/vision_schema.py`) refuses missing or unknown keys and bboxes that are
+not `[]` or 4 numbers. It normalizes code formatting only (trim, lowercase,
+spaces/hyphens → `_`), never synonyms. Every mapped response is then validated against
+the strict schema (bounds, part enums, `[0,1]` coordinates, confidence range), the
+semantic checks and the evidence contracts. `MockProvider` and the fixtures keep using the
+strict schema. Evidence `schema_version` stays `vision-schema-v1` (the contract the
+output was validated against). When a provider-facing schema was used, image evidence
+also records `generation_schema_version` (`vision-gen-v1`); mock evidence does not.
 
 ## Quality controls and provenance
 
@@ -123,9 +153,17 @@ Scanned pages cannot be cross-checked against a text layer.
 
 ## Current limitations
 
-* **Status: implemented and tested offline; live Gemini verification pending.** The
-  Vision Agent is **not empirically validated**: no genuine model output has been observed
-  and real-model vision quality is unmeasured.
+* **Status:**
+  * document integration: live verified;
+  * vision integration: live verified;
+  * dual-schema architecture: live verified;
+  * vision accuracy on real vehicle photographs: not evaluated;
+  * visual localization/orientation uncertainty: documented;
+  * VehiDE benchmark: deferred.
+
+  See [M2_LIVE_VALIDATION.md](M2_LIVE_VALIDATION.md). One live response: damage localized
+  in the image (IoU 0.869), but side and door position wrong (`right_rear_door` vs the
+  reference's left front door).
 * The official images are synthetic vector drawings. Results on them say nothing about real
   vehicle photographs. The VehiDE evaluation is future work.
 * The document parser covers labeled-line layouts. Tables and free prose rely on the AI fallback.

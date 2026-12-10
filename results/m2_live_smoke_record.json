@@ -1,0 +1,121 @@
+{
+  "record": "M2 live Gemini smoke-test results (sanitized)",
+  "source": "Values as reported by the supervisor from manual runs of scripts/m2_live_smoke.py. They were not re-run or re-measured. No credentials, no request payloads, no raw model text.",
+  "provider": "gemini (Gemini Developer API, free tier as confirmed by the user)",
+  "model": "gemini-4-hydrogen",
+  "inputs": {
+    "document": "3-line synthetic estimate text embedded in scripts/m2_live_smoke.py (reference DEV-SMOKE-1)",
+    "vision": "data/sample-claim/damage-left-side.svg after text-label removal (svg_text_removed:4), rasterized to 1200x700 PNG; no label text was sent"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "patch_level": "before M2.1 dual-schema patch (both requests)",
+      "outbound_attempts": "2/2",
+      "requests": [
+        {
+          "task": "document_fields",
+          "outcome": "success",
+          "category": "successful document inference",
+          "latency_ms": 6108.766,
+          "tokens": {"prompt": 1225, "output": 129, "total": 1690, "not_itemized": 336},
+          "fields": {
+            "document_type": "repair_estimate",
+            "estimate_reference": "DEV-SMOKE-1",
+            "estimate_date": "2026-11-18",
+            "repair_amount": {"value": 1640, "currency": "EUR"}
+          },
+          "quotations_returned": true
+        },
+        {
+          "task": "damage_observation",
+          "outcome": "extraction_failed",
+          "category": "rejected vision schema",
+          "http_status": 400,
+          "error": "INVALID_ARGUMENT: The specified schema produces a constraint that has too many states for serving.",
+          "latency_ms": 15680.346,
+          "schema_sent": "vision-schema-v1 (strict schema used as generation schema)"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "patch_level": "after M2.1 patch, --only vision, AI_MAX_RETRIES=0",
+      "requests": [
+        {
+          "task": "damage_observation",
+          "outcome": "provider_unavailable",
+          "category": "temporary provider failure",
+          "http_status": 503,
+          "error": "UNAVAILABLE",
+          "latency_ms": 6482.831,
+          "outbound_attempts": "not reported (configured cap: 1)",
+          "schema_sent": "vision-gen-v1"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "patch_level": "after M2.1 patch, --only vision, AI_MAX_RETRIES=0",
+      "outbound_attempts": "1/1",
+      "result_line": "LIVE GEMINI VERIFIED",
+      "requests": [
+        {
+          "task": "damage_observation",
+          "outcome": "success",
+          "category": "successful vision inference",
+          "latency_ms": 13476.695,
+          "tokens": {"prompt": 2370, "output": 611, "total": 4344, "not_itemized": 1363},
+          "schema_sent": "vision-gen-v1",
+          "validated_against": "vision-schema-v1",
+          "semantic_problems": [],
+          "observation": {
+            "image_quality": "good",
+            "vehicle_visible": true,
+            "view": "right_side",
+            "damage": {
+              "part": "right_rear_door",
+              "status": "damage_visible",
+              "damage_type": "crack",
+              "severity": "moderate",
+              "model_reported_confidence": 0.85,
+              "bbox": {"x_min": 0.383, "y_min": 0.394, "x_max": 0.521, "y_max": 0.571}
+            },
+            "other_visible_parts_no_damage_visible": 6,
+            "other_part_names": "not reported"
+          }
+        }
+      ]
+    }
+  ],
+  "reference_comparison": {
+    "category": "possible visual localization error",
+    "official_reference": {
+      "file": "data/sample-claim/expected-evidence-store.json",
+      "evidence_id": "ev-image-left-side-damage",
+      "zone": "portiere avant gauche (left front door)",
+      "severity": "moderate",
+      "also_stated_in": "the removed SVG title/desc/text labels (not sent to the model)"
+    },
+    "drawn_damage_region_normalized": {"x_min": 0.3875, "y_min": 0.4, "x_max": 0.5167, "y_max": 0.5643},
+    "rendered_red_region_normalized": {"x_min": 0.3917, "y_min": 0.4071, "x_max": 0.5125, "y_max": 0.5571},
+    "bbox_iou_vs_drawn_region": 0.869,
+    "rendering_mirrored": false,
+    "agreement": {
+      "damage_present": "agrees",
+      "localization_in_image": "agrees (IoU 0.869)",
+      "severity": "agrees (moderate)",
+      "vehicle_side": "disagrees (model right, reference left)",
+      "door_position": "disagrees (model rear, reference front)",
+      "damage_type": "no reference value"
+    },
+    "notes": "Computed offline from local files; no API request. The label-free drawing has no wheel orientation or cabin cue that unambiguously fixes the side or the front/rear direction of a three-panel profile."
+  },
+  "token_note": "not_itemized = total - prompt - output. The response did not itemize it; it is probably thinking tokens, but this is not verified.",
+  "interpretation": {
+    "api_functionality": "verified for document and vision",
+    "schema_validity": "verified: vision-gen-v1 accepted; output passed vision-schema-v1",
+    "internal_semantic_consistency": "verified for this one response (semantic_problems=[])",
+    "observation_accuracy": "NOT established: 1 synthetic drawing, side and door position disagree with the reference"
+  }
+}

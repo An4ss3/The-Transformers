@@ -4,6 +4,11 @@
 * Requests use structured JSON output (``response_json_schema``), temperature 0, one
   candidate, no tools, automatic function calling disabled, no grounding.
 * Every response is validated locally with ``jsonschema``; invalid output is rejected.
+* Dual schemas (M2.1): for tasks with a :class:`ResponseAdapter` (vision), Gemini
+  receives a compact *generation* schema. The response must match it, then it is
+  mapped explicitly to the strict ``request.output_schema`` shape and validated
+  against that strict schema. Tasks without an adapter (documents) send and
+  validate ``request.output_schema`` unchanged.
 * SDK retries are disabled (``HttpRetryOptions(attempts=1)``); this class retries only
   transient failures (timeouts, connection errors, HTTP 500/502/503/504, per-minute
   429 with a short server-suggested delay), at most ``max_retries`` times. Invalid
@@ -19,13 +24,20 @@ from __future__ import annotations
 import json
 import re
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
 from typing import Any
 
 from jsonschema import Draft202012Validator
 from pydantic import SecretStr
 
-from vericlaim.agents.prompts import wrap_untrusted_text
+from vericlaim.agents.prompts import VISION_TASK, wrap_untrusted_text
+from vericlaim.agents.vision_schema import (
+    VISION_GENERATION_SCHEMA,
+    VISION_GENERATION_SCHEMA_VERSION,
+    VisionAdapterError,
+    vision_generation_to_internal,
+)
 from vericlaim.core.config import Settings
 from vericlaim.core.enums import ErrorCode
 from vericlaim.core.errors import StructuredError
@@ -50,6 +62,35 @@ _BLOCKED_FINISH = frozenset(
     }
 )
 _TOOL_FINISH = frozenset({"MALFORMED_FUNCTION_CALL", "UNEXPECTED_TOOL_CALL", "TOO_MANY_TOOL_CALLS"})
+
+
+@dataclass(frozen=True)
+class ResponseAdapter:
+    """Provider-facing schema for a task plus an explicit mapping to the strict shape."""
+
+    version: str
+    generation_schema: Mapping[str, Any]
+    to_internal: Callable[[Any], dict[str, Any]]
+    """Raises ``ValueError`` when the response cannot be mapped (never repairs)."""
+
+
+DEFAULT_RESPONSE_ADAPTERS: Mapping[str, ResponseAdapter] = {
+    VISION_TASK: ResponseAdapter(
+        version=VISION_GENERATION_SCHEMA_VERSION,
+        generation_schema=VISION_GENERATION_SCHEMA,
+        to_internal=vision_generation_to_internal,
+    ),
+}
+
+
+def _schema_problem(schema: Any, data: Any) -> str | None:
+    problems = sorted(
+        Draft202012Validator(schema).iter_errors(data), key=lambda e: list(e.absolute_path)
+    )
+    if not problems:
+        return None
+    where = "/".join(str(p) for p in problems[0].absolute_path) or "$"
+    return f"at {where}: {problems[0].message[:150]}"
 
 
 def _error(code: ErrorCode, message: str) -> ProviderError:
@@ -83,6 +124,7 @@ class GeminiProvider:
         max_output_tokens: int = 4096,
         client: Any = None,
         sleep: Callable[[float], None] = time.sleep,
+        response_adapters: Mapping[str, ResponseAdapter] | None = None,
     ) -> None:
         key = api_key.get_secret_value() if isinstance(api_key, SecretStr) else api_key
         if not key or not key.strip():
@@ -96,6 +138,9 @@ class GeminiProvider:
         self.max_output_tokens = max_output_tokens
         self._client = client
         self._sleep = sleep
+        self.response_adapters = dict(
+            DEFAULT_RESPONSE_ADAPTERS if response_adapters is None else response_adapters
+        )
         self.call_records: list[ProviderCallRecord] = []
 
     def __repr__(self) -> str:  # never expose the key
@@ -155,13 +200,25 @@ class GeminiProvider:
         config = types.GenerateContentConfig(
             system_instruction=request.instructions or None,
             response_mime_type="application/json",
-            response_json_schema=thaw_json(request.output_schema),
+            response_json_schema=self._generation_schema(request),
             temperature=0.0,
             candidate_count=1,
             max_output_tokens=self.max_output_tokens,
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         )
         return [types.Content(role="user", parts=parts)], config
+
+    def generation_schema_version(self, task: str) -> str | None:
+        """Version of the provider-facing schema used for ``task``, or ``None`` when the
+        strict ``request.output_schema`` is sent unchanged."""
+        adapter = self.response_adapters.get(task)
+        return adapter.version if adapter is not None else None
+
+    def _generation_schema(self, request: ExtractionRequest) -> dict[str, Any]:
+        adapter = self.response_adapters.get(request.task)
+        if adapter is not None:
+            return thaw_json(adapter.generation_schema)
+        return thaw_json(request.output_schema)
 
     # --- error mapping ------------------------------------------------------------------
     @staticmethod
@@ -270,14 +327,24 @@ class GeminiProvider:
             raise _error(ErrorCode.SCHEMA_INVALID, "response is not valid JSON") from exc
         if not isinstance(data, dict):
             raise _error(ErrorCode.SCHEMA_INVALID, "response JSON is not an object")
-        validator = Draft202012Validator(thaw_json(request.output_schema))
-        problems = sorted(validator.iter_errors(data), key=lambda e: list(e.absolute_path))
-        if problems:
-            where = "/".join(str(p) for p in problems[0].absolute_path) or "$"
-            raise _error(
-                ErrorCode.SCHEMA_INVALID,
-                f"output violates the schema at {where}: {problems[0].message[:150]}",
-            )
+        adapter = self.response_adapters.get(request.task)
+        if adapter is not None:
+            problem = _schema_problem(thaw_json(adapter.generation_schema), data)
+            if problem:
+                raise _error(
+                    ErrorCode.SCHEMA_INVALID,
+                    f"output violates the {adapter.version} generation schema {problem}",
+                )
+            try:
+                data = adapter.to_internal(data)
+            except (VisionAdapterError, ValueError) as exc:
+                raise _error(
+                    ErrorCode.SCHEMA_INVALID,
+                    f"output cannot be mapped from {adapter.version}: {str(exc)[:150]}",
+                ) from exc
+        problem = _schema_problem(thaw_json(request.output_schema), data)
+        if problem:
+            raise _error(ErrorCode.SCHEMA_INVALID, f"output violates the schema {problem}")
         return data
 
     # --- public API ---------------------------------------------------------------------

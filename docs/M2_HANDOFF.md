@@ -1,9 +1,16 @@
 # M2 → M3 / M4 handoff
 
-**Status: implemented and tested offline; live Gemini verification pending.** Form and
-Document extraction are fully usable offline. The Vision Agent is implemented and
-unit-tested, but it is **not empirically validated**: no genuine model output has been
-observed. All image evidence in the fixtures is simulated.
+**Status: functionally complete for the prototype.** Gemini document, vision and
+dual-schema integration are **live verified** with `gemini-4-hydrogen`
+([M2_LIVE_VALIDATION.md](M2_LIVE_VALIDATION.md)). Vision **accuracy is not evaluated**.
+The one live vision response localized the damage correctly in the image, but named the
+wrong vehicle side and door position. All image evidence in the fixtures is still
+simulated. Live vision evidence carries `generation_schema_version: "vision-gen-v1"` next
+to the strict `schema_version: "vision-schema-v1"`.
+
+**M3 warning:** image `view` / `damage_part` can be wrong on side (left/right) or position
+(front/rear). Treat such mismatches with form or document parts as ambiguity (human
+review), not as fraud signals. Details in M2_LIVE_VALIDATION.md, "Implications for M3".
 
 ## Public imports
 

@@ -36,7 +36,17 @@ This lists the models supporting `generateContent` for your key. It sends no gen
 request. Prefer the cheapest fast multimodal model marked "Free of charge" on the pricing
 page. Model availability changes, so re-check the official pages before the demo.
 
-## 4. Live smoke test (opt-in, 2 requests)
+## 4. Live smoke test (opt-in)
+
+Vision only (1 request; with `AI_MAX_RETRIES=0`, exactly 1 outbound attempt):
+
+```powershell
+uv run python scripts/m2_live_smoke.py --i-confirm-free-tier-and-synthetic-data --only vision
+```
+
+`--only document` sends only the document request; the default (`both`) sends both.
+
+Both requests:
 
 Run it only after confirming the project is on the free tier, with no billing, and that
 sending the synthetic test inputs is acceptable:
@@ -47,7 +57,7 @@ uv run python scripts/m2_live_smoke.py --i-confirm-free-tier-and-synthetic-data
 
 It sends one rasterized, label-free rendering of `data/sample-claim/damage-left-side.svg`
 and one 3-line synthetic estimate text. Outbound attempts are capped at
-`2 × (1 + AI_MAX_RETRIES)` (4 with the default, 2 with `AI_MAX_RETRIES=0`). It prints
+`requests × (1 + AI_MAX_RETRIES)`. It prints
 outcomes, latency, token counts and attempts used, then `LIVE GEMINI VERIFIED` or
 `LIVE GEMINI NOT VERIFIED`. It is not part of `pytest`.
 

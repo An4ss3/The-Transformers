@@ -218,7 +218,16 @@ class VisionAgent:
             response.model,
             response.simulated,
             request.request_id,
+            _generation_schema_version(self.provider, request.task),
         ).emit(fields)
+
+
+def _generation_schema_version(provider: object, task: str) -> str | None:
+    lookup = getattr(provider, "generation_schema_version", None)
+    if not callable(lookup):
+        return None
+    version = lookup(task)
+    return version if isinstance(version, str) and version else None
 
 
 class _Emitter:
@@ -231,6 +240,7 @@ class _Emitter:
         model: str,
         simulated: bool,
         request_id: str,
+        generation_schema_version: str | None = None,
     ) -> None:
         self.state, self.loaded, self.prepared = state, loaded, prepared
         self.provider, self.model, self.simulated = provider, model, simulated
@@ -245,6 +255,10 @@ class _Emitter:
             "observation_method": "simulated_ai_vision" if simulated else "ai_vision",
             "synthetic_rendering": prepared.synthetic_rendering,
         }
+        if generation_schema_version is not None:
+            # Provider-facing decoding schema (e.g. vision-gen-v1). "schema_version" stays the
+            # strict contract the output was validated against (vision-schema-v1).
+            self.grounding["generation_schema_version"] = generation_schema_version
         prefix = "[SIMULATED] " if simulated else ""
         kind = "rendered synthetic drawing" if prepared.synthetic_rendering else "image"
         self.lead = f"{prefix}Visual analysis of {kind} {loaded.display_path}"
