@@ -47,6 +47,11 @@ tmp/
 *.tmp.jsonl
 results/runs/
 results/tmp/
+# M3 runtime outputs (results/m3/benchmark.json is the committed evaluation artifact)
+results/m3/evaluation.json
+results/m3/deterministic/
+results/m3/fixtures-simulated/
+results/m3/handoff/
 
 # Downloaded AI models
 models/

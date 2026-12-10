@@ -1,0 +1,2217 @@
+{
+  "ablation_visual_matching": {
+    "exact": {
+      "cases": [
+        {
+          "VIS-001": "consistent",
+          "correct": true,
+          "coverage": "covered",
+          "route": "automatic",
+          "scenario": "RB-13",
+          "tags": [
+            "visual_exact"
+          ]
+        },
+        {
+          "VIS-001": "contradictory",
+          "correct": false,
+          "coverage": "undetermined",
+          "route": "human_review",
+          "scenario": "RB-14",
+          "tags": [
+            "orientation_only"
+          ]
+        },
+        {
+          "VIS-001": "contradictory",
+          "correct": true,
+          "coverage": "undetermined",
+          "route": "human_review",
+          "scenario": "RB-15",
+          "tags": [
+            "orientation_only"
+          ]
+        },
+        {
+          "VIS-001": "contradictory",
+          "correct": true,
+          "coverage": "undetermined",
+          "route": "fraud_review",
+          "scenario": "RB-19",
+          "tags": [
+            "cross_zone"
+          ]
+        },
+        {
+          "VIS-001": "contradictory",
+          "correct": true,
+          "coverage": "undetermined",
+          "route": "human_review",
+          "scenario": "RB-27",
+          "tags": [
+            "cross_zone"
+          ]
+        }
+      ],
+      "decisions_correct": {
+        "den": 5,
+        "num": 4,
+        "value": 0.8
+      },
+      "detected_material_contradictions": {
+        "den": 2,
+        "num": 2,
+        "value": 1.0
+      },
+      "false_contradictions": {
+        "den": 3,
+        "num": 2,
+        "value": 0.6667
+      }
+    },
+    "hierarchical": {
+      "cases": [
+        {
+          "VIS-001": "consistent",
+          "correct": true,
+          "coverage": "covered",
+          "route": "automatic",
+          "scenario": "RB-13",
+          "tags": [
+            "visual_exact"
+          ]
+        },
+        {
+          "VIS-001": "ambiguous",
+          "correct": true,
+          "coverage": "covered",
+          "route": "automatic",
+          "scenario": "RB-14",
+          "tags": [
+            "orientation_only"
+          ]
+        },
+        {
+          "VIS-001": "ambiguous",
+          "correct": true,
+          "coverage": "undetermined",
+          "route": "human_review",
+          "scenario": "RB-15",
+          "tags": [
+            "orientation_only"
+          ]
+        },
+        {
+          "VIS-001": "contradictory",
+          "correct": true,
+          "coverage": "undetermined",
+          "route": "fraud_review",
+          "scenario": "RB-19",
+          "tags": [
+            "cross_zone"
+          ]
+        },
+        {
+          "VIS-001": "contradictory",
+          "correct": true,
+          "coverage": "undetermined",
+          "route": "human_review",
+          "scenario": "RB-27",
+          "tags": [
+            "cross_zone"
+          ]
+        }
+      ],
+      "decisions_correct": {
+        "den": 5,
+        "num": 5,
+        "value": 1.0
+      },
+      "detected_material_contradictions": {
+        "den": 2,
+        "num": 2,
+        "value": 1.0
+      },
+      "false_contradictions": {
+        "den": 3,
+        "num": 0,
+        "value": 0.0
+      }
+    }
+  },
+  "config": {
+    "config_hash": "f4209351c19e664d1341bc25c462bc9d5ab4b354be86dbdbd0a2fbcda3392246",
+    "rules_version": "m3-rules-v1",
+    "scoring_version": "frauddna-v1",
+    "thresholds": {
+      "high_at_or_above": 0.65,
+      "low_below": 0.3
+    },
+    "weights": {
+      "documentary": 0.15,
+      "duplication": 0.1,
+      "financial": 0.35,
+      "temporal": 0.3,
+      "visual": 0.2
+    }
+  },
+  "external_api_calls": 0,
+  "live_extracted": {
+    "available": false,
+    "note": "no live handoff artifact; live observation reproduced as scenario RB-14"
+  },
+  "m2_mock_simulated": {
+    "cases": [
+      {
+        "cited_clauses": [
+          "C-01",
+          "C-02"
+        ],
+        "claim_id": "CLM-DEMO-001",
+        "concern": "low",
+        "coverage": "undetermined",
+        "eligible": null,
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "human_review",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "citations": true,
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "CLM-SYN-001",
+        "concern": "low",
+        "coverage": "covered",
+        "eligible": 1550.0,
+        "expected": {
+          "claim_id": "CLM-SYN-001",
+          "coverage_decision": "covered",
+          "fraud_risk": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ],
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "citations": true,
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-03"
+        ],
+        "claim_id": "CLM-SYN-002",
+        "concern": "unknown",
+        "coverage": "undetermined",
+        "eligible": null,
+        "expected": {
+          "claim_id": "CLM-SYN-002",
+          "coverage_decision": "undetermined",
+          "fraud_risk": "unknown",
+          "required_citations": [
+            "C-03"
+          ],
+          "route": "human_review"
+        },
+        "fraud_score": null,
+        "fraud_status": "incomplete",
+        "issue_levels": [],
+        "risk": "unknown",
+        "route": "human_review",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "citations": true,
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "claim_id": "CLM-SYN-003",
+        "concern": "high",
+        "coverage": "undetermined",
+        "eligible": null,
+        "expected": {
+          "claim_id": "CLM-SYN-003",
+          "coverage_decision": "undetermined",
+          "fraud_risk": "high",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ],
+          "route": "fraud_review"
+        },
+        "fraud_score": 0.65,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "high",
+        "route": "fraud_review",
+        "signals": [
+          "FIN-001",
+          "TMP-001"
+        ],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "citations": true,
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-02"
+        ],
+        "claim_id": "CLM-SYN-004",
+        "concern": "low",
+        "coverage": "not_covered",
+        "eligible": null,
+        "expected": {
+          "claim_id": "CLM-SYN-004",
+          "coverage_decision": "not_covered",
+          "fraud_risk": "low",
+          "required_citations": [
+            "C-02"
+          ],
+          "route": "automatic"
+        },
+        "fraud_score": 0.15,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [
+          "DOC-001"
+        ],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      }
+    ],
+    "metrics": {
+      "automatic_decision_accuracy": {
+        "den": 2,
+        "num": 2,
+        "value": 1.0
+      },
+      "counts": {
+        "decision_scenarios": 4,
+        "labelled": 4,
+        "pipeline_scenarios": 0,
+        "rows": 4,
+        "status": {
+          "decided": 4,
+          "error": 0,
+          "rejected": 0
+        },
+        "unlabelled": 0
+      },
+      "coverage_accuracy": {
+        "den": 4,
+        "num": 4,
+        "value": 1.0
+      },
+      "coverage_confusion": {
+        "expected_counts": {
+          "covered": 1,
+          "not_covered": 1,
+          "undetermined": 2
+        },
+        "matrix": {
+          "covered": {
+            "covered": 1
+          },
+          "not_covered": {
+            "not_covered": 1
+          },
+          "undetermined": {
+            "undetermined": 2
+          }
+        },
+        "predicted_counts": {
+          "covered": 1,
+          "not_covered": 1,
+          "undetermined": 2
+        }
+      },
+      "decision_success": {
+        "den": 4,
+        "num": 4,
+        "value": 1.0
+      },
+      "eligible_amount_accuracy": {
+        "den": 0,
+        "num": 0,
+        "value": null
+      },
+      "fraud": {
+        "confusion": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 2,
+          "tp": 1
+        },
+        "f1": 1.0,
+        "false_negative_cases": [],
+        "false_positive_cases": [],
+        "label_counts": {
+          "high": 1,
+          "low": 2,
+          "unknown_excluded": 1
+        },
+        "positive_class": "high (fraud review expected)",
+        "precision": 1.0,
+        "recall": 1.0,
+        "scored_cases": 3
+      },
+      "intermediate_concern_cases": [],
+      "invalid_citation_rate": {
+        "den": 4,
+        "num": 0,
+        "value": 0.0
+      },
+      "l3_validated_decisions": {
+        "den": 4,
+        "num": 4,
+        "value": 1.0
+      },
+      "review_rate": {
+        "den": 4,
+        "num": 2,
+        "value": 0.5
+      },
+      "route_accuracy": {
+        "den": 4,
+        "num": 4,
+        "value": 1.0
+      },
+      "route_confusion": {
+        "expected_counts": {
+          "automatic": 2,
+          "fraud_review": 1,
+          "human_review": 1
+        },
+        "matrix": {
+          "automatic": {
+            "automatic": 2
+          },
+          "fraud_review": {
+            "fraud_review": 1
+          },
+          "human_review": {
+            "human_review": 1
+          }
+        },
+        "predicted_counts": {
+          "automatic": 2,
+          "fraud_review": 1,
+          "human_review": 1
+        }
+      },
+      "scenario_success": {
+        "den": 4,
+        "num": 4,
+        "value": 1.0
+      },
+      "unknown_fraud_assessments": {
+        "den": 4,
+        "num": 1,
+        "value": 0.25
+      },
+      "validation_failures": {
+        "expected": [],
+        "rejected_by_level": {
+          "L1_structural": 0,
+          "L2_referential": 0,
+          "L3_semantic": 0
+        },
+        "unexpected_errors": [],
+        "unexpected_rejections": []
+      }
+    },
+    "notice": "image evidence is hand-authored SIMULATED data"
+  },
+  "notice": "Development benchmark (known labels) and developer-authored synthetic scenarios. Not evidence of real-world accuracy. No API call was made.",
+  "official": {
+    "cases": [
+      {
+        "cited_clauses": [
+          "C-01",
+          "C-02"
+        ],
+        "claim_id": "CLM-DEMO-001",
+        "concern": "low",
+        "coverage": "undetermined",
+        "eligible": null,
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "human_review",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "citations": true,
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "CLM-SYN-001",
+        "concern": "low",
+        "coverage": "covered",
+        "eligible": 1550.0,
+        "expected": {
+          "claim_id": "CLM-SYN-001",
+          "coverage_decision": "covered",
+          "fraud_risk": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ],
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "citations": true,
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-03"
+        ],
+        "claim_id": "CLM-SYN-002",
+        "concern": "unknown",
+        "coverage": "undetermined",
+        "eligible": null,
+        "expected": {
+          "claim_id": "CLM-SYN-002",
+          "coverage_decision": "undetermined",
+          "fraud_risk": "unknown",
+          "required_citations": [
+            "C-03"
+          ],
+          "route": "human_review"
+        },
+        "fraud_score": null,
+        "fraud_status": "incomplete",
+        "issue_levels": [],
+        "risk": "unknown",
+        "route": "human_review",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "citations": true,
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "claim_id": "CLM-SYN-003",
+        "concern": "high",
+        "coverage": "undetermined",
+        "eligible": null,
+        "expected": {
+          "claim_id": "CLM-SYN-003",
+          "coverage_decision": "undetermined",
+          "fraud_risk": "high",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ],
+          "route": "fraud_review"
+        },
+        "fraud_score": 0.65,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "high",
+        "route": "fraud_review",
+        "signals": [
+          "FIN-001",
+          "TMP-001"
+        ],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "citations": true,
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-02"
+        ],
+        "claim_id": "CLM-SYN-004",
+        "concern": "low",
+        "coverage": "not_covered",
+        "eligible": null,
+        "expected": {
+          "claim_id": "CLM-SYN-004",
+          "coverage_decision": "not_covered",
+          "fraud_risk": "low",
+          "required_citations": [
+            "C-02"
+          ],
+          "route": "automatic"
+        },
+        "fraud_score": 0.15,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [
+          "DOC-001"
+        ],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      }
+    ],
+    "metrics": {
+      "automatic_decision_accuracy": {
+        "den": 2,
+        "num": 2,
+        "value": 1.0
+      },
+      "counts": {
+        "decision_scenarios": 4,
+        "labelled": 4,
+        "pipeline_scenarios": 0,
+        "rows": 4,
+        "status": {
+          "decided": 4,
+          "error": 0,
+          "rejected": 0
+        },
+        "unlabelled": 0
+      },
+      "coverage_accuracy": {
+        "den": 4,
+        "num": 4,
+        "value": 1.0
+      },
+      "coverage_confusion": {
+        "expected_counts": {
+          "covered": 1,
+          "not_covered": 1,
+          "undetermined": 2
+        },
+        "matrix": {
+          "covered": {
+            "covered": 1
+          },
+          "not_covered": {
+            "not_covered": 1
+          },
+          "undetermined": {
+            "undetermined": 2
+          }
+        },
+        "predicted_counts": {
+          "covered": 1,
+          "not_covered": 1,
+          "undetermined": 2
+        }
+      },
+      "decision_success": {
+        "den": 4,
+        "num": 4,
+        "value": 1.0
+      },
+      "eligible_amount_accuracy": {
+        "den": 0,
+        "num": 0,
+        "value": null
+      },
+      "fraud": {
+        "confusion": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 2,
+          "tp": 1
+        },
+        "f1": 1.0,
+        "false_negative_cases": [],
+        "false_positive_cases": [],
+        "label_counts": {
+          "high": 1,
+          "low": 2,
+          "unknown_excluded": 1
+        },
+        "positive_class": "high (fraud review expected)",
+        "precision": 1.0,
+        "recall": 1.0,
+        "scored_cases": 3
+      },
+      "intermediate_concern_cases": [],
+      "invalid_citation_rate": {
+        "den": 4,
+        "num": 0,
+        "value": 0.0
+      },
+      "l3_validated_decisions": {
+        "den": 4,
+        "num": 4,
+        "value": 1.0
+      },
+      "review_rate": {
+        "den": 4,
+        "num": 2,
+        "value": 0.5
+      },
+      "route_accuracy": {
+        "den": 4,
+        "num": 4,
+        "value": 1.0
+      },
+      "route_confusion": {
+        "expected_counts": {
+          "automatic": 2,
+          "fraud_review": 1,
+          "human_review": 1
+        },
+        "matrix": {
+          "automatic": {
+            "automatic": 2
+          },
+          "fraud_review": {
+            "fraud_review": 1
+          },
+          "human_review": {
+            "human_review": 1
+          }
+        },
+        "predicted_counts": {
+          "automatic": 2,
+          "fraud_review": 1,
+          "human_review": 1
+        }
+      },
+      "scenario_success": {
+        "den": 4,
+        "num": 4,
+        "value": 1.0
+      },
+      "unknown_fraud_assessments": {
+        "den": 4,
+        "num": 1,
+        "value": 0.25
+      },
+      "validation_failures": {
+        "expected": [],
+        "rejected_by_level": {
+          "L1_structural": 0,
+          "L2_referential": 0,
+          "L3_semantic": 0
+        },
+        "unexpected_errors": [],
+        "unexpected_rejections": []
+      }
+    },
+    "notice": "official synthetic claims with known labels (development benchmark); CLM-DEMO-001 is unlabelled and reported only"
+  },
+  "regenerate": "uv run python scripts/m3_evaluate.py",
+  "robustness": {
+    "cases": [
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "eligible": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "RB-01",
+        "concern": "low",
+        "coverage": "covered",
+        "description": "Valid covered collision with matching image",
+        "eligible": 1000.0,
+        "expected": {
+          "coverage": "covered",
+          "eligible": 1000.0,
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-02"
+        ],
+        "claim_id": "RB-02",
+        "concern": "low",
+        "coverage": "not_covered",
+        "description": "Mechanical failure, policy with collision cover, no document",
+        "eligible": null,
+        "expected": {
+          "coverage": "not_covered",
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "eligible": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "RB-03",
+        "concern": "low",
+        "coverage": "covered",
+        "description": "Incident exactly on the policy end date",
+        "eligible": 1000.0,
+        "expected": {
+          "coverage": "covered",
+          "eligible": 1000.0,
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01"
+        ],
+        "claim_id": "RB-04",
+        "concern": "low",
+        "coverage": "not_covered",
+        "description": "Incident outside the policy period",
+        "eligible": null,
+        "expected": {
+          "coverage": "not_covered",
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01"
+        ],
+        "claim_id": "RB-05",
+        "concern": "low",
+        "coverage": "undetermined",
+        "description": "Unknown policy: no policy facts resolved",
+        "eligible": null,
+        "expected": {
+          "coverage": "undetermined",
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "human_review"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "human_review",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-03"
+        ],
+        "claim_id": "RB-06",
+        "concern": "unknown",
+        "coverage": "undetermined",
+        "description": "Missing repair estimate, image only",
+        "eligible": null,
+        "expected": {
+          "coverage": "undetermined",
+          "fraud_label": "unknown",
+          "risk": "unknown",
+          "route": "human_review"
+        },
+        "fraud_score": null,
+        "fraud_status": "incomplete",
+        "issue_levels": [],
+        "risk": "unknown",
+        "route": "human_review",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "eligible": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "RB-07",
+        "concern": "low",
+        "coverage": "covered",
+        "description": "Missing image, consistent estimate",
+        "eligible": 1000.0,
+        "expected": {
+          "coverage": "covered",
+          "eligible": 1000.0,
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "claim_id": "RB-08",
+        "concern": "intermediate",
+        "coverage": "undetermined",
+        "description": "Material amount mismatch only",
+        "eligible": null,
+        "expected": {
+          "coverage": "undetermined",
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "human_review"
+        },
+        "fraud_score": 0.35,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "human_review",
+        "signals": [
+          "FIN-001"
+        ],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01"
+        ],
+        "claim_id": "RB-09",
+        "concern": "unknown",
+        "coverage": "undetermined",
+        "description": "Currency mismatch (estimate in USD)",
+        "eligible": null,
+        "expected": {
+          "coverage": "undetermined",
+          "fraud_label": "unknown",
+          "risk": "unknown",
+          "route": "human_review"
+        },
+        "fraud_score": null,
+        "fraud_status": "incomplete",
+        "issue_levels": [],
+        "risk": "unknown",
+        "route": "human_review",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01"
+        ],
+        "claim_id": "RB-10",
+        "concern": "low",
+        "coverage": "undetermined",
+        "description": "Contradictory estimate totals",
+        "eligible": null,
+        "expected": {
+          "coverage": "undetermined",
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "human_review"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "human_review",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "eligible": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "RB-11",
+        "concern": "low",
+        "coverage": "covered",
+        "description": "Minor date discrepancy (estimate 1 day before)",
+        "eligible": 1000.0,
+        "expected": {
+          "coverage": "covered",
+          "eligible": 1000.0,
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "claim_id": "RB-12",
+        "concern": "intermediate",
+        "coverage": "undetermined",
+        "description": "Material chronological anomaly (estimate 20 days before)",
+        "eligible": null,
+        "expected": {
+          "coverage": "undetermined",
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "human_review"
+        },
+        "fraud_score": 0.3,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "human_review",
+        "signals": [
+          "TMP-001"
+        ],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "eligible": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "RB-13",
+        "concern": "low",
+        "coverage": "covered",
+        "description": "Correct visual agreement at exact part level",
+        "eligible": 1000.0,
+        "expected": {
+          "coverage": "covered",
+          "eligible": 1000.0,
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "eligible": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "RB-14",
+        "concern": "low",
+        "coverage": "covered",
+        "description": "Isolated left/right + front/rear orientation mismatch (live-derived: right_rear_door observed, left front door claimed); independent sources agree",
+        "eligible": 1000.0,
+        "expected": {
+          "coverage": "covered",
+          "eligible": 1000.0,
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01"
+        ],
+        "claim_id": "RB-15",
+        "concern": "low",
+        "coverage": "undetermined",
+        "description": "Orientation mismatch without independent confirmation",
+        "eligible": null,
+        "expected": {
+          "coverage": "undetermined",
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "human_review"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "human_review",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "eligible": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "RB-16",
+        "concern": "low",
+        "coverage": "covered",
+        "description": "Damaged region not visible in the image",
+        "eligible": 1000.0,
+        "expected": {
+          "coverage": "covered",
+          "eligible": 1000.0,
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "eligible": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "RB-17",
+        "concern": "low",
+        "coverage": "covered",
+        "description": "Low-quality image claiming no damage",
+        "eligible": 1000.0,
+        "expected": {
+          "coverage": "covered",
+          "eligible": 1000.0,
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "eligible": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "RB-18",
+        "concern": "low",
+        "coverage": "covered",
+        "description": "Duplicate upload of the same estimate",
+        "eligible": 1000.0,
+        "expected": {
+          "coverage": "covered",
+          "eligible": 1000.0,
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "claim_id": "RB-19",
+        "concern": "high",
+        "coverage": "undetermined",
+        "description": "Multiple independent fraud signals (amount, chronology, visual zone)",
+        "eligible": null,
+        "expected": {
+          "coverage": "undetermined",
+          "fraud_label": "high",
+          "risk": "high",
+          "route": "fraud_review"
+        },
+        "fraud_score": 0.85,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "high",
+        "route": "fraud_review",
+        "signals": [
+          "FIN-001",
+          "TMP-001",
+          "VIS-001"
+        ],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-02"
+        ],
+        "claim_id": "RB-20",
+        "concern": "low",
+        "coverage": "not_covered",
+        "description": "Irrelevant reused bodywork estimate on a mechanical claim, no collision cover",
+        "eligible": null,
+        "expected": {
+          "coverage": "not_covered",
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.15,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [
+          "DOC-001"
+        ],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-02"
+        ],
+        "claim_id": "RB-21",
+        "concern": "low",
+        "coverage": "not_covered",
+        "description": "Irrelevant bodywork estimate on a mechanical claim WITH collision cover",
+        "eligible": null,
+        "expected": {
+          "coverage": "not_covered",
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "human_review"
+        },
+        "fraud_score": 0.15,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "human_review",
+        "signals": [
+          "DOC-001"
+        ],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "claim_id": "RB-22",
+        "concern": "low",
+        "coverage": "undetermined",
+        "description": "Estimate reused from another claim in the reference history",
+        "eligible": null,
+        "expected": {
+          "coverage": "undetermined",
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "human_review"
+        },
+        "fraud_score": 0.1,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "human_review",
+        "signals": [
+          "DOC-002"
+        ],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "eligible": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "RB-23",
+        "concern": "low",
+        "coverage": "covered",
+        "description": "Same reuse but only present in an evaluation set (not a fraud history)",
+        "eligible": 1000.0,
+        "expected": {
+          "coverage": "covered",
+          "eligible": 1000.0,
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "eligible": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "RB-24",
+        "concern": "low",
+        "coverage": "covered",
+        "description": "Deductible larger than the repair amount",
+        "eligible": 0.0,
+        "expected": {
+          "coverage": "covered",
+          "eligible": 0.0,
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "claim_id": "RB-25",
+        "concern": "low",
+        "coverage": "undetermined",
+        "description": "Declared minor damage, observed severe",
+        "eligible": null,
+        "expected": {
+          "coverage": "undetermined",
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "human_review"
+        },
+        "fraud_score": 0.2,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "human_review",
+        "signals": [
+          "VIS-003"
+        ],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [],
+        "claim_id": "RB-26",
+        "concern": "low",
+        "coverage": "undetermined",
+        "description": "Theft under theft coverage: no contract clause defines its conditions",
+        "eligible": null,
+        "expected": {
+          "coverage": "undetermined",
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "human_review"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "human_review",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "claim_id": "RB-27",
+        "concern": "low",
+        "coverage": "undetermined",
+        "description": "Cross-zone visual contradiction alone (claimed rear, front damaged, rear visible intact)",
+        "eligible": null,
+        "expected": {
+          "coverage": "undetermined",
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "human_review"
+        },
+        "fraud_score": 0.2,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "human_review",
+        "signals": [
+          "VIS-001"
+        ],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "coverage": true,
+          "eligible": true,
+          "risk": true,
+          "route": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "RB-28",
+        "concern": "low",
+        "coverage": "covered",
+        "description": "Simulated observation contradicting the claim (must be ignored by default)",
+        "eligible": 1000.0,
+        "expected": {
+          "coverage": "covered",
+          "eligible": 1000.0,
+          "fraud_label": "low",
+          "risk": "low",
+          "route": "automatic"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "decided",
+        "validation_status": "l3_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "status": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "RB-29",
+        "concern": "low",
+        "coverage": "covered",
+        "description": "Pipeline: invented citation injected into a valid decision",
+        "eligible": 1000.0,
+        "expected": {
+          "expected_status": "rejected"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [
+          "L2_referential"
+        ],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "rejected",
+        "validation_status": "rejected"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "status": true
+        },
+        "cited_clauses": [],
+        "claim_id": "RB-30",
+        "concern": null,
+        "coverage": null,
+        "description": "Pipeline: empty evidence",
+        "eligible": null,
+        "expected": {
+          "expected_status": "error"
+        },
+        "fraud_score": null,
+        "fraud_status": null,
+        "issue_levels": [],
+        "risk": null,
+        "route": null,
+        "signals": [],
+        "status": "error",
+        "validation_status": "not_validated"
+      },
+      {
+        "all_correct": true,
+        "checks": {
+          "status": true
+        },
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "RB-31",
+        "concern": "low",
+        "coverage": "covered",
+        "description": "Pipeline: incorrect eligible amount injected",
+        "eligible": 1500.0,
+        "expected": {
+          "expected_status": "rejected"
+        },
+        "fraud_score": 0.0,
+        "fraud_status": "evaluated",
+        "issue_levels": [
+          "L3_semantic"
+        ],
+        "risk": "low",
+        "route": "automatic",
+        "signals": [],
+        "status": "rejected",
+        "validation_status": "rejected"
+      }
+    ],
+    "metrics": {
+      "automatic_decision_accuracy": {
+        "den": 15,
+        "num": 15,
+        "value": 1.0
+      },
+      "counts": {
+        "decision_scenarios": 28,
+        "labelled": 31,
+        "pipeline_scenarios": 3,
+        "rows": 31,
+        "status": {
+          "decided": 28,
+          "error": 1,
+          "rejected": 2
+        },
+        "unlabelled": 0
+      },
+      "coverage_accuracy": {
+        "den": 28,
+        "num": 28,
+        "value": 1.0
+      },
+      "coverage_confusion": {
+        "expected_counts": {
+          "covered": 12,
+          "not_covered": 4,
+          "undetermined": 12
+        },
+        "matrix": {
+          "covered": {
+            "covered": 12
+          },
+          "not_covered": {
+            "not_covered": 4
+          },
+          "undetermined": {
+            "undetermined": 12
+          }
+        },
+        "predicted_counts": {
+          "covered": 12,
+          "not_covered": 4,
+          "undetermined": 12
+        }
+      },
+      "decision_success": {
+        "den": 28,
+        "num": 28,
+        "value": 1.0
+      },
+      "eligible_amount_accuracy": {
+        "den": 12,
+        "num": 12,
+        "value": 1.0
+      },
+      "fraud": {
+        "confusion": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 25,
+          "tp": 1
+        },
+        "f1": 1.0,
+        "false_negative_cases": [],
+        "false_positive_cases": [],
+        "label_counts": {
+          "high": 1,
+          "low": 25,
+          "unknown_excluded": 2
+        },
+        "positive_class": "high (fraud review expected)",
+        "precision": 1.0,
+        "recall": 1.0,
+        "scored_cases": 26
+      },
+      "intermediate_concern_cases": [
+        "RB-08",
+        "RB-12"
+      ],
+      "invalid_citation_rate": {
+        "den": 28,
+        "num": 0,
+        "value": 0.0
+      },
+      "l3_validated_decisions": {
+        "den": 28,
+        "num": 28,
+        "value": 1.0
+      },
+      "review_rate": {
+        "den": 28,
+        "num": 13,
+        "value": 0.4643
+      },
+      "route_accuracy": {
+        "den": 28,
+        "num": 28,
+        "value": 1.0
+      },
+      "route_confusion": {
+        "expected_counts": {
+          "automatic": 15,
+          "fraud_review": 1,
+          "human_review": 12
+        },
+        "matrix": {
+          "automatic": {
+            "automatic": 15
+          },
+          "fraud_review": {
+            "fraud_review": 1
+          },
+          "human_review": {
+            "human_review": 12
+          }
+        },
+        "predicted_counts": {
+          "automatic": 15,
+          "fraud_review": 1,
+          "human_review": 12
+        }
+      },
+      "scenario_success": {
+        "den": 31,
+        "num": 31,
+        "value": 1.0
+      },
+      "unknown_fraud_assessments": {
+        "den": 28,
+        "num": 2,
+        "value": 0.0714
+      },
+      "validation_failures": {
+        "expected": [
+          {
+            "claim_id": "RB-29",
+            "expected_status": "rejected",
+            "matched": true,
+            "rejected_at": [
+              "L2_referential"
+            ],
+            "status": "rejected"
+          },
+          {
+            "claim_id": "RB-30",
+            "expected_status": "error",
+            "matched": true,
+            "rejected_at": [],
+            "status": "error"
+          },
+          {
+            "claim_id": "RB-31",
+            "expected_status": "rejected",
+            "matched": true,
+            "rejected_at": [
+              "L3_semantic"
+            ],
+            "status": "rejected"
+          }
+        ],
+        "rejected_by_level": {
+          "L1_structural": 0,
+          "L2_referential": 1,
+          "L3_semantic": 1
+        },
+        "unexpected_errors": [],
+        "unexpected_rejections": []
+      }
+    },
+    "notice": "developer-authored scenarios; expectations frozen before the first run"
+  },
+  "threshold_sensitivity": [
+    {
+      "fraud_f1": 1.0,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.5,
+      "low_below": 0.2,
+      "route_accuracy": {
+        "den": 32,
+        "num": 32,
+        "value": 1.0
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 35,
+        "value": 1.0
+      }
+    },
+    {
+      "fraud_f1": 1.0,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.55,
+      "low_below": 0.2,
+      "route_accuracy": {
+        "den": 32,
+        "num": 32,
+        "value": 1.0
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 35,
+        "value": 1.0
+      }
+    },
+    {
+      "fraud_f1": 1.0,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.6,
+      "low_below": 0.2,
+      "route_accuracy": {
+        "den": 32,
+        "num": 32,
+        "value": 1.0
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 35,
+        "value": 1.0
+      }
+    },
+    {
+      "fraud_f1": 1.0,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.65,
+      "low_below": 0.2,
+      "route_accuracy": {
+        "den": 32,
+        "num": 32,
+        "value": 1.0
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 35,
+        "value": 1.0
+      }
+    },
+    {
+      "fraud_f1": 0.6666666666666666,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.7,
+      "low_below": 0.2,
+      "route_accuracy": {
+        "den": 32,
+        "num": 31,
+        "value": 0.9688
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 34,
+        "value": 0.9714
+      }
+    },
+    {
+      "fraud_f1": 0.6666666666666666,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.75,
+      "low_below": 0.2,
+      "route_accuracy": {
+        "den": 32,
+        "num": 31,
+        "value": 0.9688
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 34,
+        "value": 0.9714
+      }
+    },
+    {
+      "fraud_f1": 1.0,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.5,
+      "low_below": 0.3,
+      "route_accuracy": {
+        "den": 32,
+        "num": 32,
+        "value": 1.0
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 35,
+        "value": 1.0
+      }
+    },
+    {
+      "fraud_f1": 1.0,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.55,
+      "low_below": 0.3,
+      "route_accuracy": {
+        "den": 32,
+        "num": 32,
+        "value": 1.0
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 35,
+        "value": 1.0
+      }
+    },
+    {
+      "fraud_f1": 1.0,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.6,
+      "low_below": 0.3,
+      "route_accuracy": {
+        "den": 32,
+        "num": 32,
+        "value": 1.0
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 35,
+        "value": 1.0
+      }
+    },
+    {
+      "fraud_f1": 1.0,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.65,
+      "low_below": 0.3,
+      "route_accuracy": {
+        "den": 32,
+        "num": 32,
+        "value": 1.0
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 35,
+        "value": 1.0
+      }
+    },
+    {
+      "fraud_f1": 0.6666666666666666,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.7,
+      "low_below": 0.3,
+      "route_accuracy": {
+        "den": 32,
+        "num": 31,
+        "value": 0.9688
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 34,
+        "value": 0.9714
+      }
+    },
+    {
+      "fraud_f1": 0.6666666666666666,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.75,
+      "low_below": 0.3,
+      "route_accuracy": {
+        "den": 32,
+        "num": 31,
+        "value": 0.9688
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 34,
+        "value": 0.9714
+      }
+    },
+    {
+      "fraud_f1": 1.0,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.5,
+      "low_below": 0.4,
+      "route_accuracy": {
+        "den": 32,
+        "num": 32,
+        "value": 1.0
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 35,
+        "value": 1.0
+      }
+    },
+    {
+      "fraud_f1": 1.0,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.55,
+      "low_below": 0.4,
+      "route_accuracy": {
+        "den": 32,
+        "num": 32,
+        "value": 1.0
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 35,
+        "value": 1.0
+      }
+    },
+    {
+      "fraud_f1": 1.0,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.6,
+      "low_below": 0.4,
+      "route_accuracy": {
+        "den": 32,
+        "num": 32,
+        "value": 1.0
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 35,
+        "value": 1.0
+      }
+    },
+    {
+      "fraud_f1": 1.0,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.65,
+      "low_below": 0.4,
+      "route_accuracy": {
+        "den": 32,
+        "num": 32,
+        "value": 1.0
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 35,
+        "value": 1.0
+      }
+    },
+    {
+      "fraud_f1": 0.6666666666666666,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.7,
+      "low_below": 0.4,
+      "route_accuracy": {
+        "den": 32,
+        "num": 31,
+        "value": 0.9688
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 34,
+        "value": 0.9714
+      }
+    },
+    {
+      "fraud_f1": 0.6666666666666666,
+      "fraud_false_positives": 0,
+      "high_at_or_above": 0.75,
+      "low_below": 0.4,
+      "route_accuracy": {
+        "den": 32,
+        "num": 31,
+        "value": 0.9688
+      },
+      "scenario_success": {
+        "den": 35,
+        "num": 34,
+        "value": 0.9714
+      }
+    }
+  ]
+}
