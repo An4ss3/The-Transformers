@@ -1,0 +1,114 @@
+export type Mode = "deterministic" | "simulation" | "live";
+export type Route = "automatic" | "human_review" | "fraud_review";
+export type Coverage = "covered" | "not_covered" | "undetermined";
+export type Risk = "low" | "high" | "unknown";
+export type Fact = { evidence_id: string; value: unknown; currency: string | null; status: string | null };
+
+export type Claim = {
+  claim_id: string;
+  source_file: string;
+  incident_type: string | null;
+  incident_date: string | null;
+  declared_amount: number | null;
+  attachment_count: number;
+  image_count: number;
+  document_count: number;
+};
+
+export type Run = {
+  run_id: string;
+  claim_id: string;
+  created_at: string;
+  status: string;
+  marker: string;
+  published: boolean;
+  validation_status: string;
+  requested_mode: Mode;
+  simulated: boolean;
+  coverage_decision: Coverage | null;
+  route: Route | null;
+  fraud_risk: Risk | null;
+  fraud_score: number | null;
+  fraud_concern: string | null;
+  eligible_amount_eur: number | null;
+  confidence: number | null;
+  facts: {
+    incident_type?: string;
+    incident_date?: string;
+    declared_amount?: number;
+    declared_currency?: string | null;
+    documented_repair_amounts?: Fact[];
+  };
+  errors: string[];
+  missing_evidence: string[];
+  modalities: { modality: string; status: string; observed: boolean; simulated: boolean; live: boolean; evidence_count: number }[];
+  timings_ms: Record<string, number>;
+};
+
+export type LivePlan = {
+  gemini_configured: boolean;
+  model: string | null;
+  image_requests: number;
+  document_requests_max: number;
+  max_attempts: number;
+};
+
+export type Workspace = { claims: Claim[]; runs: Run[]; online: boolean };
+
+export type Evidence = {
+  evidence_id: string;
+  source_type: string;
+  field: string | null;
+  value: unknown;
+  confidence: number;
+  extraction_method: string | null;
+  source_ref: string | null;
+  claim: string;
+  role: string;
+  cited_by_decision: boolean;
+  simulated: boolean;
+};
+export type EvidenceResponse = { evidence: Evidence[]; official_evidence_store: unknown };
+
+export type DecisionResponse = {
+  decision: {
+    claim_id: string; decision: Coverage; route: Route; fraud_risk: Risk;
+    fraud_score: number | null; eligible_amount_eur: number | null;
+    citations: string[]; explanation: string;
+  };
+  metadata: { marker: string; published: boolean; validation_status: string };
+};
+
+export type ReasoningResponse = {
+  reasoning: { rule_id: string; statement: string; evidence_ids: string[] }[];
+  clauses: { clause_id: string; title: string | null; applicability: string; explanation: string; cited_by_decision: boolean }[];
+  fraud: { contributions: { rule_id: string; category: string; weight: number }[] } | null;
+  recommended_actions: { priority: string; requested_information: string; reason: string }[];
+};
+
+export type GraphResponse = {
+  nodes: { id: string; label: string; source_type: string }[];
+  edges: { relation_id: string; source: string; target: string; type: string }[];
+};
+
+export type AuditResponse = {
+  snapshot_digest?: string | null;
+  stages: { stage: string; status: string; duration_ms: number | null; detail: string | null }[];
+};
+
+export type WhatIf = {
+  original: { route: Route; fraud_score: number | null };
+  hypothetical_outcome: { route: Route; fraud_score: number | null };
+  hypothetical_explanation: string | null;
+};
+
+export type Evaluation = {
+  commit: string;
+  total: number;
+  conforming: number;
+  accepted: number;
+  rejected12: number;
+  rejected123: number;
+  invalid: number;
+  timings: { label: string; count: number; median: number | null; p95: number | null }[];
+};
