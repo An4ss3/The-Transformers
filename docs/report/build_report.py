@@ -40,6 +40,8 @@ DEFAULT_OUT = ROOT / "docs" / "VeriClaim_Rapport_Technique.pdf"
 
 NAVY, BLUE, GREEN, AMBER, RED = "#102A43", "#2563EB", "#059669", "#D97706", "#DC2626"
 IMPLEMENTATION_REVISION = "fd42df6"
+FINAL_TESTS = 783  # full suite on the final release tree (pytest, 0 failed, 0 skipped)
+FINAL_GATE = "results/m5/review-m6/evaluation-final-release.json"
 """Merge commit of both M5 implementations, verified in a clean clone (results/m5)."""
 
 
@@ -278,6 +280,16 @@ def crop_screenshots() -> list[str]:
     return names
 
 
+def crop_next() -> list[str]:
+    """Copy genuine Next.js captures without the sidebar and top bar (no pixel is altered)."""
+    names = []
+    for src in sorted((HERE / "screenshots-next").glob("*.png")):
+        img = Image.open(src)
+        img.crop((236, 72, img.width, min(img.height, 900))).save(ASSETS / f"next-{src.name}")
+        names.append(src.name)
+    return names
+
+
 def vision_png(d: dict[str, Any]) -> Path:
     """Model input actually sent (label-free rendering) with the genuine and reference boxes."""
     from evaluation.m5.common import offline_coordinator
@@ -402,9 +414,7 @@ def chapters(d: dict[str, Any]) -> list[tuple[str, str]]:
     acc = d["acc"]["counts"]
     comp = d["comp"]["status_counts"]
     clean = d["clean"]
-    tests_note = (
-        "770 tests réussis, 0 échec, 0 ignoré ; couverture de branches 94 % (paquet vericlaim)"
-    )
+    tests_note = f"{FINAL_TESTS} tests réussis, 0 échec, 0 ignoré ; couverture de branches 94 % (paquet vericlaim)"
     ch: list[tuple[str, str]] = []
 
     # 1. Résumé exécutif
@@ -427,8 +437,12 @@ heuristique, pas une probabilité calibrée.</div>
 <li>Une chaîne complète, exécutable sans clé API : ingestion sécurisée, agents Formulaire, Document et
 Vision, EvidenceStore conforme au schéma officiel, Contract Intelligence, CrossCheck, EvidenceGraph,
 FraudDNA, BlindJudge et TrustGate L1/L2/L3.</li>
-<li>Un espace de travail Streamlit et une API REST FastAPI qui appellent le même coordinateur, avec
-Resolution Advisor, What-If Lab, Decision Replay, exports officiels et Evaluation Center.</li>
+<li>Un espace de travail Next.js (interface principale, en français) relié à l'API REST FastAPI par une
+passerelle côté serveur, et une interface Streamlit alternative ; tous deux utilisent le même coordinateur,
+avec Resolution Advisor, What-If, Replay, exports officiels et Evaluation Center.</li>
+<li>VeriClaim Copilot, assistant conversationnel optionnel (Gemini ou Groq), désactivé par défaut : il traduit
+une demande en plan d'action JSON que FastAPI valide avant d'appeler les opérations existantes. Il ne
+décide jamais d'une couverture ou d'une indemnisation.</li>
 <li>Une évaluation reproductible : {tests_note} ; {acc["PASS"]} capacités d'acceptation validées et
 {acc["PARTIAL"]} partielles ; {d["sec"]["passed"]}/{
                 d["sec"]["threats"]
@@ -510,7 +524,88 @@ même fiabilité. Le défi n'est pas seulement d'extraire des valeurs mais de sa
         (
             "Architecture",
             f"""
-{fig("architecture.png", "Figure 1 — Architecture implémentée. Le coordinateur est du code ; l'arbitre (BlindJudge) ne reçoit que le snapshot validé de l'EvidenceStore.", 500)}
+{
+                fig(
+                    "architecture.png",
+                    "Figure 1 — Architecture implémentée. Le coordinateur est du code ; l'arbitre (BlindJudge) ne reçoit que le snapshot validé de l'EvidenceStore.",
+                    465,
+                )
+            }
+<h2>Couches du produit final</h2>
+{
+                table(
+                    ["Couche", "Implémentation", "Rôle"],
+                    [
+                        [
+                            "Espace de travail",
+                            "Next.js 16, React, TypeScript (<code>frontend/</code>)",
+                            "interface principale ; n'effectue aucun calcul de décision",
+                        ],
+                        [
+                            "Passerelle",
+                            "route serveur <code>/gateway/[...path]</code>",
+                            "relaie vers FastAPI une liste fermée de routes ; refuse les POST d'une autre origine",
+                        ],
+                        [
+                            "API",
+                            "FastAPI (<code>vericlaim.api.main</code>), 19 points d'accès",
+                            "valide les entrées et appelle le coordinateur",
+                        ],
+                        [
+                            "Interface alternative",
+                            "Streamlit (<code>app/main.py</code>)",
+                            "appelle directement le coordinateur partagé, sans passer par FastAPI",
+                        ],
+                        [
+                            "Moteur",
+                            "coordinateur, agents, EvidenceStore, Contract Intelligence, CrossCheck, FraudDNA, BlindJudge, TrustGate",
+                            "seule source des décisions officielles",
+                        ],
+                        [
+                            "Extraction IA",
+                            "Gemini (vision), optionnel",
+                            "produit des preuves typées, jamais une décision",
+                        ],
+                        [
+                            "Assistant IA",
+                            "Gemini ou Groq, optionnel, désactivé par défaut",
+                            "produit un plan JSON validé par FastAPI ; aucune autorité de décision",
+                        ],
+                    ],
+                )
+            }
+<h2>Modifications du kit de départ</h2>
+<p>Le kit officiel (premier commit du dépôt, <code>1867c64</code>) fournissait les consignes, le schéma
+<code>contracts/evidence-store.schema.json</code>, le dossier exemple <code>data/sample-claim</code>, le jeu
+<code>data/synthetic-dataset</code> (4 sinistres, polices, contrat C-01 à C-05, résultats attendus) et une
+notice VehiDE. Il ne contenait aucun code applicatif.</p>
+{
+                table(
+                    ["Élément", "Statut"],
+                    [
+                        [
+                            "Schéma EvidenceStore, données officielles et labels",
+                            "conservés sans modification",
+                        ],
+                        [
+                            "<code>src/vericlaim/</code> : moteur, agents, API, assistant",
+                            "ajouté par l'équipe",
+                        ],
+                        [
+                            "<code>frontend/</code> (Next.js) et <code>app/</code> (Streamlit)",
+                            "ajoutés par l'équipe",
+                        ],
+                        [
+                            "<code>evaluation/</code>, <code>scripts/</code>, <code>tests/</code>, <code>results/</code>",
+                            "ajoutés par l'équipe (scénarios synthétiques rédigés par l'équipe)",
+                        ],
+                        [
+                            "<code>README.md</code>, <code>docs/</code>, <code>.env.example</code>, <code>pyproject.toml</code>",
+                            "réécrits ou ajoutés",
+                        ],
+                    ],
+                )
+            }
 <h2>Frontières d'implémentation</h2>
 <ul>
 <li><b>Coordinateur déterministe</b> (<code>src/vericlaim/pipeline/coordinator.py</code>) : il fixe les étapes, le budget d'appels et les statuts. Aucun modèle de langage ne choisit les contrôles à effectuer, conformément à <code>ARCHITECTURE.md</code>.</li>
@@ -790,8 +885,8 @@ quatre labels officiels : ils sont expérimentaux. L'indice n'est pas une probab
         (
             "Application fonctionnelle",
             f"""
-<p>L'espace de travail Streamlit (<code>app/main.py</code>) et l'API FastAPI (<code>vericlaim.api.main</code>)
-appellent le même coordinateur ; l'interface ne calcule ni décision, ni score, ni montant. Fonctions :
+<p>L'interface alternative Streamlit (<code>app/main.py</code>) appelle directement le coordinateur partagé ;
+l'API FastAPI (<code>vericlaim.api.main</code>), utilisée par l'espace Next.js, appelle ce même coordinateur ; l'interface ne calcule ni décision, ni score, ni montant. Fonctions :
 sélection des cas officiels, import sécurisé d'un dossier synthétique, Decision Overview, Evidence Explorer,
 EvidenceGraph, FraudDNA, Contract Intelligence, ancrage visuel, Resolution Advisor et What-If, Audit et Replay,
 Evaluation Center et exports officiels. Les captures ci-dessous sont des captures réelles de l'application en
@@ -799,9 +894,114 @@ fonctionnement (mode hors ligne), réalisées par <code>docs/report/capture_scre
 {fig("shot-02-syn001-decision-overview.png", "Figure 2 — CLM-SYN-001, mode déterministe : couvert, automatique, 1 550 EUR, validé L1/L2/L3.", 360)}
 {fig("shot-04-syn001-evidencegraph.png", "Figure 3 — EvidenceGraph de CLM-SYN-001 : chaque nœud est un identifiant de preuve réel, chaque arc une relation enregistrée.", 360)}
 {fig("shot-10-syn003-frauddna.png", "Figure 4 — FraudDNA de CLM-SYN-003 : contributions FIN-001 (0,35) et TMP-001 (0,30), signaux cités avec leurs preuves.", 360)}
-{fig("shot-11-syn001-simulated-visual-grounding.png", "Figure 5 — Ancrage visuel en mode SIMULATION : l'image réellement envoyée au modèle (sans libellés) et l'original ; les observations sont marquées « simulated ».", 360)}
+{fig("shot-11-syn001-simulated-visual-grounding.png", "Figure 5 — Ancrage visuel en mode SIMULATION : l'image préparée pour l'inférence (sans libellés) et l'original. En simulation hors ligne, cette image n'est transmise à aucun modèle externe ; les observations sont marquées « simulated ».", 360)}
 {fig("shot-08-syn002-advisor-whatif.png", "Figure 6 — CLM-SYN-002 : Resolution Advisor et What-If Lab (scénario hypothétique isolé).", 360)}
 {fig("shot-12-evaluation-center.png", "Figure 7 — Evaluation Center : chaque benchmark séparé, sans précision globale fusionnée.", 360)}
+""",
+        )
+    )
+
+    ch.append(
+        (
+            "Espace de travail Next.js",
+            f"""
+<p>L'interface principale (<code>frontend/</code>) est une application Next.js en français. Le navigateur ne
+contacte jamais FastAPI directement : une route serveur relaie une liste fermée de routes et refuse les
+requêtes d'écriture d'une autre origine. L'interface affiche les résultats de l'API ; elle ne calcule ni
+décision, ni score, ni montant. Navigation : <b>Dossiers</b> (catalogue, import, nouvelle analyse),
+<b>Analyses</b> (historique), <b>Évaluation</b>, <b>Assistant</b> et <b>Documentation</b> (OpenAPI).</p>
+<p>Le détail d'une analyse comporte les onglets Décision, Preuves, Images, Raisonnement, Relations, What-If,
+Audit et Assistant. Chaque clause et chaque conclusion renvoie aux identifiants de preuve cités ; un clic
+ouvre la preuve, sa source, sa méthode et sa confiance. L'import accepte un dossier synthétique (formulaire
+JSON et pièces jointes) avec contrôle de type, de taille et de nom ; un dossier importé n'est jamais transmis
+à l'assistant. L'historique des analyses est conservé en mémoire et disparaît au redémarrage de l'API. Le
+prototype est local et mono-utilisateur : il n'implémente ni authentification ni autorisation par client.</p>
+<p>Captures réelles de l'application (mode déterministe, aucune inférence externe), barre latérale retirée.</p>
+{fig("next-01-home-claims-1440.png", "Figure N1 - Catalogue des dossiers : orientation de la dernière analyse de chaque dossier.", 400)}
+{fig("next-02-syn001-decision.png", "Figure N2 - CLM-SYN-001 : couvert, automatique, montant éligible 1 550,00 EUR affiché en entier, TrustGate L3 validé.", 400)}
+{fig("next-08-syn003-decision.png", "Figure N3 - CLM-SYN-003 : revue fraude, indice 0,65, explication et références citées.", 400)}
+{fig("next-16-syn003-whatif-result.png", "Figure N4 - What-If sur CLM-SYN-003 : montant déclaré 9 800 -> 1 850, indice 0,65 -> 0,30 sur une copie marquée HYPOTHÉTIQUE ; la décision publiée ne change pas.", 400)}
+{fig("next-10-nav-evaluation.png", "Figure N5 - Évaluation : chaque expérience avec son propre dénominateur et sa révision d'origine.", 400)}
+""",
+        )
+    )
+    ch.append(
+        (
+            "VeriClaim Copilot",
+            f"""
+<p><b>VeriClaim Copilot - assistant d'action ancré dans les preuves.</b> Il est optionnel et désactivé par
+défaut (<code>VERICLAIM_ASSISTANT_ENABLED=false</code>). Chaîne : demande en langage naturel -> Gemini ou Groq
+-> plan JSON structuré -> validation côté serveur -> action contrôlée -> pipeline VeriClaim existant ->
+résultat validé. Le modèle interprète la demande ; il n'a aucune autorité sur la couverture, l'orientation ou
+le montant, qui restent produits par le moteur déterministe et validés par TrustGate.</p>
+{
+                table(
+                    ["Action", "Effet contrôlé"],
+                    [
+                        [
+                            "<code>answer</code>",
+                            "réponse consultative ; portée <code>general</code> ou <code>dossier</code>",
+                        ],
+                        [
+                            "<code>analyze</code>",
+                            "lance une analyse hors ligne d'un dossier du catalogue (déterministe ou simulation)",
+                        ],
+                        [
+                            "<code>open</code>",
+                            "ouvre la dernière analyse d'un dossier du catalogue",
+                        ],
+                        [
+                            "<code>replay</code>",
+                            "rejoue l'analyse sélectionnée et compare les empreintes",
+                        ],
+                        [
+                            "<code>export_decision</code>",
+                            "exporte la décision officielle de l'analyse sélectionnée",
+                        ],
+                        [
+                            "<code>export_evidence</code>",
+                            "exporte l'EvidenceStore de l'analyse sélectionnée",
+                        ],
+                        [
+                            "<code>what_if_amount</code>",
+                            "simule un montant déclaré sur une copie HYPOTHETICAL",
+                        ],
+                    ],
+                )
+            }
+<h2>Garde-fous vérifiés par des tests</h2>
+<ul>
+<li>Consentement explicite à l'envoi de données synthétiques ; clés uniquement côté serveur ; erreurs du
+fournisseur rendues sans détail sensible ; une seule requête à la fois (429 sinon) ; aucun repli silencieux
+vers un autre fournisseur.</li>
+<li>Seules les analyses publiées du catalogue synthétique servent de contexte ; un dossier importé est refusé
+avant tout appel au modèle (409).</li>
+<li>Plan strict : <code>claim_id</code> seulement pour <code>analyze</code>/<code>open</code>, <code>mode</code>
+seulement pour <code>analyze</code> (jamais <code>live</code>), montant seulement pour <code>what_if_amount</code> ;
+un dossier hors catalogue ou une question visant un autre dossier est refusé ; aucun export croisé.</li>
+<li>Toute citation doit appartenir à l'analyse sélectionnée ; une réponse portant sur le dossier doit citer
+au moins une preuve.</li>
+<li><b>Correction finale.</b> Sans analyse sélectionnée, une réponse de portée <code>dossier</code> (ou sans
+portée déclarée) est refusée avec le message « Sélectionnez ou analysez d'abord un dossier du catalogue » ; une
+réponse de portée <code>general</code> ne peut pas nommer un dossier précis. L'historique de conversation envoyé
+par le client n'autorise aucune action.</li>
+</ul>
+<p>Ces contrôles portent sur la structure, les identifiants et le périmètre ; ils ne vérifient pas le sens de
+chaque phrase. Les explications restent consultatives et l'assistant n'offre pas de protection complète
+contre les hallucinations ou l'injection de requête.</p>
+<h2>État de la vérification</h2>
+<p>Vérifié localement : l'adaptateur Groq (modèle par défaut <code>openai/gpt-oss-120b</code>, schéma JSON
+strict) et toutes les actions, par des tests avec fournisseur simulé, sans appel réel. Rapporté par l'équipe
+(Yahya), sans trace dans le dépôt : des essais réels avec Groq sur l'analyse de CLM-SYN-001 (1 550 EUR), le
+rejeu, les exports et le What-If de CLM-SYN-003 (0,65 -> 0,30). Aucun jeton, coût ni latence Groq n'est
+rapporté, faute de mesure enregistrée.</p>
+{
+                fig(
+                    "next-10-nav-assistant.png",
+                    "Figure N6 - Page Assistant sans clé configurée : choix du dossier dans une liste, assistant non configuré. Aucune réponse de modèle n'est montrée.",
+                    400,
+                )
+            }
 """,
         )
     )
@@ -882,6 +1082,58 @@ Le jeu de 16 cas a été écrit par un autre membre de l'équipe ; il n'est pas 
                 ex["fraud_score"]
             }, montant éligible
 {ex["eligible_amount_eur"]:.0f} EUR, {len(ex["citations"])} citations dont C-01 et C-05.</p>
+<h3>Cas officiels par mode (résultats enregistrés)</h3>
+{
+                table(
+                    [
+                        "Dossier",
+                        "Attendu",
+                        "Déterministe",
+                        "Simulation",
+                        "Essai Gemini réel",
+                        "Clauses",
+                        "Explication",
+                    ],
+                    [
+                        [
+                            "CLM-SYN-001",
+                            "couvert / automatique",
+                            "conforme",
+                            "conforme",
+                            "écart : indéterminé / revue humaine",
+                            "C-01, C-05",
+                            "1 550 EUR = devis 1 850 - franchise 300",
+                        ],
+                        [
+                            "CLM-SYN-002",
+                            "indéterminé / revue humaine",
+                            "conforme",
+                            "conforme",
+                            "conforme (sans image, 503)",
+                            "C-03",
+                            "panne : dommage non établi, risque inconnu",
+                        ],
+                        [
+                            "CLM-SYN-003",
+                            "indéterminé / revue fraude",
+                            "conforme",
+                            "conforme",
+                            "conforme (sans image, 503)",
+                            "C-01, C-04",
+                            "FIN-001 0,35 + TMP-001 0,30 = 0,65",
+                        ],
+                        [
+                            "CLM-SYN-004",
+                            "non couvert / automatique",
+                            "conforme",
+                            "conforme",
+                            "conforme (sans image, 503)",
+                            "C-02",
+                            "incident avant la date d'effet",
+                        ],
+                    ],
+                )
+            }
 <h2>Généralisation — 44 scénarios (Anasse)</h2>
 {
                 table(
@@ -980,6 +1232,24 @@ Les abstentions correspondent à des dossiers sans devis exploitable pour un typ
                     380,
                 )
             }
+<h2>Taux de revue humaine (44 scénarios)</h2>
+{
+                table(
+                    ["Orientation produite", "Dossiers", "Part"],
+                    [
+                        ["Automatique", "22/44", "50,0 %"],
+                        ["Revue humaine (<code>human_review</code>)", "16/44", "36,4 %"],
+                        ["Revue fraude (<code>fraud_review</code>)", "6/44", "13,6 %"],
+                        ["Total nécessitant une intervention", "22/44", "50,0 %"],
+                    ],
+                    num={1, 2},
+                )
+            }
+<p>Source : <code>results/m5/per-case-results.json</code> (labels attendus : 22 automatiques, 15 revues
+humaines, 7 revues fraude). La moitié des dossiers est traitée sans intervention, avec 22/22 décisions
+automatiques correctes ; l'autre moitié est orientée vers un gestionnaire dès qu'une preuve manque, se
+contredit ou qu'un signal de risque est élevé. Ce choix privilégie l'absence de décision automatique fausse
+au détriment du taux d'automatisation.</p>
 <h2>Porte de publication — 16 cas (Yahya), exécutée sur la révision unifiée</h2>
 {
                 table(
@@ -1193,7 +1463,7 @@ relance automatique, plafond global de 10 tentatives, offre gratuite.</p>
                 frac(acc_live["provider_call_success"])
             } réussie,
 5 réponses HTTP 503 UNAVAILABLE en 1,4 à 6,6 s (pas de délai dépassé, pas de 429, pas de 400). Le même fichier a
-échoué deux fois et réussi une fois : le contenu de la requête n'explique pas les échecs. Jetons de l'appel réussi :
+échoué deux fois et réussi une fois : ces observations sont compatibles avec une indisponibilité côté fournisseur, sans que l'essai n'en établisse la cause complète. Jetons de l'appel réussi :
 {acc_live["tokens"]["prompt_tokens"]} en entrée, {acc_live["tokens"]["output_tokens"]} en sortie,
 {acc_live["tokens"]["thoughts_tokens"]} de raisonnement, {
                 acc_live["tokens"]["total_tokens"]
@@ -1340,6 +1610,10 @@ prouvent pas l'absence d'autres vulnérabilités, et la résistance à l'injecti
                 ms(acc_live["reasoning_ms_stats"]["max"])
             } par dossier. Coût : offre gratuite de la Gemini Developer API, sans
 facture ; seule la consommation de jetons est mesurée. Aucun coût par dossier n'est estimé.</p>
+<p>Le parcours hors ligne n'effectue aucun appel d'inférence externe : il n'entraîne aucun frais d'API
+d'inférence, ce qui ne signifie pas un coût total nul (matériel et électricité locaux non estimés). Le coût
+en production dépendrait du fournisseur, du modèle, du volume et du déploiement. Aucune mesure de jetons,
+de coût ou de latence n'est disponible pour l'assistant Groq.</p>
 {
                 fig(
                     "latency.png",
@@ -1356,7 +1630,9 @@ facture ; seule la consommation de jetons est mesurée. Aucun coût par dossier 
         (
             "Reproductibilité",
             f"""
-<p>Le parcours par défaut ne nécessite aucune clé : tous les benchmarks ci-dessus s'exécutent hors ligne. Les
+<p>Le parcours par défaut ne nécessite aucune clé : les tests, la porte de publication et le benchmark étendu
+s'exécutent hors ligne, et l'essai réel historique est rejoué hors ligne à partir des preuves enregistrées.
+Un nouvel essai réel exige une clé et des appels au fournisseur. Les
 commandes d'évaluation écrivent dans des chemins nouveaux et refusent d'écraser les enregistrements historiques.</p>
 {
                 table(
@@ -1407,6 +1683,18 @@ Vérifiée par <code>scripts/m5_fresh_checkout.py</code> dans un clone isolé, a
 couverture de branches 94 %, porte de publication {"PASS" if clean["offline_passed"] else "FAIL"}
 (<code>results/m5/clean-checkout-merged.json</code>). Le résultat Ubuntu antérieur
 (<code>results/m5/evaluation.json</code>) concerne la révision aa02230 uniquement.</p>
+<h2>Vérification finale de publication</h2>
+<p>Sur l'arbre final (fusion des contributions des deux développeurs et corrections de publication) :
+{
+                FINAL_TESTS
+            } tests réussis, couverture de branches 94 %, 30/30 tests d'acceptation, porte de publication PASS
+sur ses cinq contrôles (<code>{
+                FINAL_GATE
+            }</code>), 16/16 empreintes de l'essai réel intactes, lint, typage et
+build de production Next.js réussis, et les 4 cas officiels vérifiés à travers la passerelle Next.js. La
+vérification sur clone propre ci-dessus concerne la révision historique {
+                IMPLEMENTATION_REVISION
+            }.</p>
 <h2>Mode réel (optionnel)</h2>
 <p>Renseigner <code>GEMINI_API_KEY</code> et <code>GEMINI_MODEL</code> dans un fichier <code>.env</code> local (jamais
 versionné), puis lancer <code>uv run python scripts/m4_e2e.py --mode live --confirm-free-tier-synthetic
@@ -1429,7 +1717,10 @@ fournisseur n'est jamais remplacé par une observation simulée.</p>
 <li>Disponibilité du fournisseur : 5 appels sur 6 refusés (HTTP 503) lors de l'unique essai réel.</li>
 <li>Erreurs d'orientation du modèle sur le dessin officiel ; aucune photographie réelle évaluée.</li>
 <li>Écarts conservés : GS-20, GS-39, NC-15 et CLM-SYN-001 en mode réel.</li>
-<li>Prototype local mono-utilisateur, sans authentification ; analyses conservées en mémoire.</li>
+<li>Prototype local mono-utilisateur, sans authentification ni autorisation par client ; analyses conservées en mémoire.</li>
+<li>Assistant : vérifié uniquement avec un fournisseur simulé ; les essais Groq réels sont rapportés par l'équipe
+sans trace enregistrée ; les contrôles ne vérifient pas le sens de chaque phrase générée.</li>
+<li>Une partie des explications du moteur reste en anglais dans l'interface française.</li>
 </ul>
 <h2>Perspectives (non implémentées)</h2>
 <ul>
@@ -1460,6 +1751,11 @@ pas sa précision dans le monde réel.</p>
                     ["Artefact", "Chemin"],
                     [
                         ["Décision exemple", "<code>results/example-decision.json</code>"],
+                        ["Porte de publication finale", f"<code>{FINAL_GATE}</code>"],
+                        [
+                            "Espace Next.js et assistant",
+                            "<code>frontend/</code>, <code>src/vericlaim/assistant/</code>, <code>src/vericlaim/api/</code>",
+                        ],
                         [
                             "Schéma EvidenceStore",
                             "<code>contracts/evidence-store.schema.json</code>",
@@ -1553,7 +1849,14 @@ def render(d: dict[str, Any], team: dict[str, Any] | None, out: Path) -> dict[st
                     "Révision d'implémentation évaluée",
                     f"<code>{IMPLEMENTATION_REVISION}</code> (vérifiée sur clone propre)",
                 ],
-                ["Exécution", "hors ligne par défaut, sans clé API ; mode Gemini réel optionnel"],
+                [
+                    "Vérification finale",
+                    f"arbre final de publication : {FINAL_TESTS} tests, porte de publication PASS",
+                ],
+                [
+                    "Exécution",
+                    "hors ligne par défaut, sans clé API ; extraction Gemini et assistant Gemini/Groq optionnels",
+                ],
                 ["Données", "synthétiques uniquement (aucune donnée personnelle)"],
             ],
         )
@@ -1659,6 +1962,7 @@ def main(argv: list[str] | None = None) -> int:
     d = load()
     architecture_png()
     crop_screenshots()
+    crop_next()
     vision_png(d)
     info = render(d, team, a.out)
     print(json.dumps({"out": str(a.out.name), **info}, ensure_ascii=False, indent=1))

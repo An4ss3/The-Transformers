@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { AssistantReply, ReasoningResponse, Run } from "@/lib/contracts";
 import { download, post, readableError } from "@/lib/http";
 import { useResource } from "@/lib/use-resource";
-import { euros, label } from "@/lib/presentation";
+import { euros, label, missingText } from "@/lib/presentation";
 import { Empty, ErrorMessage, Loading, Tag } from "./ui";
 import { ScenarioResult } from "./what-if-panel";
 
@@ -23,7 +23,7 @@ function ClaimFacts({run, inspect}: {run: Run; inspect?: (id: string) => void}) 
       {data.fraud.contributions.map(row => <div key={row.rule_id}><strong>{row.rule_id}</strong> · {label(row.category)} · +{row.weight}
         <div className="chip-list">{row.evidence_ids.map(id => <button type="button" key={id} className="chip" disabled={!inspect} onClick={() => inspect?.(id)}>{id}</button>)}</div></div>)}</>}
     <h3>Informations à compléter</h3>
-    {run.missing_evidence.map(item => <p key={item}>{item}</p>)}
+    {run.missing_evidence.map(item => <p key={item}>{missingText(item)}</p>)}
     {data.recommended_actions.map(item => <p key={item.requested_information}><strong>{item.requested_information}</strong> · {item.reason}</p>)}
     {!run.missing_evidence.length && !data.recommended_actions.length && <p>Aucune demande complémentaire enregistrée.</p>}
   </details>;

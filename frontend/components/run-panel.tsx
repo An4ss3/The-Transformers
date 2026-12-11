@@ -13,7 +13,7 @@ import { useResource } from "@/lib/use-resource";
 import { ChatPanel } from "./chat-panel";
 import { ImagePreviews } from "./image-previews";
 import { WhatIfPanel } from "./what-if-panel";
-import { date, euros, label, score } from "@/lib/presentation";
+import { date, euros, label, missingText, score } from "@/lib/presentation";
 import { Empty, ErrorMessage, Loading, Tag } from "./ui";
 
 const tabs = [
@@ -96,7 +96,7 @@ function Decision({ base, run, inspect }: { base: string; run: Run; inspect: (id
         : <span key={id} className="chip plain">{id}</span>
     ))}</div>
     {!!run.missing_evidence?.length && <><h3>Éléments manquants</h3><ul className="clean-list">
-      {run.missing_evidence.map((item, i) => <li key={`${i}-${item}`}>{item}</li>)}</ul></>}
+      {run.missing_evidence.map((item, i) => <li key={`${i}-${item}`}>{missingText(item)}</li>)}</ul></>}
   </>;
 }
 
@@ -190,10 +190,10 @@ function Graph({ base, inspect }: { base: string; inspect: (id: string) => void 
     <label>Type de relation <select value={relation} onChange={(e) => setRelation(e.target.value)}><option value="">Toutes</option>
       {[...new Set(data.edges.map(edge => edge.type))].map(type => <option key={type} value={type}>{label(type)}</option>)}</select></label>
     {data.edges.length ? <div className="relation-list">{data.edges.filter(edge => !relation || edge.type === relation).map((item) => <article key={item.relation_id}>
-      <button type="button" className="node" onClick={() => inspect(item.source)}>
+      <button type="button" className="node" title={nodes.get(item.source)?.label} onClick={() => inspect(item.source)}>
         <strong>{item.source}</strong><small>{nodes.get(item.source)?.label}</small></button>
       <Tag value={item.type} />
-      <button type="button" className="node" onClick={() => inspect(item.target)}>
+      <button type="button" className="node" title={nodes.get(item.target)?.label} onClick={() => inspect(item.target)}>
         <strong>{item.target}</strong><small>{nodes.get(item.target)?.label}</small></button>
     </article>)}</div> : <Empty title="Aucune relation disponible">Les relations apparaissent après le raisonnement sur les preuves.</Empty>}
   </>;

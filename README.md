@@ -1,103 +1,184 @@
 # VeriClaim | The Transformers
 
-**Evidence-First Insurance Intelligence** — *Every decision has a proof. Every doubt has a reason.*
+**Evidence-First Insurance Intelligence**: *Every decision has a proof. Every doubt has a reason.*
 
-HackShield Graduate Hackathon 2026 · Data & AI Challenge (AXA × SecDojo) · équipe **The Transformers**
-(@An4ss3, @Yahya-tlemcani).
+AXA HackShield Graduate Hackathon 2026 · Data & AI Challenge (AXA × SecDojo) · team **The Transformers**
+(@An4ss3, @Yahya-tlemcani) · submission branch `BRANCH_The-Transformers`.
 
-VeriClaim transforme un dossier de sinistre automobile (formulaire, devis, images, police) en dossier de
-décision traçable : des agents extraient des preuves structurées, un moteur déterministe les confronte au
-contrat et entre elles, un indice de risque explicable est calculé, puis un arbitre aveugle aux pièces
-brutes décide sur un snapshot validé. TrustGate L1/L2/L3 bloque toute décision non justifiée ; l'incertitude
-part en revue humaine avec sa raison. VeriClaim aide à instruire un sinistre ; il ne prouve pas une fraude.
+**Problem.** An auto claim arrives as a form, a repair estimate, photos and a policy. A claims handler must
+check every piece against the contract and against each other, and explain the outcome. **Solution.**
+VeriClaim turns that file into a traceable decision. Agents extract typed evidence into an EvidenceStore,
+a deterministic engine checks it against the contract and across modalities, FraudDNA computes an
+explainable risk index, and BlindJudge decides from a frozen evidence snapshot only. TrustGate L1/L2/L3
+blocks any unjustified decision before publication. Uncertainty goes to human review with its exact reason.
+VeriClaim helps investigate a claim; it does not prove fraud.
 
-**Rapport technique :** [docs/VeriClaim_Rapport_Technique.pdf](docs/VeriClaim_Rapport_Technique.pdf)
-(source reproductible : [docs/report/build_report.py](docs/report/build_report.py)) ·
-**Dossier de rendu :** [docs/M6_SUBMISSION.md](docs/M6_SUBMISSION.md)
+| Deliverable | Path |
+|---|---|
+| Technical report (French, PDF) | [docs/VeriClaim_Rapport_Technique.pdf](docs/VeriClaim_Rapport_Technique.pdf) (source: [docs/report/build_report.py](docs/report/build_report.py)) |
+| Submission manifest | [docs/M6_SUBMISSION.md](docs/M6_SUBMISSION.md) |
+| Official schema | [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json) |
+| Example official output | [results/example-decision.json](results/example-decision.json) |
+| Final release gate | [results/m5/review-m6/evaluation-final-release.json](results/m5/review-m6/evaluation-final-release.json) |
+| Benchmark artifacts | [results/m5/benchmark-summary.json](results/m5/benchmark-summary.json), [results/m5/per-case-results.json](results/m5/per-case-results.json) |
+| Evaluation protocol | [docs/M5_EVALUATION.md](docs/M5_EVALUATION.md), [docs/M5_LIVE_BENCHMARK.md](docs/M5_LIVE_BENCHMARK.md) |
 
 ![Architecture](docs/report/assets/architecture.png)
 
-## Démarrage rapide (sans clé API)
+## Main innovations
+
+Structured evidence intelligence (EvidenceStore with provenance and explicit gaps) · multimodal extraction
+(form, document, vision) · Hierarchical Evidence Matching (orientation ambiguity is not a contradiction) ·
+Contract Intelligence (relevance is not applicability) · CrossCheck · EvidenceGraph · FraudDNA (heuristic
+index, not a probability) · BlindJudge · TrustGate L1/L2/L3 · Resolution Advisor · What-If (isolated copy,
+marked HYPOTHETICAL) · Decision Replay · VeriClaim Copilot (optional conversational action assistant).
+
+## Architecture
+
+| Layer | Implementation | Role |
+|---|---|---|
+| Workspace (primary) | Next.js 16 / React / TypeScript in [frontend/](frontend/) | French UI; computes no decision, score or amount |
+| Gateway | Next.js server route `/gateway/[...path]` | relays a closed list of routes to FastAPI; rejects cross-origin writes |
+| API | FastAPI `vericlaim.api.main` (19 endpoints, OpenAPI at `/docs`) | validates input, calls the shared coordinator |
+| Alternative UI | Streamlit [app/main.py](app/main.py) | calls the shared coordinator **directly**, not through FastAPI |
+| Engine | [src/vericlaim/](src/vericlaim/): Form / Document / Vision agents, EvidenceStore, Contract Intelligence, CrossCheck, EvidenceGraph, FraudDNA, BlindJudge, TrustGate | sole source of official decisions |
+| Extraction AI (optional) | Gemini vision | produces typed evidence, never a decision |
+| Assistant AI (optional) | Gemini or Groq, off by default | produces a JSON action plan that FastAPI validates; no decision authority |
+
+Execution markers: `DETERMINISTIC` (no model, no network; images not observed), `SIMULATED` (scripted
+visual observations, always marked), `LIVE` / `LIVE-PARTIAL` (genuine Gemini inference), `LIVE-DEGRADED`
+(inference needed but failed, never replaced by simulation), `LIVE-NO-CALL` (no piece needed the model).
+
+## Quick start (offline, no API key)
+
+Requirements: Python 3.12 with [uv](https://docs.astral.sh/uv/), Node.js ≥ 20.9 with npm (tested with Node 24.15 / npm 11.12).
 
 ```powershell
+# Windows PowerShell
+git clone https://github.com/An4ss3/The-Transformers.git
+cd The-Transformers
+git checkout BRANCH_The-Transformers
 uv sync --locked
-uv run streamlit run app/main.py                                     # http://127.0.0.1:8501
-uv run uvicorn vericlaim.api.main:app --host 127.0.0.1 --port 8000   # API REST
-uv run pytest -p no:cacheprovider --cov=vericlaim --cov-branch       # 770 tests
+
+# Terminal 1: API
+uv run uvicorn vericlaim.api.main:app --host 127.0.0.1 --port 8011
+
+# Terminal 2: Next.js workspace
+cd frontend
+npm ci
+npm run build
+$env:VERICLAIM_API_URL = "http://127.0.0.1:8011"; $env:NEXT_TELEMETRY_DISABLED = "1"
+npx next start --hostname 127.0.0.1 -p 3011
 ```
 
-Dans l'application, choisir **Deterministic** puis analyser `CLM-SYN-001` : couvert, automatique,
-**1 550 EUR** après franchise. `CLM-SYN-002` montre la revue humaine faute de devis, `CLM-SYN-003` la revue
-fraude. Détails : [docs/QUICKSTART.md](docs/QUICKSTART.md).
+```bash
+# Linux / macOS (terminal 2)
+cd frontend && npm ci && npm run build
+VERICLAIM_API_URL=http://127.0.0.1:8011 NEXT_TELEMETRY_DISABLED=1 npx next start --hostname 127.0.0.1 -p 3011
+```
 
-| Decision Overview | FraudDNA |
-|---|---|
-| ![SYN-001](docs/report/screenshots/02-syn001-decision-overview.png) | ![SYN-003](docs/report/screenshots/10-syn003-frauddna.png) |
+Open **http://127.0.0.1:3011** (API docs: http://127.0.0.1:8011/docs). In **Dossiers**, open or analyse
+`CLM-SYN-001`: covered, automatic, **1 550 EUR** eligible after deductible. `CLM-SYN-002` shows human review
+(no estimate), `CLM-SYN-003` fraud review (index 0.65) and its What-If tab.
 
-## Innovations
-
-EvidenceGraph · CrossCheck · Hierarchical Evidence Matching (ambiguïté d'orientation ≠ contradiction) ·
-FraudDNA (indice heuristique explicable, pas une probabilité) · BlindJudge (décision sur snapshot figé) ·
-TrustGate L1/L2/L3 · Resolution Advisor · What-If Lab (isolé, marqué HYPOTHETICAL) · Decision Replay ·
-statuts d'exécution explicites.
-
-| Marqueur | Signification |
-|---|---|
-| DETERMINISTIC | aucun modèle ni réseau ; images non observées |
-| SIMULATED | observations visuelles scriptées, toujours marquées |
-| LIVE / LIVE-PARTIAL | inférence Gemini réelle, complète / partielle |
-| LIVE-DEGRADED | inférence nécessaire mais échouée (jamais remplacée par de la simulation) |
-| LIVE-NO-CALL | mode réel demandé, aucune pièce ne nécessitait le modèle |
-
-## Résultats (données synthétiques, jeux rapportés séparément)
-
-| Benchmark | Résultat |
-|---|---|
-| Cas officiels, déterministe / simulation | 4/4 et 4/4 conformes ; 5/5 publiés et validés L3 |
-| Généralisation, 44 scénarios rédigés par l'équipe | 42/44 conformes ; routage 43/44 ; fraude P 6/6, R 6/7, F1 0,923 (4 abstentions, jamais comptées comme vrais négatifs) |
-| Porte de publication, 16 cas | 16/16 ; 80/80 champs |
-| TrustGate L3 (mutations) | 163/163 et 38/38 décisions fausses rejetées (L1/L2 seuls : 41 et 30) |
-| Contrôles visuels | 15/16 |
-| Essai Gemini réel (1 exécution) | 3/4 ; 1 appel sur 6 réussi (5 × HTTP 503) ; SYN-001 envoyé en revue humaine suite à une erreur d'orientation du modèle |
-| Sécurité | 38/38 menaces couvertes par des tests qui passent |
-
-Ces chiffres ne mesurent pas une précision réelle : cas officiels connus pendant le développement,
-scénarios écrits avec la connaissance des règles, aucune photographie réelle. Voir
-[docs/M5_EVALUATION.md](docs/M5_EVALUATION.md) et [docs/M5_LIVE_BENCHMARK.md](docs/M5_LIVE_BENCHMARK.md).
-
-Exemple de sortie officielle : [results/example-decision.json](results/example-decision.json) ·
-schéma : [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json).
-
-## Reproduire l'évaluation (hors ligne)
+Simpler alternative (Streamlit, English UI, no Node.js needed):
 
 ```powershell
-uv run pytest -p no:cacheprovider -m acceptance
+uv run streamlit run app/main.py --server.port 8512 --server.address 127.0.0.1   # http://127.0.0.1:8512
+```
+
+Analysis history is held in memory and disappears when the backend restarts. This is a local single-user
+prototype without authentication or per-customer authorization.
+
+| Next.js: SYN-001 decision | Next.js: SYN-003 What-If |
+|---|---|
+| ![SYN-001](docs/report/screenshots-next/02-syn001-decision.png) | ![What-If](docs/report/screenshots-next/16-syn003-whatif-result.png) |
+
+## VeriClaim Copilot (optional assistant)
+
+Natural-language request → Gemini or Groq → strict JSON plan → server-side validation → controlled
+backend action → existing VeriClaim pipeline → validated result. The model interprets; it never decides
+coverage, routing or amount. Supported actions: `answer`, `analyze`, `open`, `replay`, `export_decision`,
+`export_evidence`, `what_if_amount`.
+
+Disabled by default. No key is needed for the core application. To enable, put placeholders in a local
+`.env` (never committed; see [.env.example](.env.example)) and restart the API:
+
+```dotenv
+VERICLAIM_ASSISTANT_ENABLED=true
+VERICLAIM_ASSISTANT_PROVIDER=groq        # or gemini
+GROQ_API_KEY=<your-groq-key>             # Groq only
+GEMINI_API_KEY=<your-gemini-key>         # Gemini only (also used for live vision)
+GEMINI_MODEL=<gemini-model-id>
+VERICLAIM_ASSISTANT_MODEL=               # default for Groq: openai/gpt-oss-120b
+```
+
+Safeguards enforced server-side and covered by tests: explicit consent per request; synthetic catalogue
+claims only (imported claims are refused before any model call); keys stay on the server; one request at a
+time; no silent provider fallback; strict plan fields (no `live` mode, no cross-claim export); every
+citation must belong to the selected analysis; **a dossier answer without a selected analysis is refused**;
+a general answer cannot name a specific claim; client-supplied chat history authorizes nothing. AI
+explanations are advisory: official decisions are produced by VeriClaim and validated by TrustGate. Use
+synthetic claims only; never enter personal or confidential data. These checks cover structure,
+identifiers and scope, not the meaning of every sentence.
+
+Verification status: the Groq and Gemini adapters and all actions are verified locally with **mocked
+providers** only. Genuine Groq runs (SYN-001 analysis, replay, exports, SYN-003 What-If 0.65 → 0.30) are
+**teammate-reported** and have no recorded trace in this repository.
+
+## Evaluation (synthetic data, each experiment reported separately)
+
+| Experiment | Result |
+|---|---|
+| Official claims, deterministic / simulation | 4/4 and 4/4; all validated by TrustGate L3 |
+| Generalization, 44 team-written scenarios | 42/44 full match; coverage 44/44; routing 43/44; 22/22 automatic decisions correct |
+| Fraud review on the 44 scenarios | precision 6/6 (100 %), recall 6/7 (85.71 %), F1 92.31 %; assessed 40/44 (4 abstentions, never counted as true negatives) |
+| Human-review rate on the 44 scenarios | automatic 22/44 (50 %), human review 16/44 (36.4 %), fraud review 6/44 (13.6 %), manual total 22/44 (50 %) |
+| Release gate, 16 cases | 16/16 |
+| TrustGate mutations (two separate experiments) | 163/163 and 38/38 invalid decisions rejected |
+| Scripted visual controls | 15/16 |
+| Genuine Gemini run (historical, 1 run) | 3/4; 1 of 6 calls succeeded (5 × HTTP 503); SYN-001 sent to human review after a model orientation error |
+| Security | 38/38 tested threats covered by passing tests |
+| Final release tree | 783 tests passed, 0 failed, 0 skipped; 94 % branch coverage; 30/30 acceptance; release gate PASS |
+
+These figures do not measure real-world accuracy: the official cases were known during development, the
+scenarios were written with knowledge of the rules, and no real photograph was evaluated. Latency, cost
+and per-experiment provenance (OS, revision) are in the technical report.
+
+## Reproducibility
+
+```powershell
+uv run pytest -p no:cacheprovider --cov=vericlaim --cov-branch            # full suite
+uv run pytest -p no:cacheprovider -m acceptance                            # acceptance
 uv run python scripts/m5_evaluate.py --out results/m5/new-release-evaluation.json
 uv run python scripts/m5_benchmark.py --out-dir results/m5/new-benchmark
 uv run python scripts/m4_e2e.py --from-handoffs results/m5/live-baseline/run-01/live --out results/m5/new-live-replay
-uv run python scripts/m5_fresh_checkout.py --ref HEAD --out results/m5/new-clean-checkout.json
+cd frontend; npm run lint; npm run typecheck; npm run build
 ```
 
-Les commandes écrivent dans de nouveaux chemins et ne réécrivent jamais les résultats historiques. Le mode
-Gemini réel est optionnel (`.env` local, jamais versionné) : voir [docs/QUICKSTART.md](docs/QUICKSTART.md).
+All commands run offline and write to new paths; they never overwrite historical records. The historical
+live run is replayed offline from saved evidence. A new genuine Gemini run needs a key: see
+[docs/QUICKSTART.md](docs/QUICKSTART.md).
 
-## Structure du code
+## Code layout
 
 ```text
-app/                 espace de travail Streamlit
-src/vericlaim/       ingestion, agents, evidence, retrieval, consistency, fraud, decision, trust, pipeline, api
-evaluation/          évaluations M3, M4 et M5 (seul endroit qui lit les labels, avec les tests)
-scripts/             CLI de bout en bout et d'évaluation
-results/             artefacts mesurés (example-decision, m3, m4, m5)
-docs/                rapport, protocoles, sécurité, dossier de rendu
-tests/               770 tests (pytest)
+frontend/            Next.js workspace and server-side gateway
+app/                 Streamlit alternative workspace
+src/vericlaim/       ingestion, agents, evidence, retrieval, consistency, fraud, decision, trust, pipeline, api, assistant
+evaluation/          M3, M4, M5 evaluations (only place that reads labels, with the tests)
+scripts/             end-to-end and evaluation CLIs
+results/             measured artifacts (example-decision, m3, m4, m5)
+docs/                report, protocols, security, submission manifest
+tests/               783 tests (pytest)
 ```
 
-## Limites
+## Limitations
 
-Données synthétiques ; peu de cas positifs de fraude ; FraudDNA non calibré et seuil sensible ; vision
-réelle mesurée sur un seul dessin (orientation erronée) ; disponibilité du fournisseur (5 × 503) ; prototype
-local sans authentification ni persistance.
+Synthetic data only; few positive fraud cases; FraudDNA uncalibrated with a sensitive threshold; genuine
+vision measured on one drawing (orientation error); provider availability (5 × 503); assistant verified
+with mocked providers only; part of the engine's explanation text remains English in the French UI; local
+prototype without authentication or persistence.
 
 ---
 

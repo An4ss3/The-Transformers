@@ -23,6 +23,7 @@ export default async function Home() {
       {name: "Scénarios de sécurité testés", result: benchmarks.security.passed + "/" + benchmarks.security.threats},
     ],
     commit: report.source.commit,
+    system: report.runtime.system,
     total: report.raw_synthetic.metrics.complete_match.total,
     conforming: report.raw_synthetic.metrics.complete_match.count,
     accepted: report.trustgate_ablation.valid_controls_accepted_l123,

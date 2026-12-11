@@ -38,7 +38,15 @@ def test_groq_uses_selected_key_and_strict_action_plan(
             200,
             request=httpx.Request("POST", url),
             json={
-                "choices": [{"message": {"content": '{"action":"answer","answer":"TrustGate."}'}}]
+                "choices": [
+                    {
+                        "message": {
+                            "content": (
+                                '{"action":"answer","answer_scope":"general","answer":"TrustGate."}'
+                            )
+                        }
+                    }
+                ]
             },
         )
 

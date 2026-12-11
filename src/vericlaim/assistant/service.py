@@ -33,6 +33,7 @@ Command = Literal[
 ]
 _COMMANDS = list(get_args(Command))
 _EVIDENCE_REFERENCE = re.compile(r"\bev-[a-zA-Z0-9_-]+\b")
+_CLAIM_REFERENCE = re.compile(r"\bclm-[a-z0-9-]+", re.IGNORECASE)
 _SCHEMA = {
     "type": "object",
     "properties": {
@@ -325,6 +326,14 @@ class Assistant:
             inline = set(_EVIDENCE_REFERENCE.findall(result.answer))
             if not result.answer or not cited <= references or not inline <= cited:
                 raise AssistantError("La réponse cite des preuves non vérifiables.", 502)
+            if run is None and result.answer_scope != "general":
+                raise AssistantError(
+                    "Sélectionnez ou analysez d'abord un dossier du catalogue.", 422
+                )
+            if result.answer_scope == "general" and _CLAIM_REFERENCE.search(result.answer):
+                raise AssistantError(
+                    "Une réponse générale ne peut pas porter sur un dossier précis.", 502
+                )
             if (
                 run is not None
                 and result.answer_scope != "general"

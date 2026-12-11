@@ -236,7 +236,7 @@ function EvaluationView({ evaluation }: { evaluation: Evaluation }) {
     <section className="metrics" aria-label="Indicateurs de la recette">
       <Metric icon={ClipboardList} tone="blue" label="Cas conformes du contrôle de release" value={`${evaluation.conforming}/${evaluation.total}`} detail="Attentes fixées avant exécution" />
       <Metric icon={ShieldCheck} tone="mint" label="Décisions altérées rejetées" value={`${evaluation.rejected123}/${evaluation.invalid}`} detail="Validation TrustGate L1 à L3" />
-      <Metric icon={ListChecks} tone="lavender" label="Contrôles valides acceptés" value={evaluation.accepted} detail={`Commit évalué · ${evaluation.commit.slice(0, 7)}`} />
+      <Metric icon={ListChecks} tone="lavender" label="Contrôles valides acceptés" value={evaluation.accepted} detail={`Rapport de contrôle archivé · révision ${evaluation.commit.slice(0, 7)}`} />
     </section>
     <section className="card padded"><h2>Protocoles et résultats archivés</h2><table><thead><tr><th>Expérience</th><th>Résultat</th></tr></thead><tbody>
       {evaluation.experiments.map(row => <tr key={row.name}><td>{row.name}</td><td>{row.result}</td></tr>)}</tbody></table></section>
@@ -248,7 +248,7 @@ function EvaluationView({ evaluation }: { evaluation: Evaluation }) {
         </div>)}
         <a className="text-button" href={`${repo}/results/m5/evaluation-merged.json`.replace("/tree/", "/blob/")} target="_blank" rel="noreferrer">Consulter le rapport JSON <ArrowUpRight size={15} /></a>
       </section>
-      <section className="card padded"><h2>Temps de traitement local</h2><p className="muted">Mesures de bout en bout sous Ubuntu.</p>
+      <section className="card padded"><h2>Temps de traitement local</h2><p className="muted">{`Mesures de bout en bout du rapport archivé (révision ${evaluation.commit.slice(0, 7)}, ${evaluation.system}).`}</p>
         <table className="timing-table"><thead><tr><th>Mode</th><th>Médiane</th><th>p95</th></tr></thead>
           <tbody>{evaluation.timings.map((item) => <tr key={item.label}><td>{item.label}<small>{item.count} exécutions</small></td>
             <td>{item.median?.toFixed(1).replace(".", ",") ?? "—"} ms</td><td>{item.p95?.toFixed(1).replace(".", ",") ?? "—"} ms</td></tr>)}</tbody>

@@ -27,6 +27,18 @@ export function label(key: string | null | undefined) {
   return key ? statusLabels[key] ?? key.replaceAll("_", " ") : "—";
 }
 
+const missingCodes: Record<string, string> = {
+  not_provided: "Non fourni", not_observed: "Non observé", unreadable: "Illisible",
+  contradictory: "Contradictoire", missing: "Manquant",
+};
+
+/** Display-only French prefix for "[code] description"; the stored value is unchanged. */
+export function missingText(item: string) {
+  const match = /^\[([a-z_]+)\]\s*(.*)$/.exec(item);
+  if (!match) return item;
+  return `${missingCodes[match[1]] ?? match[1].replaceAll("_", " ")} · ${match[2]}`;
+}
+
 export function euros(value: number | null | undefined) {
   return value == null ? "—" : new Intl.NumberFormat("fr-FR", {
     style: "currency", currency: "EUR", maximumFractionDigits: 2,

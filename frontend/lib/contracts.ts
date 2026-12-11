@@ -126,6 +126,7 @@ export type WhatIf = {
 export type Evaluation = {
   experiments: {name: string; result: string}[];
   commit: string;
+  system: string;
   total: number;
   conforming: number;
   accepted: number;

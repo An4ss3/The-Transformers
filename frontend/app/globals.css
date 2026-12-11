@@ -238,7 +238,8 @@ button.chip:hover { background: #dff3eb; }
 }
 @media (max-width: 590px) {
   .sidebar { position: static; flex-wrap: wrap; padding-inline: 12px; }
-  .nav-item { white-space: nowrap; }
+  .nav { width: 100%; overflow-x: auto; scrollbar-width: thin; }
+  .nav-item { white-space: nowrap; flex: 0 0 auto; }
   .breadcrumb { font-size: .75rem; gap: 3px; }
   .breadcrumb > span { display: none; }
   .breadcrumb > svg:first-of-type { display: none; }
