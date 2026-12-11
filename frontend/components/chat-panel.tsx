@@ -91,7 +91,7 @@ export function ChatPanel({ run, onOpen, onRemember }: {
     <form className="chat-form" onSubmit={(event) => { event.preventDefault(); void send(); }}>
       <label className="chat-consent"><input type="checkbox" checked={consent} disabled={busy}
         onChange={(event) => setConsent(event.target.checked)} />
-        J’autorise l’envoi de ma question et du contexte synthétique à {provider}.</label>
+        J’autorise l’envoi de ma question, des derniers messages et du contexte synthétique à {provider}. N’ajoutez aucune donnée personnelle.</label>
       <label className="sr-only" htmlFor="assistant-question">Question ou action</label>
       <div><textarea id="assistant-question" maxLength={600} rows={2} disabled={busy} value={question}
         onChange={(event) => setQuestion(event.target.value)} placeholder="Que voulez-vous expliquer ou exécuter ?" />

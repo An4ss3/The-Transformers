@@ -87,6 +87,12 @@ def test_assistant_interprets_and_executes_synthetic_commands(no_external_networ
             {"action": "answer", "answer": "Preuve : ev-missing.", "citations": ["ev-missing"]},
             {"action": "analyze", "claim_id": "CLM-OUTSIDE"},
             {"action": "analyze", "mode": "live"},
+            {"action": "export_decision", "claim_id": "CLM-SYN-001"},
+            {"action": "export_decision"},
+            {"action": "what_if_amount"},
+            {"action": "export_evidence"},
+            {"action": "answer", "answer_scope": "general", "answer": "Ouvrez les exports."},
+            {"action": "answer", "answer_scope": "dossier", "answer": "Le dossier est couvert."},
         ]
     )
 
@@ -132,6 +138,12 @@ def test_assistant_interprets_and_executes_synthetic_commands(no_external_networ
     ask("Sur quelle autre preuve ?", run_id, 502)
     ask("Analyse CLM-OUTSIDE", expected=422)
     ask("Lance Gemini pour la vision", expected=502)
+    ask("Exporte CLM-SYN-001", run_id, expected=502)
+    ask("Exporte la décision de clm-syn-001.", run_id, expected=422)
+    ask("Change le montant déclaré", run_id, expected=502)
+    assert ask("Exporte les preuves", run_id)["result"]["kind"] == "download"
+    assert ask("Comment exporter ?", run_id)["result"] is None
+    ask("Pourquoi la couverture ?", run_id, expected=502)
     assert len(client.get("/api/runs").json()) == 1
 
 

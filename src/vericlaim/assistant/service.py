@@ -1,4 +1,4 @@
-"""Translate an explicit request to one bounded command without giving Gemini tools."""
+"""Translate an explicit request to one bounded command executed by FastAPI."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from google import genai
 from google.genai import errors as gemini_errors
 from google.genai import types
 from httpx import HTTPError, HTTPStatusError, post
-from pydantic import Field, StringConstraints, ValidationError
+from pydantic import Field, StringConstraints, ValidationError, model_validator
 
 from vericlaim.core.base import ContractModel, EvidenceId, Identifier
 from vericlaim.core.config import Settings, load_settings
@@ -39,12 +39,22 @@ _SCHEMA = {
         "action": {"type": "string", "enum": _COMMANDS},
         "answer": {"type": "string"},
         "insufficient": {"type": "boolean"},
+        "answer_scope": {"type": ["string", "null"], "enum": ["general", "dossier", None]},
         "citations": {"type": "array", "items": {"type": "string"}},
         "claim_id": {"type": ["string", "null"]},
         "mode": {"type": ["string", "null"], "enum": ["deterministic", "simulation", None]},
         "amount": {"type": ["number", "null"]},
     },
-    "required": ["action", "answer", "insufficient", "citations", "claim_id", "mode", "amount"],
+    "required": [
+        "action",
+        "answer",
+        "insufficient",
+        "answer_scope",
+        "citations",
+        "claim_id",
+        "mode",
+        "amount",
+    ],
 }
 
 
@@ -70,10 +80,25 @@ class AssistantPlan(ContractModel):
     action: Command
     answer: Annotated[str, StringConstraints(max_length=1500)] = ""
     insufficient: bool = False
+    answer_scope: Literal["general", "dossier"] | None = None
     citations: Annotated[tuple[EvidenceId, ...], Field(max_length=8)] = ()
     claim_id: Identifier | None = None
     mode: Literal["deterministic", "simulation"] | None = None
     amount: Annotated[float, Field(ge=0, le=1_000_000_000, strict=True)] | None = None
+
+    @model_validator(mode="after")
+    def check_action_parameters(self) -> AssistantPlan:
+        if self.answer_scope is not None and self.action != "answer":
+            raise ValueError("answer_scope is allowed only for answer")
+        if self.answer_scope == "general" and self.citations:
+            raise ValueError("general answers cannot cite dossier evidence")
+        if self.claim_id is not None and self.action not in ("analyze", "open"):
+            raise ValueError("claim_id is allowed only for open and analyze")
+        if self.mode is not None and self.action != "analyze":
+            raise ValueError("mode is allowed only for analyze")
+        if (self.amount is not None) != (self.action == "what_if_amount"):
+            raise ValueError("amount is required and allowed only for what_if_amount")
+        return self
 
 
 def _generate(settings: Settings, model: str, instructions: str, data: str) -> str:
@@ -290,6 +315,11 @@ class Assistant:
             inline = set(_EVIDENCE_REFERENCE.findall(result.answer))
             if not result.answer or not cited <= references or not inline <= cited:
                 raise AssistantError("La réponse cite des preuves non vérifiables.", 502)
-            if run is not None and not result.insufficient and not cited:
+            if (
+                run is not None
+                and result.answer_scope != "general"
+                and not result.insufficient
+                and not cited
+            ):
                 raise AssistantError("La réponse ne cite aucune preuve du dossier.", 502)
         return result

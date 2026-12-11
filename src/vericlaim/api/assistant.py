@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from vericlaim.assistant.service import Assistant, AssistantError, AssistantRequest
@@ -61,7 +62,7 @@ def reply(
             None,
         )
         if existing is None:
-            raise AssistantError("Ce dossier n'a pas encore été analysé dans cette session.", 404)
+            raise AssistantError("Aucune analyse disponible pour ce dossier.", 404)
         return {
             "answer": f"Analyse disponible pour {claim_id}.",
             "citations": [],
@@ -69,6 +70,12 @@ def reply(
         }
 
     run = _selected(selected)
+    mentioned = set(re.findall(r"[\w-]+", request.question.casefold()))
+    if any(
+        claim.claim_id != run.claim_id and claim.claim_id.casefold() in mentioned
+        for claim in catalogue
+    ):
+        raise AssistantError("Ouvrez d'abord l'analyse du dossier demandé.", 422)
     if plan.action in ("export_decision", "export_evidence"):
         try:
             if plan.action == "export_decision":
