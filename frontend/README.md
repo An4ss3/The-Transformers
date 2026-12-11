@@ -81,3 +81,7 @@ L’assistant requiert l’autorisation affichée avant de transmettre la questi
 Il reçoit seulement un contexte synthétique borné provenant du catalogue. Les
 dossiers importés ne servent pas de contexte à l’assistant. Les analyses et
 simulations lancées par le chat utilisent les modes hors ligne.
+
+Depuis **Assistant**, sélectionnez le dossier du catalogue. Sa dernière décision validée devient le contexte actif. Si nécessaire, lancez une analyse locale depuis le sélecteur. Changer de dossier réinitialise les messages et le consentement. Les références du chat ouvrent les preuves de l’analyse active.
+
+L’écran Évaluation lit les résultats archivés dans `results/m5/evaluation-merged.json` et `results/m5/benchmark-summary.json`. Les métriques correspondent aux révisions et jeux synthétiques évalués.

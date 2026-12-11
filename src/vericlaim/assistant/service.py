@@ -195,6 +195,7 @@ def _context(run: AnalysisRun | None) -> tuple[dict | None, set[str]]:
         }
         for row in rows[:36]
     ]
+    proof_ids = {item["id"] for item in proof}
     return {
         "claim_id": run.claim_id,
         "mode": run.marker,
@@ -206,8 +207,17 @@ def _context(run: AnalysisRun | None) -> tuple[dict | None, set[str]]:
             "eligible_amount_eur": decision.eligible_amount_eur,
         },
         "evidence": proof,
+        "contributions": [
+            {
+                "rule_id": item["rule_id"],
+                "category": item["category"],
+                "weight": item["weight"],
+                "evidence_ids": [ref for ref in item["evidence_ids"] if ref in proof_ids],
+            }
+            for item in (views.fraud_view(run) or {}).get("contributions", [])[:12]
+        ],
         "missing": [item.description[:140] for item in run.missing_evidence[:8]],
-    }, {item["id"] for item in proof}
+    }, proof_ids
 
 
 class Assistant:

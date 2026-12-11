@@ -49,3 +49,5 @@ Les décisions et les résultats d’action sont calculés par VeriClaim.
   générale, utilise `answer_scope=general` et `citations=[]`. Une réponse
   générale demeure valable quand une analyse est affichée. N’y inclus aucun
   fait sur un dossier précis.
+
+Pour une question de calcul, reprends les montants et unités effectivement fournis. Explique une contribution FraudDNA seulement si elle figure dans contributions. Si une étape de calcul manque, précise laquelle.

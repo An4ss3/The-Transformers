@@ -4,7 +4,7 @@ import { useState } from "react";
 import { FlaskConical } from "lucide-react";
 import type { Evidence, WhatIf, ScenarioOptions } from "@/lib/contracts";
 import { post, readableError } from "@/lib/http";
-import { label, score } from "@/lib/presentation";
+import { euros, label, score } from "@/lib/presentation";
 import { ErrorMessage, Tag } from "./ui";
 
 type Scenario = "replace_value" | "add_repair_estimate" | "add_observation";
@@ -122,17 +122,22 @@ export function WhatIfPanel({ base, evidence, options }: {
       <button type="submit" className="button primary" disabled={!ready || busy}><FlaskConical size={17} />{busy ? "Calcul…" : "Simuler"}</button>
     </form>
     {problem && <ErrorMessage message={problem} />}
-    {result && <ScenarioResult result={result} />}
+    {result && <ScenarioResult result={result} evidence={evidence} />}
   </>;
 }
 
-export function ScenarioResult({ result }: { result: WhatIf }) {
+export function ScenarioResult({ result, evidence, declaredAmount }: { result: WhatIf; evidence?: Evidence[]; declaredAmount?: number }) {
+  const change = result.changes.find(item => item.evidence_id && item.value != null);
+  const original = change && (evidence?.find(row => row.evidence_id === change.evidence_id)?.value ?? declaredAmount);
   return <div className="scenario-result" role="status">
-    <Tag value="SIMULATED">Hypothèse</Tag>
+    <Tag>HYPOTHÉTIQUE</Tag><p>Scénario calculé sur une copie de l’analyse.</p>
+    {change && <p>{change.evidence_id} · {original != null ? String(original) + " → " : ""}{String(change.value)}</p>}
     <div className="scenario-grid"><div><small>Analyse d’origine</small><strong>{score(result.original.fraud_score)}</strong>
-      <Tag value={result.original.route} /></div>
+      <Tag value={result.original.route} /><Tag value={result.original.coverage_decision} /><span>Montant éligible · {euros(result.original.eligible_amount_eur)}</span></div>
       <div><small>Résultat hypothétique</small><strong>{score(result.hypothetical_outcome.fraud_score)}</strong>
-        <Tag value={result.hypothetical_outcome.route} /></div></div>
+        <Tag value={result.hypothetical_outcome.route} /><Tag value={result.hypothetical_outcome.coverage_decision} /><span>Montant éligible · {euros(result.hypothetical_outcome.eligible_amount_eur)}</span></div></div>
+    {!!result.removed_material_findings.length && <p>Constats levés · {result.removed_material_findings.join(", ")}</p>}
+    {result.remaining_material_findings && <p>Constats matériels persistants · {result.remaining_material_findings.join(", ") || "Aucun"}</p>}
     {result.hypothetical_explanation && <p>{result.hypothetical_explanation}</p>}
   </div>;
 }

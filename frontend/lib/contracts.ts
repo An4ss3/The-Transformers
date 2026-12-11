@@ -69,6 +69,7 @@ export type Evidence = {
   cited_by_decision: boolean;
   simulated: boolean;
   attachment_id: string | null;
+  quality: string | null;
   observation_status: string | null;
   model_input_size: [number, number] | null;
   bbox: {
@@ -88,8 +89,15 @@ export type DecisionResponse = {
 
 export type ReasoningResponse = {
   reasoning: { rule_id: string; statement: string; evidence_ids: string[] }[];
-  clauses: { clause_id: string; title: string | null; applicability: string; explanation: string; cited_by_decision: boolean }[];
-  fraud: { contributions: { rule_id: string; category: string; weight: number }[] } | null;
+  findings: {rule_id: string; explanation: string; evidence_ids: string[]}[];
+  clauses: { rule_ids: string[]; case_evidence_ids: string[]; effect: string; evidence_id: string | null; clause_id: string; title: string | null; applicability: string; explanation: string; cited_by_decision: boolean }[];
+  fraud: {
+    contributions: { rule_id: string; category: string; weight: number; evidence_ids: string[] }[];
+    thresholds: {low_below: number; high_at_or_above: number};
+    suppressed: {rule_id: string; reason: string}[];
+    ineligible: {rule_id: string; reason: string}[];
+    missing_prerequisites: string[];
+  } | null;
   recommended_actions: { priority: string; requested_information: string; reason: string }[];
 };
 
@@ -103,13 +111,20 @@ export type AuditResponse = {
   stages: { stage: string; status: string; duration_ms: number | null; detail: string | null }[];
 };
 
+type ScenarioOutcome = { coverage_decision: Coverage | null; eligible_amount_eur: number | null; route: Route; fraud_score: number | null };
+
 export type WhatIf = {
-  original: { route: Route; fraud_score: number | null };
-  hypothetical_outcome: { route: Route; fraud_score: number | null };
+  changes: {kind: string; evidence_id?: string; value?: unknown}[];
+  remaining_material_findings?: string[];
+  removed_material_findings: string[];
+  changed_fields: string[];
+  original: ScenarioOutcome;
+  hypothetical_outcome: ScenarioOutcome;
   hypothetical_explanation: string | null;
 };
 
 export type Evaluation = {
+  experiments: {name: string; result: string}[];
   commit: string;
   total: number;
   conforming: number;

@@ -320,3 +320,17 @@ button.chip:hover { background: #dff3eb; }
   .scenario-fields { grid-template-columns: minmax(0, 1fr); }
   .chat-turn { max-width: 95%; }
 }
+
+:root { --sidebar: #101e33; }
+.copilot-context, .validation-strip { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; padding:1rem; border-radius:10px; background:#edf3fa; color:#21334a; margin-bottom:1rem; }
+.copilot-context label { display:grid; gap:.25rem; font-weight:650; }
+.copilot-context select, .detail-content select { padding:.5rem; max-width:100%; }
+.validation-strip { background:#ecf7f2; color:#195942; }
+.evidence-fields { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; }
+.evidence-fields dt { color:var(--muted); font-size:.78rem; }
+.evidence-fields dd { margin:0; overflow-wrap:anywhere; }
+.stat { min-width:0; flex-wrap:wrap; }
+.stat strong { white-space:normal; overflow:visible; text-overflow:clip; }
+.chat-turn p { white-space:pre-line; }
+.rule-card meter, .clean-list meter { accent-color:#2563eb; vertical-align:middle; }
+:focus-visible { outline:3px solid #2563eb; outline-offset:2px; }

@@ -232,6 +232,7 @@ def whatif_output(run: AnalysisRun, comparison: WhatIfComparison) -> dict[str, A
         "original": comparison.original,
         "hypothetical_outcome": comparison.hypothetical,
         "changed_fields": list(comparison.changed_fields),
+        "remaining_material_findings": list(comparison.remaining_material_findings),
         "removed_material_findings": list(comparison.removed_material_findings),
         "config_changed": comparison.config_changed,
         "original_snapshot_digest": comparison.original_snapshot_digest,

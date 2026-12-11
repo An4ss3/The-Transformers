@@ -67,7 +67,7 @@ export function RunPanel({ run, back, onOpen, onRemember }: {
             <Empty title="Pas de décision exportable">{run.errors?.[0] || "La validation du dossier n’a pas abouti."}</Empty>)}
           {tab === "evidence" && <EvidencePanel base={base} run={run} initialQuery={proof} />}
           {tab === "images" && <ImagesPanel base={base} />}
-          {tab === "assistant" && <ChatPanel run={run} onOpen={onOpen} onRemember={onRemember} />}
+          {tab === "assistant" && <ChatPanel onInspect={inspect} run={run} onOpen={onOpen} onRemember={onRemember} />}
           {tab === "reasoning" && <Reasoning base={base} inspect={inspect} />}
           {tab === "graph" && <Graph base={base} inspect={inspect} />}
           {tab === "simulation" && <Simulator base={base} />}
@@ -89,6 +89,7 @@ function Decision({ base, run, inspect }: { base: string; run: Run; inspect: (id
         <Download size={16} />Exporter le JSON</button>
     </div>
     <div className="explanation">{d.explanation}</div>
+    {run.validation_status === "l3_validated" && <section className="validation-strip" aria-label="Validation TrustGate"><strong>TrustGate</strong><span>L1 · Structure validée</span><span>L2 · Références validées</span><span>L3 · Justification validée</span></section>}
     <h3>Références citées</h3>
     <div className="chip-list">{d.citations.map((id) => (
       id.startsWith("ev-") ? <button type="button" key={id} className="chip" onClick={() => inspect(id)}>{id}</button>
@@ -99,7 +100,7 @@ function Decision({ base, run, inspect }: { base: string; run: Run; inspect: (id
   </>;
 }
 
-function EvidencePanel({ base, run, initialQuery }: { base: string; run: Run; initialQuery: string }) {
+export function EvidencePanel({ base, run, initialQuery }: { base: string; run: Run; initialQuery: string }) {
   const { data, error } = useResource<EvidenceResponse>(`${base}/evidence`);
   const [query, setQuery] = useState(initialQuery);
   const [source, setSource] = useState("all");
@@ -121,7 +122,11 @@ function EvidencePanel({ base, run, initialQuery }: { base: string; run: Run; in
       onChange={(event) => setQuery(event.target.value)} /></div>
     {matches.length ? <div className="proof-list">{matches.map((item) => <article className="proof" key={item.evidence_id}>
       <div><span className="mono">{item.evidence_id}</span><p>{item.claim}</p>
-        <small>{item.source_ref || item.extraction_method || "Source non renseignée"}</small></div>
+        <dl className="evidence-fields">{Object.entries({
+          Source: item.source_ref, Méthode: item.extraction_method, Valeur: item.value,
+          Qualité: item.quality, Rôle: label(item.role), Confiance: item.confidence, Observation: item.observation_status,
+        }).filter(([, value]) => value != null).map(([key, value]) => <div key={key}><dt>{key}</dt>
+          <dd>{typeof value === "object" ? JSON.stringify(value) : String(value)}</dd></div>)}</dl></div>
       <div className="proof-tags"><Tag>{label(item.source_type)}</Tag>
         {item.cited_by_decision && <Tag value="L3">Citée</Tag>}
         {item.simulated && <Tag value="SIMULATED" />}</div>
@@ -142,14 +147,27 @@ function Reasoning({ base, inspect }: { base: string; inspect: (id: string) => v
           <div className="chip-list">{item.evidence_ids.map((id) => <button className="chip" type="button" key={id} onClick={() => inspect(id)}>{id}</button>)}</div>
         </article>) : <Empty title="Raisonnement indisponible">La décision de cette analyse n’a pas été publiée.</Empty>}
       </div>
-      <div>{!!data.fraud?.contributions.length && <><h3>Contributions à l’indice</h3>
+      <div>{data.fraud && <><h3>FraudDNA</h3><p>Indice heuristique de risque. Une orientation en revue fraude appelle une investigation.</p>
         <ul className="clean-list">{data.fraud.contributions.map((item) => <li key={item.rule_id}>
-          <strong className="mono">{item.rule_id}</strong> · {label(item.category)} · +{score(item.weight)}
-        </li>)}</ul></>}
+          <strong className="mono">{item.rule_id}</strong> · {label(item.category)} · +{score(item.weight)} <meter min={0} max={1} value={item.weight} aria-label={label(item.category)} />
+          <div className="chip-list">{item.evidence_ids.map(id => <button className="chip" type="button" key={id} onClick={() => inspect(id)}>{id}</button>)}</div>
+        </li>)}</ul>
+        <p>Seuil faible inférieur à {score(data.fraud.thresholds.low_below)} · Élevé dès {score(data.fraud.thresholds.high_at_or_above)}</p>
+        {!!data.fraud.missing_prerequisites.length && <p>Éléments requis · {data.fraud.missing_prerequisites.join(", ")}</p>}
+        <details><summary>Constats écartés ou non évaluables</summary>
+          {data.fraud.suppressed.map(item => <p key={item.rule_id}>Écarté · {item.rule_id} · {item.reason}</p>)}
+          {data.fraud.ineligible.map(item => <p key={item.rule_id}>Non évaluable · {item.rule_id} · {item.reason}</p>)}</details></>}
         <h3>Applicabilité contractuelle</h3>{data.clauses.map((item) => <article key={item.clause_id} className="rule-card">
         <div className="clause-title"><strong>{item.clause_id} · {item.title || "Clause"}</strong>
           {item.cited_by_decision && <Tag value="L3">Citée</Tag>}</div>
-        <small className="muted">{label(item.applicability)}</small><p>{item.explanation}</p>
+        <small className="muted">{label(item.applicability)} · Effet contractuel : {label(item.effect)}</small><p>{item.explanation}</p>
+        {item.rule_ids.map(id => {
+          const finding = data.findings.find(row => row.rule_id === id);
+          return <div key={id}><strong>{id}</strong>{finding && <p>{finding.explanation}</p>}
+            {finding?.evidence_ids.map(ref => <button key={ref} type="button" className="chip" onClick={() => inspect(ref)}>{ref}</button>)}</div>;
+        })}
+        <div className="chip-list">{[...new Set([item.evidence_id, ...item.case_evidence_ids])].map(ref => ref &&
+          <button key={ref} type="button" className="chip" onClick={() => inspect(ref)}>{ref}</button>)}</div>
       </article>)}
       {!!data.recommended_actions.length && <><h3>Actions recommandées</h3>
         {data.recommended_actions.map((item, i) => <article className="rule-card" key={i}><strong>{item.requested_information}</strong><p>{item.reason}</p></article>)}</>}
@@ -159,13 +177,19 @@ function Reasoning({ base, inspect }: { base: string; inspect: (id: string) => v
 }
 
 function Graph({ base, inspect }: { base: string; inspect: (id: string) => void }) {
+  const [relation, setRelation] = useState("");
   const { data, error } = useResource<GraphResponse>(`${base}/graph`);
   if (error) return <ErrorMessage message={error} />;
   if (!data) return <Loading />;
   const nodes = new Map(data.nodes.map((item) => [item.id, item]));
   return <>
     <div className="section-head"><div><h2>Relations entre les preuves</h2><p>{data.nodes.length} preuves reliées · {data.edges.length} relations</p></div></div>
-    {data.edges.length ? <div className="relation-list">{data.edges.map((item) => <article key={item.relation_id}>
+    <details className="graph-key"><summary>Légende des relations</summary>
+      <dl>{Object.entries({SUPPORTS:"Une preuve appuie une autre observation.", CONTRADICTS:"Les observations sont incompatibles.", DERIVED_FROM:"Une observation est dérivée d’une autre.", GOVERNED_BY:"Une clause encadre cette observation."}).map(([type, description]) =>
+        <div key={type}><dt>{label(type)}</dt><dd>{description}</dd></div>)}</dl></details>
+    <label>Type de relation <select value={relation} onChange={(e) => setRelation(e.target.value)}><option value="">Toutes</option>
+      {[...new Set(data.edges.map(edge => edge.type))].map(type => <option key={type} value={type}>{label(type)}</option>)}</select></label>
+    {data.edges.length ? <div className="relation-list">{data.edges.filter(edge => !relation || edge.type === relation).map((item) => <article key={item.relation_id}>
       <button type="button" className="node" onClick={() => inspect(item.source)}>
         <strong>{item.source}</strong><small>{nodes.get(item.source)?.label}</small></button>
       <Tag value={item.type} />

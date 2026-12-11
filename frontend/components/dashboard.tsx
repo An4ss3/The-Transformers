@@ -11,7 +11,7 @@ import { readableError, request } from "@/lib/http";
 import { date, euros, incidentLabels } from "@/lib/presentation";
 import { AnalyzeDialog } from "./analyze-dialog";
 import { ImportDialog } from "./import-dialog";
-import { ChatPanel } from "./chat-panel";
+import { CopilotWorkspace } from "./copilot-workspace";
 import { RunPanel } from "./run-panel";
 import { Empty, ErrorMessage, Tag } from "./ui";
 
@@ -127,7 +127,7 @@ export function Dashboard({ initial, evaluation }: { initial: Workspace; evaluat
           {active ? <RunPanel key={active.run_id} run={active} back={() => setActive(undefined)} onOpen={showRun} onRemember={remember} /> : <>
             <div className={view === "claims" ? "page-heading claims-heading" : "page-heading"}>
               <div><h1>{title}</h1>
-                <p>{view === "claims" ? "Sélectionnez un dossier, lancez l’analyse et vérifiez les preuves de la décision."
+                <p>{view === "claims" ? "Analysez un dossier du catalogue, puis suivez les preuves et les clauses qui justifient sa décision."
                   : view === "runs" ? "Retrouvez les décisions et les preuves produites par les analyses de cette session API."
                   : view === "evaluation" ? "Résultats M5 sur les dossiers synthétiques et les décisions altérées."
                   : "Posez une question sur VeriClaim ou demandez une action sur un dossier du catalogue."}</p></div>
@@ -208,7 +208,7 @@ export function Dashboard({ initial, evaluation }: { initial: Workspace; evaluat
             </section>}
 
             {view === "evaluation" && <EvaluationView evaluation={evaluation} />}
-            {view === "assistant" && <div className="card padded"><ChatPanel onOpen={showRun} onRemember={remember} /></div>}
+            {view === "assistant" && <div className="card padded"><CopilotWorkspace workspace={workspace} onOpen={showRun} onRemember={remember} /></div>}
           </>}
           <footer className="main-footer"><span>VeriClaim · Prototype local</span><span>HackShield 2026 / Data & IA</span></footer>
         </div>
@@ -234,17 +234,19 @@ function EvaluationView({ evaluation }: { evaluation: Evaluation }) {
   const stages = [["Structure et références", evaluation.rejected12], ["Avec validation sémantique", evaluation.rejected123]] as const;
   return <>
     <section className="metrics" aria-label="Indicateurs de la recette">
-      <Metric icon={ClipboardList} tone="blue" label="Cas synthétiques conformes" value={`${evaluation.conforming}/${evaluation.total}`} detail="Attentes fixées avant exécution" />
+      <Metric icon={ClipboardList} tone="blue" label="Cas conformes du contrôle de release" value={`${evaluation.conforming}/${evaluation.total}`} detail="Attentes fixées avant exécution" />
       <Metric icon={ShieldCheck} tone="mint" label="Décisions altérées rejetées" value={`${evaluation.rejected123}/${evaluation.invalid}`} detail="Validation TrustGate L1 à L3" />
       <Metric icon={ListChecks} tone="lavender" label="Contrôles valides acceptés" value={evaluation.accepted} detail={`Commit évalué · ${evaluation.commit.slice(0, 7)}`} />
     </section>
+    <section className="card padded"><h2>Protocoles et résultats archivés</h2><table><thead><tr><th>Expérience</th><th>Résultat</th></tr></thead><tbody>
+      {evaluation.experiments.map(row => <tr key={row.name}><td>{row.name}</td><td>{row.result}</td></tr>)}</tbody></table></section>
     <div className="evaluation-grid">
       <section className="card padded"><h2>Apport de TrustGate L3</h2><p className="muted">Rejets obtenus sur les mêmes décisions altérées.</p>
         {stages.map(([name, count]) => <div className="bar-row" key={name}>
           <span>{name}</span><strong>{count} / {evaluation.invalid}</strong>
           <progress max={evaluation.invalid} value={count} aria-label={name} />
         </div>)}
-        <a className="text-button" href={`${repo}/results/m5/evaluation.json`.replace("/tree/", "/blob/")} target="_blank" rel="noreferrer">Consulter le rapport JSON <ArrowUpRight size={15} /></a>
+        <a className="text-button" href={`${repo}/results/m5/evaluation-merged.json`.replace("/tree/", "/blob/")} target="_blank" rel="noreferrer">Consulter le rapport JSON <ArrowUpRight size={15} /></a>
       </section>
       <section className="card padded"><h2>Temps de traitement local</h2><p className="muted">Mesures de bout en bout sous Ubuntu.</p>
         <table className="timing-table"><thead><tr><th>Mode</th><th>Médiane</th><th>p95</th></tr></thead>

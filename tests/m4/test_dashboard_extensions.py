@@ -103,6 +103,16 @@ def test_assistant_interprets_and_executes_synthetic_commands(no_external_networ
         assert "Capacités de" in prompt
         context = json.loads(data)
         assert all("claim_id" in item for item in context["catalogue"])
+        if context["selected_run"]:
+            selected = context["selected_run"]
+            assert selected["claim_id"] == "CLM-SYN-003"
+            references = {row["id"] for row in selected["evidence"]}
+            assert {row["category"] for row in selected["contributions"]} == {
+                "financial",
+                "temporal",
+            }
+            for contribution in selected["contributions"]:
+                assert set(contribution["evidence_ids"]) <= references
         assert "/home/" not in data
         return json.dumps(next(outputs))
 
@@ -131,6 +141,8 @@ def test_assistant_interprets_and_executes_synthetic_commands(no_external_networ
     assert analysis["input_origin"] == "catalogue"
     comparison = ask("Simule une déclaration à 1850 EUR", run_id)["result"]["outcome"]
     assert comparison["hypothetical_outcome"]["fraud_score"] == 0.30
+    assert "FIN-001" in comparison["removed_material_findings"]
+    assert "TMP-001" in comparison["remaining_material_findings"]
     decision = ask("Exporte la décision", run_id)["result"]["payload"]
     assert decision["fraud_score"] == 0.65
     assert ask("Rejoue l'analyse", run_id)["result"]["identical"]

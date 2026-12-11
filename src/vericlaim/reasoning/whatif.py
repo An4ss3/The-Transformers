@@ -78,6 +78,7 @@ class WhatIfComparison(ContractModel):
     original_decision_digest: NonEmptyStr | None
     config_changed: bool = False
     """True when the scenario ran under a configuration other than the original's."""
+    remaining_material_findings: tuple[NonEmptyStr, ...] = ()
     removed_material_findings: tuple[NonEmptyStr, ...] = ()
     """Rules with a material finding in the original that the scenario no longer reports
     (e.g. the contradicting value was replaced). Never silent: always listed here."""
@@ -324,6 +325,8 @@ def what_if(
     )
     before, after = _summary(original), _summary(result)
     original_decision = original.decision or original.rejected_decision
+    previous_findings = _material(original)
+    scenario_findings = _material(result)
     return WhatIfComparison(
         scenario=changes,
         original_claim_id=base.claim_id,
@@ -334,5 +337,6 @@ def what_if(
         original_snapshot_digest=original.snapshot.content_digest,
         original_decision_digest=decision_digest(original_decision) if original_decision else None,
         config_changed=run_config.config_hash() != original.config.config_hash(),
-        removed_material_findings=tuple(sorted(_material(original) - _material(result))),
+        removed_material_findings=tuple(sorted(previous_findings - scenario_findings)),
+        remaining_material_findings=tuple(sorted(previous_findings & scenario_findings)),
     )

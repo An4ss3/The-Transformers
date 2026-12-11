@@ -3,6 +3,7 @@ import { CircleAlert, FolderOpen, LoaderCircle } from "lucide-react";
 import { label } from "@/lib/presentation";
 
 const tones: Record<string, string> = {
+  SUPPORTS: "mint", CONTRADICTS: "rose", DERIVED_FROM: "blue", GOVERNED_BY: "lavender",
   covered: "mint", automatic: "mint", low: "mint", L3: "mint",
   human_review: "amber", undetermined: "amber", "LIVE-PARTIAL": "amber",
   fraud_review: "rose", high: "rose", not_covered: "rose", "LIVE-DEGRADED": "rose",
