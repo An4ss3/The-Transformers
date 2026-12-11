@@ -69,15 +69,15 @@ Aucune clé n'est nécessaire pour le produit. Les clés restent dans un `.env` 
   générale ne peut pas nommer un dossier ; tests de l'historique client et de la concurrence (429).
 - Évaluation Next.js : système d'exploitation lu dans l'artefact (Windows) au lieu de « Ubuntu » codé en
   dur ; la révision `861b3c3` est présentée comme celle du rapport archivé.
-- Interface : codes d'éléments manquants affichés en français, infobulle sur le texte complet des
+- Interface : codes d'éléments manquants affichés en français, infobulle sur les
   relations, favicon, navigation mobile défilante.
 
 ## Limites connues
 
 Données synthétiques uniquement ; FraudDNA non calibré ; vision réelle mesurée sur un seul dessin ;
 disponibilité du fournisseur (5 × HTTP 503) ; assistant vérifié uniquement avec fournisseur simulé ;
-explications du moteur en partie en anglais ; texte des relations tronqué côté API (texte complet en
-infobulle) ; prototype local sans authentification, autorisation par client ni persistance.
+explications du moteur en partie en anglais ; texte des relations tronqué côté API (correction
+de l'API reportée) ; prototype local sans authentification, autorisation par client ni persistance.
 
 ## Points restant à traiter par le propriétaire
 
