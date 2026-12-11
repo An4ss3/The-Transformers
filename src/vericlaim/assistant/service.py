@@ -12,7 +12,7 @@ from typing import Annotated, Literal, get_args
 from google import genai
 from google.genai import errors as gemini_errors
 from google.genai import types
-from httpx import HTTPError
+from httpx import HTTPError, HTTPStatusError, post
 from pydantic import Field, StringConstraints, ValidationError
 
 from vericlaim.core.base import ContractModel, EvidenceId, Identifier
@@ -77,8 +77,10 @@ class AssistantPlan(ContractModel):
 
 
 def _generate(settings: Settings, model: str, instructions: str, data: str) -> str:
-    if settings.gemini_api_key is None:
-        raise ValueError("assistant has no configured key")
+    if settings.gemini_api_key is None or settings.gemini_api_key.get_secret_value().startswith(
+        "gsk_"
+    ):
+        raise ValueError("assistant has no Gemini key")
     with genai.Client(
         api_key=settings.gemini_api_key.get_secret_value(),
         http_options=types.HttpOptions(
@@ -98,6 +100,59 @@ def _generate(settings: Settings, model: str, instructions: str, data: str) -> s
             ),
         )
     return result.text or ""
+
+
+def _generate_groq(settings: Settings, model: str, instructions: str, data: str) -> str:
+    key = settings.groq_api_key
+    if key is None or not key.get_secret_value().startswith("gsk_"):
+        raise ValueError("assistant has no Groq key")
+    options = {"reasoning_effort": "low"} if model.startswith("openai/gpt-oss-") else {}
+    context = json.loads(data).get("selected_run")
+    references = [item["id"] for item in context["evidence"]] if context else []
+    citation_item = {"type": "string", **({"enum": references} if references else {})}
+    schema = {
+        **_SCHEMA,
+        "additionalProperties": False,
+        "properties": {
+            **_SCHEMA["properties"],
+            "answer": {"type": "string", "maxLength": 1500},
+            "citations": {
+                "type": "array",
+                "items": citation_item,
+                "maxItems": 8 if references else 0,
+            },
+        },
+    }
+    response = post(
+        "https://api.groq.com/openai/v1/chat/completions",
+        headers={"Authorization": f"Bearer {key.get_secret_value()}"},
+        json={
+            "model": model,
+            "messages": [
+                {"role": "system", "content": instructions},
+                {"role": "user", "content": data},
+            ],
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "vericlaim_action",
+                    "strict": True,
+                    "schema": schema,
+                },
+            },
+            "max_completion_tokens": 2048,
+            "temperature": 0,
+            **options,
+        },
+        timeout=settings.ai_timeout_seconds,
+        follow_redirects=False,
+    )
+    response.raise_for_status()
+    try:
+        content = response.json()["choices"][0]["message"]["content"]
+    except (IndexError, KeyError, TypeError, ValueError) as exc:
+        raise ValueError("invalid model response") from exc
+    return content if isinstance(content, str) else ""
 
 
 def _context(run: AnalysisRun | None) -> tuple[dict | None, set[str]]:
@@ -134,7 +189,7 @@ class Assistant:
     def __init__(
         self,
         settings_loader: Callable[[], Settings] = load_settings,
-        generate: Callable[[Settings, str, str, str], str] = _generate,
+        generate: Callable[[Settings, str, str, str], str] | None = None,
     ) -> None:
         self._settings = settings_loader
         self._generate = generate
@@ -142,13 +197,26 @@ class Assistant:
 
     @staticmethod
     def _active_model(settings: Settings) -> str | None:
-        if not settings.vericlaim_assistant_enabled or settings.gemini_api_key is None:
+        if not settings.vericlaim_assistant_enabled:
+            return None
+        if settings.vericlaim_assistant_provider == "groq":
+            key = settings.groq_api_key
+            if key is None or not key.get_secret_value().startswith("gsk_"):
+                return None
+            return settings.vericlaim_assistant_model or "openai/gpt-oss-120b"
+        key = settings.gemini_api_key
+        if key is None or key.get_secret_value().startswith("gsk_"):
             return None
         return settings.vericlaim_assistant_model or settings.gemini_model
 
     def status(self) -> dict[str, str | bool | None]:
-        model = self._active_model(self._settings())
-        return {"configured": bool(model), "model": model}
+        settings = self._settings()
+        model = self._active_model(settings)
+        return {
+            "configured": bool(model),
+            "model": model,
+            "provider": settings.vericlaim_assistant_provider,
+        }
 
     def plan(
         self,
@@ -157,13 +225,15 @@ class Assistant:
         claims: tuple[ClaimEntry, ...],
     ) -> AssistantPlan:
         if not request.confirm_synthetic:
-            raise AssistantError("Confirmez l'envoi de données synthétiques à Gemini.", 400)
+            raise AssistantError(
+                "Confirmez l'envoi de données synthétiques au fournisseur du chat.", 400
+            )
         if run is not None and (run.input_origin != "catalogue" or not run.published):
             raise AssistantError("Sélectionnez une décision validée du catalogue synthétique.", 409)
         settings = self._settings()
         model = self._active_model(settings)
         if not model:
-            raise AssistantError("Configurez l'assistant Gemini côté API.", 503)
+            raise AssistantError("Configurez la clé du fournisseur du chat côté API.", 503)
         context, references = _context(run)
         data = json.dumps(
             {
@@ -188,13 +258,31 @@ class Assistant:
         if not self._slot.acquire(blocking=False):
             raise AssistantError("Une requête assistant est déjà en cours.", 429)
         try:
-            result = AssistantPlan.model_validate_json(
-                self._generate(settings, model, prompt, data)
+            adapter = self._generate or (
+                _generate_groq if settings.vericlaim_assistant_provider == "groq" else _generate
             )
+            result = AssistantPlan.model_validate_json(adapter(settings, model, prompt, data))
         except ValidationError as exc:
-            raise AssistantError("Gemini a renvoyé une réponse non conforme.", 502) from exc
-        except (gemini_errors.APIError, HTTPError, OSError, ValueError) as exc:
-            raise AssistantError("Gemini est temporairement indisponible.", 503) from exc
+            raise AssistantError("Le modèle a renvoyé une réponse non conforme.", 502) from exc
+        except (gemini_errors.APIError, HTTPStatusError) as exc:
+            upstream = exc.response.status_code if isinstance(exc, HTTPStatusError) else exc.code
+            if upstream == 429:
+                raise AssistantError(
+                    "Quota du fournisseur temporairement indisponible.", 429
+                ) from exc
+            if upstream in (401, 403):
+                raise AssistantError("La clé est refusée par le fournisseur du chat.", 503) from exc
+            if upstream in (400, 404, 422):
+                raise AssistantError(
+                    "Le fournisseur a refusé le modèle ou sa configuration.", 503
+                ) from exc
+            raise AssistantError(
+                "Le fournisseur du chat est temporairement indisponible.", 503
+            ) from exc
+        except (HTTPError, OSError, ValueError) as exc:
+            raise AssistantError(
+                "Le fournisseur du chat est temporairement indisponible.", 503
+            ) from exc
         finally:
             self._slot.release()
         if result.action == "answer":

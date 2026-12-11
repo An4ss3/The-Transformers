@@ -154,4 +154,8 @@ def test_assistant_rejects_imported_context_before_using_model(no_external_netwo
         },
     )
     assert response.status_code == 409
-    assert client.get("/api/assistant").json() == {"configured": False, "model": None}
+    assert client.get("/api/assistant").json() == {
+        "configured": False,
+        "model": None,
+        "provider": "gemini",
+    }

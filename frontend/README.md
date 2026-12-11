@@ -49,18 +49,22 @@ rapportés sur la version préparée. Les données binaires restent hors des exp
 What-If permet de remplacer un montant ou une date, d’ajouter un devis hypothétique
 ou d’ajouter une observation. Les résultats continuent à provenir du moteur M3.
 
-## Assistant Gemini facultatif
+## Assistant facultatif avec Gemini ou Groq
 
 Dans le fichier `.env` à la racine du dépôt, activer l’assistant et définir une clé
 privée côté API :
 
 ```dotenv
 VERICLAIM_ASSISTANT_ENABLED=true
+VERICLAIM_ASSISTANT_PROVIDER=gemini
 GEMINI_API_KEY=
 VERICLAIM_ASSISTANT_MODEL=gemini-4-hydrogen
 ```
 
-Si `VERICLAIM_ASSISTANT_MODEL` reste vide, le service utilise `GEMINI_MODEL`.
+Pour utiliser Groq pour le chat, définir `VERICLAIM_ASSISTANT_PROVIDER=groq` et
+renseigner `GROQ_API_KEY`. Le modèle par défaut de ce fournisseur est
+`openai/gpt-oss-120b`. Ce réglage laisse la vision configurée sur Gemini.
+En mode Gemini, `VERICLAIM_ASSISTANT_MODEL` utilise `GEMINI_MODEL` par défaut.
 Le service charge [le prompt système](../src/vericlaim/assistant/SYSTEM_PROMPT.md)
 et [le guide de capacités](../src/vericlaim/assistant/SKILLS.md) côté serveur.
 Le modèle choisit une action structurée. FastAPI valide les paramètres et exécute
@@ -73,7 +77,7 @@ Exemples de demandes :
 - « Rejoue cette analyse », « exporte la décision » ou « simule une déclaration à
   1 850 € » dans le contexte d’une analyse du catalogue.
 
-L’assistant requiert l’autorisation affichée avant d’envoyer la question à Gemini.
+L’assistant requiert l’autorisation affichée avant de transmettre la question au fournisseur sélectionné.
 Il reçoit seulement un contexte synthétique borné provenant du catalogue. Les
 dossiers importés ne servent pas de contexte à l’assistant. Les analyses et
 simulations lancées par le chat utilisent les modes hors ligne.

@@ -17,7 +17,7 @@ const selected = ["Pourquoi cette orientation ?", "Prépare l’export de la dé
 export function ChatPanel({ run, onOpen, onRemember }: {
   run?: Run; onOpen: (run: Run) => void; onRemember: (run: Run) => void;
 }) {
-  const { data: config, error: availabilityError } = useResource<{ configured: boolean; model: string | null }>("assistant");
+  const { data: config, error: availabilityError } = useResource<{ configured: boolean; model: string | null; provider: "gemini" | "groq" }>("assistant");
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [question, setQuestion] = useState("");
   const [consent, setConsent] = useState(false);
@@ -48,19 +48,20 @@ export function ChatPanel({ run, onOpen, onRemember }: {
 
   if (run && (run.input_origin !== "catalogue" || !run.published)) {
     return <Empty title="Assistant indisponible pour cette analyse">
-      Le contexte envoyé à Gemini se limite aux décisions validées du catalogue synthétique.
+      Le contexte transmis au fournisseur se limite aux décisions validées du catalogue synthétique.
     </Empty>;
   }
   if (availabilityError) return <ErrorMessage message={availabilityError} />;
   if (!config) return <Loading />;
-  if (!config.configured) return <Empty title="Assistant Gemini non configuré">
-    Activez VERICLAIM_ASSISTANT_ENABLED dans l’environnement de FastAPI et configurez un modèle Gemini.
+  if (!config.configured) return <Empty title="Assistant non configuré">
+    Activez VERICLAIM_ASSISTANT_ENABLED dans l’environnement de FastAPI et configurez la clé du fournisseur dans le même fichier.
   </Empty>;
 
+  const provider = config.provider === "groq" ? "Groq" : "Gemini";
   return <section className="chat" aria-label="Assistant VeriClaim">
     <div className="section-head"><div><h2><Bot size={21} /> Assistant VeriClaim</h2>
       <p>{run ? `Contexte du dossier ${run.claim_id}` : "Expliquez le pipeline ou lancez une analyse du catalogue."}</p></div>
-      <Tag value="LIVE">{config.model || "Gemini"}</Tag></div>
+      <Tag value="LIVE">{provider} · {config.model || ""}</Tag></div>
     {!turns.length && <div className="chat-suggestions">
       {(run ? selected : general).map((item) => <button type="button" className="chip" key={item}
         onClick={() => setQuestion(item)}>{item}</button>)}
@@ -90,7 +91,7 @@ export function ChatPanel({ run, onOpen, onRemember }: {
     <form className="chat-form" onSubmit={(event) => { event.preventDefault(); void send(); }}>
       <label className="chat-consent"><input type="checkbox" checked={consent} disabled={busy}
         onChange={(event) => setConsent(event.target.checked)} />
-        J’autorise l’envoi de ma question et du contexte synthétique à Gemini.</label>
+        J’autorise l’envoi de ma question et du contexte synthétique à {provider}.</label>
       <label className="sr-only" htmlFor="assistant-question">Question ou action</label>
       <div><textarea id="assistant-question" maxLength={600} rows={2} disabled={busy} value={question}
         onChange={(event) => setQuestion(event.target.value)} placeholder="Que voulez-vous expliquer ou exécuter ?" />
