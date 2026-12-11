@@ -99,19 +99,20 @@ def render(run: AnalysisRun) -> None:
         st.info("The fraud assessment is incomplete, so the risk is unknown (not low).")
 
     st.markdown("#### Explanation")
-    st.markdown(style.md(d.explanation))
+    st.text(d.explanation)
     st.markdown("#### Reasoning and cited evidence")
     by_id = {e.evidence_id: e for e in views.evidences(run)}
     for item in d.reasoning:
         with st.expander(style.md(f"{item.rule_id}: {item.statement[:110]}")):
-            st.markdown(style.md(item.statement))
+            st.text(item.statement)
             for eid in item.evidence_ids:
                 e = by_id.get(eid)
                 if e is None:
                     st.error(style.md(eid) + ": not in the EvidenceStore")
                     continue
                 st.markdown(
-                    f"- `{eid}` ({e.source_type.value}) - {e.source_ref or 'no source ref'}"
+                    f"- `{eid}` ({e.source_type.value}) - "
+                    f"{style.markdown_text(e.source_ref or 'no source ref')}"
                 )
                 st.caption(style.md(e.claim))
     _validation(run)
@@ -127,7 +128,10 @@ def render(run: AnalysisRun) -> None:
     if run.missing_evidence:
         with st.expander(f"Missing or unobserved information ({len(run.missing_evidence)})"):
             for m in run.missing_evidence:
-                st.markdown(f"- {m.description}" + (f" (rule {m.rule_id})" if m.rule_id else ""))
+                st.markdown(
+                    f"- {style.markdown_text(m.description)}"
+                    + (f" (rule {m.rule_id})" if m.rule_id else "")
+                )
 
 
 def _validation(run: AnalysisRun) -> None:

@@ -114,6 +114,26 @@ def test_live_provider_failure_is_preserved_without_mock_fallback(
     assert not vision.observed
 
 
+def test_live_without_inference_needed_is_reported_consistently(
+    coordinator: Coordinator, live_coordinator, no_network: None
+) -> None:
+    configured, made = live_coordinator()
+    request = AnalysisRequest(
+        claim_id="CLM-SYN-004", mode=RunMode.LIVE, confirm_live_synthetic=True
+    )
+    for coord in (configured, coordinator):
+        run = coord.analyze(request)
+        assert run.published
+        assert run.marker == "LIVE-NO-CALL"
+        assert not run.execution.live_inference
+        assert run.execution.external_requests == 0
+        assert run.execution.live_unavailable_reason is None
+        assert exports.analysis_output(run)["marker"] == "LIVE-NO-CALL"
+        assert "LIVE-NO-CALL" in exports.filename(run, "decision")
+        assert coord.reason_handoff(run.handoff, RunMode.LIVE).marker == run.marker
+    assert made[0].calls == []
+
+
 def test_live_without_configuration_degrades_explicitly(
     coordinator: Coordinator, no_network: None
 ) -> None:

@@ -65,6 +65,20 @@ def test_analyze_decision_evidence_reasoning_graph_audit(client: TestClient) -> 
     assert [r["run_id"] for r in client.get("/api/runs").json()] == [rid]
 
 
+def test_live_decision_with_no_inference_needed(client: TestClient) -> None:
+    response = client.post(
+        "/api/claims/analyze",
+        json={"claim_id": "CLM-SYN-004", "mode": "live", "confirm_live_synthetic": True},
+    )
+    assert response.status_code == 201, response.text
+    run = response.json()
+    assert run["marker"] == "LIVE-NO-CALL"
+    assert run["live_inference"] is False
+    decision = client.get(f"/api/runs/{run['run_id']}/decision").json()
+    assert decision["metadata"]["marker"] == "LIVE-NO-CALL"
+    assert decision["metadata"]["validation_status"] == "l3_validated"
+
+
 def test_what_if_and_replay_endpoints(client: TestClient) -> None:
     rid = _analyze(client, "CLM-SYN-002")["run_id"]
     before = client.get(f"/api/runs/{rid}/decision").json()["decision"]

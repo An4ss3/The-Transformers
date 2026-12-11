@@ -341,8 +341,8 @@
             "visual_findings_evaluated": 0,
             "contradictions": [],
             "external_requests": 0,
-            "extraction_ms": 41.648,
-            "reasoning_ms": 4.602,
+            "extraction_ms": 40.234,
+            "reasoning_ms": 4.244,
             "matches_label": null
           },
           {
@@ -356,8 +356,8 @@
             "visual_findings_evaluated": 0,
             "contradictions": [],
             "external_requests": 0,
-            "extraction_ms": 16.034,
-            "reasoning_ms": 4.935,
+            "extraction_ms": 15.924,
+            "reasoning_ms": 4.693,
             "matches_label": true
           },
           {
@@ -371,8 +371,8 @@
             "visual_findings_evaluated": 0,
             "contradictions": [],
             "external_requests": 0,
-            "extraction_ms": 14.931,
-            "reasoning_ms": 3.982,
+            "extraction_ms": 14.952,
+            "reasoning_ms": 4.074,
             "matches_label": true
           },
           {
@@ -389,8 +389,8 @@
               "TMP-001"
             ],
             "external_requests": 0,
-            "extraction_ms": 17.172,
-            "reasoning_ms": 4.92,
+            "extraction_ms": 15.877,
+            "reasoning_ms": 5.094,
             "matches_label": true
           },
           {
@@ -407,8 +407,8 @@
               "DOC-001"
             ],
             "external_requests": 0,
-            "extraction_ms": 2.787,
-            "reasoning_ms": 3.705,
+            "extraction_ms": 2.757,
+            "reasoning_ms": 3.658,
             "matches_label": true
           }
         ],
@@ -444,8 +444,8 @@
             "visual_findings_evaluated": 2,
             "contradictions": [],
             "external_requests": 0,
-            "extraction_ms": 44.411,
-            "reasoning_ms": 6.545,
+            "extraction_ms": 42.923,
+            "reasoning_ms": 6.771,
             "matches_label": null
           },
           {
@@ -459,8 +459,8 @@
             "visual_findings_evaluated": 2,
             "contradictions": [],
             "external_requests": 0,
-            "extraction_ms": 17.675,
-            "reasoning_ms": 5.757,
+            "extraction_ms": 19.466,
+            "reasoning_ms": 5.815,
             "matches_label": true
           },
           {
@@ -476,8 +476,8 @@
               "VIS-002"
             ],
             "external_requests": 0,
-            "extraction_ms": 15.978,
-            "reasoning_ms": 5.17,
+            "extraction_ms": 16.373,
+            "reasoning_ms": 4.712,
             "matches_label": true
           },
           {
@@ -494,8 +494,8 @@
               "TMP-001"
             ],
             "external_requests": 0,
-            "extraction_ms": 17.559,
-            "reasoning_ms": 6.076,
+            "extraction_ms": 18.26,
+            "reasoning_ms": 6.177,
             "matches_label": true
           },
           {
@@ -512,8 +512,8 @@
               "DOC-001"
             ],
             "external_requests": 0,
-            "extraction_ms": 2.965,
-            "reasoning_ms": 4.121,
+            "extraction_ms": 3.034,
+            "reasoning_ms": 4.002,
             "matches_label": true
           }
         ],

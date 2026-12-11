@@ -210,8 +210,10 @@ class _DocumentRun:
             for f in (*KEY_FIELDS, SemanticField.DOCUMENT_TYPE)
             if f not in self.deterministic or self.deterministic[f]["conflict"]
         ]
-        if missing and self.agent.adaptive and self.agent.provider is not None:
-            self._ai_text()
+        if missing and self.agent.adaptive:
+            self.state.inference_needed = True
+            if self.agent.provider is not None:
+                self._ai_text()
         self._emit_deterministic()
         for field in KEY_FIELDS:
             if field not in self.deterministic and not self._ai_emitted(field):
@@ -472,6 +474,7 @@ class _DocumentRun:
             self._merge_ai(result, verified_text=True, page=None)
 
     def _scanned(self) -> None:
+        self.state.inference_needed = True
         if self.agent.provider is None or not self.agent.adaptive:
             self._error(
                 ErrorCode.EXTRACTION_FAILED,

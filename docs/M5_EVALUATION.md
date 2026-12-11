@@ -1,7 +1,9 @@
 # M5 - Evaluation, Security, Robustness and Performance
 
-All numbers come from `uv run python scripts/m5_evaluate.py` (offline, no Gemini request)
-and are stored in `results/m5/`. The genuine live run executed once by the project owner
+All numbers come from `uv run python scripts/m5_benchmark.py` (offline, no Gemini request)
+and are stored in `results/m5/`. The separate release gate (16 frozen boundary cases,
+`scripts/m5_evaluate.py --out FILE`) is described in `docs/M5_HANDOFF.md`; its results are
+never merged with the tables below. The genuine live run executed once by the project owner
 is analysed in `docs/M5_LIVE_BENCHMARK.md` (preserved in `results/m5/live-baseline/`). Every dataset is synthetic. No result here is a measure
 of real-world accuracy. Benchmarks are reported separately and never merged.
 

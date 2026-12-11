@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-DEMO-001",
+  "decision": "undetermined",
+  "route": "human_review",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-description",
+    "ev-form-embedded-policy-coverages",
+    "ev-contract-c-01",
+    "ev-contract-c-02",
+    "ev-form-declared-amount",
+    "ev-pdf-att-4-repair-amount",
+    "ev-form-incident-date",
+    "ev-pdf-att-4-estimate-date",
+    "C-01",
+    "C-02"
+  ],
+  "confidence": 0.47,
+  "needs_human_review": true,
+  "explanation": "The incident type is not stated or not recognized, so the applicable coverage and exclusions (C-01, C-02) cannot be determined. FraudDNA index 0.0 (low concern; heuristic, not a probability) from no eligible signal."
+}

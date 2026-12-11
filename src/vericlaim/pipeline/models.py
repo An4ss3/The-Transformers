@@ -110,15 +110,19 @@ class ExecutionInfo(ContractModel):
     live_status: LiveStatus | None = None
     """Live only: what actually happened to the modalities that need a model.
 
-    * ``live_complete``: every required inference succeeded;
-    * ``live_partial``: at least one genuine call succeeded, another required one did not;
-    * ``live_failed``: inference was required (image to analyse or provider call made) and
-      none succeeded;
-    * ``not_required``: nothing needed a model (no image, documents parsed
-      deterministically), so no request was sent and no modality is missing.
+    * ``live_complete`` (marker LIVE): every required inference succeeded;
+    * ``live_partial`` (LIVE-PARTIAL): at least one genuine call succeeded, another required
+      one did not;
+    * ``live_failed`` (LIVE-DEGRADED): inference was required (an image, a scanned or
+      incompletely parsed document, a provider call) and none succeeded, including when no
+      provider is configured;
+    * ``not_required`` (LIVE-NO-CALL): nothing needed a model, so no request was sent and no
+      modality is missing.
 
-    ``requested_mode`` keeps what was asked; this field records what was executed.
-    ``None`` outside live mode."""
+    Handoffs that carry ``live_no_call_needed`` (written by the extraction agents) decide
+    ``not_required`` directly; older handoffs without the field use a conservative
+    derivation (no image, no provider call, no agent error). ``requested_mode`` keeps what
+    was asked; this field records what was executed. ``None`` outside live mode."""
     reevaluated_from_handoff: bool = False
     """M3 re-run on a saved handoff; no provider call happened in this run."""
 
@@ -214,8 +218,10 @@ class AnalysisRun(ContractModel):
         if self.execution.live_inference:
             return "LIVE" if self.execution.live_complete else "LIVE-PARTIAL"
         if self.execution.requested_mode is RunMode.LIVE:
-            if self.execution.live_status == "not_required":
-                return "LIVE-NOT-REQUIRED"
+            if self.execution.live_status == "not_required" or (
+                self.handoff is not None and self.handoff.live_no_call_needed
+            ):
+                return "LIVE-NO-CALL"
             return "LIVE-DEGRADED"
         return "DETERMINISTIC"
 

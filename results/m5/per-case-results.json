@@ -55,8 +55,8 @@
       "official_output_published": true,
       "official_output_keys_ok": true,
       "evidence_store_schema_valid": true,
-      "extraction_ms": 41.903,
-      "reasoning_ms": 4.243,
+      "extraction_ms": 41.998,
+      "reasoning_ms": 4.109,
       "errors": [
         "provider_unavailable: att-1: deterministic mode has no AI provider; image not analysed",
         "provider_unavailable: att-2: deterministic mode has no AI provider; image not analysed",
@@ -127,8 +127,8 @@
       "official_output_published": true,
       "official_output_keys_ok": true,
       "evidence_store_schema_valid": true,
-      "extraction_ms": 16.892,
-      "reasoning_ms": 4.545,
+      "extraction_ms": 15.44,
+      "reasoning_ms": 5.205,
       "errors": [
         "provider_unavailable: att-1: deterministic mode has no AI provider; image not analysed"
       ],
@@ -213,8 +213,8 @@
       "official_output_published": true,
       "official_output_keys_ok": true,
       "evidence_store_schema_valid": true,
-      "extraction_ms": 14.754,
-      "reasoning_ms": 4.054,
+      "extraction_ms": 14.751,
+      "reasoning_ms": 3.776,
       "errors": [
         "provider_unavailable: att-1: deterministic mode has no AI provider; image not analysed"
       ],
@@ -301,8 +301,8 @@
       "official_output_published": true,
       "official_output_keys_ok": true,
       "evidence_store_schema_valid": true,
-      "extraction_ms": 16.892,
-      "reasoning_ms": 4.892,
+      "extraction_ms": 15.652,
+      "reasoning_ms": 4.993,
       "errors": [
         "provider_unavailable: att-1: deterministic mode has no AI provider; image not analysed"
       ],
@@ -385,8 +385,8 @@
       "official_output_published": true,
       "official_output_keys_ok": true,
       "evidence_store_schema_valid": true,
-      "extraction_ms": 2.989,
-      "reasoning_ms": 4.348,
+      "extraction_ms": 2.867,
+      "reasoning_ms": 3.86,
       "errors": [],
       "missing_information": [
         "[not_provided] declaration timestamp not provided",
@@ -437,7 +437,7 @@
           "outcome": "success",
           "attempts": 1,
           "http_status": null,
-          "latency_ms": 0.376,
+          "latency_ms": 0.559,
           "prompt_tokens": null,
           "output_tokens": null,
           "total_tokens": null
@@ -447,7 +447,7 @@
           "outcome": "success",
           "attempts": 1,
           "http_status": null,
-          "latency_ms": 0.462,
+          "latency_ms": 0.422,
           "prompt_tokens": null,
           "output_tokens": null,
           "total_tokens": null
@@ -457,7 +457,7 @@
           "outcome": "success",
           "attempts": 1,
           "http_status": null,
-          "latency_ms": 0.291,
+          "latency_ms": 0.268,
           "prompt_tokens": null,
           "output_tokens": null,
           "total_tokens": null
@@ -500,8 +500,8 @@
       "official_output_published": true,
       "official_output_keys_ok": true,
       "evidence_store_schema_valid": true,
-      "extraction_ms": 50.111,
-      "reasoning_ms": 7.57,
+      "extraction_ms": 45.178,
+      "reasoning_ms": 7.053,
       "errors": [],
       "missing_information": [
         "[not_provided] incident type not provided",
@@ -533,7 +533,7 @@
           "outcome": "success",
           "attempts": 1,
           "http_status": null,
-          "latency_ms": 0.376,
+          "latency_ms": 0.352,
           "prompt_tokens": null,
           "output_tokens": null,
           "total_tokens": null
@@ -576,8 +576,8 @@
       "official_output_published": true,
       "official_output_keys_ok": true,
       "evidence_store_schema_valid": true,
-      "extraction_ms": 17.272,
-      "reasoning_ms": 6.02,
+      "extraction_ms": 17.899,
+      "reasoning_ms": 5.389,
       "errors": [],
       "missing_information": [
         "[not_provided] declaration timestamp not provided",
@@ -628,7 +628,7 @@
           "outcome": "success",
           "attempts": 1,
           "http_status": null,
-          "latency_ms": 0.31,
+          "latency_ms": 0.265,
           "prompt_tokens": null,
           "output_tokens": null,
           "total_tokens": null
@@ -670,8 +670,8 @@
       "official_output_published": true,
       "official_output_keys_ok": true,
       "evidence_store_schema_valid": true,
-      "extraction_ms": 16.767,
-      "reasoning_ms": 5.091,
+      "extraction_ms": 15.214,
+      "reasoning_ms": 4.96,
       "errors": [],
       "missing_information": [
         "[not_provided] declaration timestamp not provided",
@@ -723,7 +723,7 @@
           "outcome": "success",
           "attempts": 1,
           "http_status": null,
-          "latency_ms": 0.38,
+          "latency_ms": 0.335,
           "prompt_tokens": null,
           "output_tokens": null,
           "total_tokens": null
@@ -766,8 +766,8 @@
       "official_output_published": true,
       "official_output_keys_ok": true,
       "evidence_store_schema_valid": true,
-      "extraction_ms": 16.864,
-      "reasoning_ms": 6.0,
+      "extraction_ms": 17.806,
+      "reasoning_ms": 5.955,
       "errors": [],
       "missing_information": [
         "[not_provided] declaration timestamp not provided",
@@ -847,8 +847,8 @@
       "official_output_published": true,
       "official_output_keys_ok": true,
       "evidence_store_schema_valid": true,
-      "extraction_ms": 2.821,
-      "reasoning_ms": 4.534,
+      "extraction_ms": 2.831,
+      "reasoning_ms": 4.349,
       "errors": [],
       "missing_information": [
         "[not_provided] declaration timestamp not provided",
@@ -3012,7 +3012,7 @@
         "mismatches": []
       },
       "replay_current_code": {
-        "marker": "LIVE-NOT-REQUIRED",
+        "marker": "LIVE-NO-CALL",
         "live_status": "not_required",
         "coverage": "not_covered",
         "route": "automatic",

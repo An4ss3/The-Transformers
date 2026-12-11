@@ -156,7 +156,7 @@ def evaluate(artifacts: dict[str, Any]) -> dict[str, Any]:
             "SUBMISSION",
             "Evaluation with protocol and figures",
             "docs/M5_EXPERIMENT_PROTOCOL.md; results/m5/",
-            "scripts/m5_evaluate.py",
+            "scripts/m5_benchmark.py, scripts/m5_evaluate.py",
             "",
             "PASS",
         ),

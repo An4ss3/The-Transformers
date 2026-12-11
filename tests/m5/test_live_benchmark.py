@@ -15,10 +15,12 @@ from evaluation.m5.extraction import vision_live
 from google.genai import errors as genai_errors
 from pydantic import SecretStr
 
-from tests.m4.conftest import FakeLiveProvider, configured_settings
+from tests.m4.conftest import FakeLiveProvider, configured_settings, offline_settings
+from vericlaim.agents.extraction import ExtractionHandoff
 from vericlaim.core.enums import ErrorCode
 from vericlaim.pipeline.coordinator import Coordinator
 from vericlaim.pipeline.models import AnalysisRequest, RunMode
+from vericlaim.pipeline.uploads import analyze_upload
 from vericlaim.providers.base import ProviderError
 from vericlaim.providers.gemini import GeminiProvider
 
@@ -45,7 +47,7 @@ def test_claim_without_image_needs_no_inference_and_is_not_degraded() -> None:
     run = _live(_coord(), "CLM-SYN-004")
     assert run.execution.requested_mode is RunMode.LIVE
     assert run.execution.live_status == "not_required"
-    assert run.marker == "LIVE-NOT-REQUIRED"
+    assert run.marker == "LIVE-NO-CALL"
     assert run.execution.external_requests == 0
     assert not run.execution.live_inference  # nothing was inferred, nothing claimed as live
     vision = next(m for m in run.modalities if m.modality == "vision")
@@ -53,11 +55,86 @@ def test_claim_without_image_needs_no_inference_and_is_not_degraded() -> None:
 
 
 def test_claim_without_image_and_without_configuration_is_still_not_required() -> None:
-    run = Coordinator().analyze(
+    run = Coordinator(settings_loader=offline_settings).analyze(
         AnalysisRequest(claim_id="CLM-SYN-004", mode=RunMode.LIVE, confirm_live_synthetic=True)
     )
     assert run.execution.live_status == "not_required"
-    assert run.marker == "LIVE-NOT-REQUIRED"
+    assert run.marker == "LIVE-NO-CALL"
+    # Nothing needed the model, so the missing key is not reported as a live failure.
+    assert run.execution.live_unavailable_reason is None
+    setup = next(s for s in run.stages if s.stage == "provider_setup")
+    assert setup.status == "skipped"
+
+
+def test_visual_inference_without_configuration_is_degraded() -> None:
+    run = Coordinator(settings_loader=offline_settings).analyze(
+        AnalysisRequest(claim_id="CLM-SYN-001", mode=RunMode.LIVE, confirm_live_synthetic=True)
+    )
+    assert run.execution.live_status == "live_failed"
+    assert run.marker == "LIVE-DEGRADED"
+    assert "GEMINI_API_KEY" in (run.execution.live_unavailable_reason or "")
+    assert run.execution.external_requests == 0
+
+
+def test_document_needing_the_model_is_never_no_call_without_a_provider() -> None:
+    claim = {
+        "claim_id": "CLM-DOC-NEEDS-MODEL",
+        "policy_id": "POL-SYN-AUTO-001",
+        "incident": {"date": "2026-06-03", "type": "collision", "description": "Choc arriere."},
+        "estimated_amount_eur": 1200,
+        "attachments": ["estimate.txt"],
+        "reported_by": "policyholder",
+    }
+    # No amount and no date: deterministic parsing cannot settle the key fields.
+    estimate = "DEVIS DE REPARATION\nReference: D-9\nZone: pare-chocs arriere\n"
+    run = analyze_upload(
+        Coordinator(settings_loader=offline_settings),
+        "claim.json",
+        json.dumps(claim).encode(),
+        [("estimate.txt", estimate.encode())],
+        mode=RunMode.LIVE,
+        confirm_live_synthetic=True,
+    )
+    assert run.handoff is not None
+    assert not run.handoff.live_no_call_needed
+    assert run.execution.live_status == "live_failed"
+    assert run.marker == "LIVE-DEGRADED"
+    assert run.execution.live_unavailable_reason
+    setup = next(s for s in run.stages if s.stage == "provider_setup")
+    assert setup.status != "skipped"
+
+
+@pytest.mark.skipif(not live.available(), reason="no preserved live baseline")
+def test_historical_handoffs_without_the_flag_use_the_conservative_derivation() -> None:
+    coord = Coordinator(settings_loader=offline_settings)
+    folder = live.BASELINE / "live"
+    handoffs = {
+        p.name.split(".")[0]: ExtractionHandoff.model_validate_json(p.read_text("utf-8"))
+        for p in folder.glob("*.handoff.json")
+    }
+    for h in handoffs.values():
+        assert "live_no_call_needed" not in h.model_fields_set  # written before the field
+    syn004 = coord.reason_handoff(handoffs["CLM-SYN-004"], RunMode.LIVE)
+    assert (syn004.execution.live_status, syn004.marker) == ("not_required", "LIVE-NO-CALL")
+    demo = coord.reason_handoff(handoffs["CLM-DEMO-001"], RunMode.LIVE)
+    assert (demo.execution.live_status, demo.marker) == ("live_failed", "LIVE-DEGRADED")
+    syn001 = coord.reason_handoff(handoffs["CLM-SYN-001"], RunMode.LIVE)
+    assert (syn001.execution.live_status, syn001.marker) == ("live_complete", "LIVE")
+    # When the agents record that the model was needed, that record wins over the derivation.
+    needed = ExtractionHandoff.model_validate(
+        {**handoffs["CLM-SYN-004"].model_dump(mode="json"), "live_no_call_needed": False}
+    )
+    rerun = coord.reason_handoff(needed, RunMode.LIVE)
+    assert (rerun.execution.live_status, rerun.marker) == ("live_failed", "LIVE-DEGRADED")
+
+
+def test_current_handoffs_record_the_flag_and_round_trip() -> None:
+    run = _live(_coord(), "CLM-SYN-004")
+    assert run.handoff is not None
+    assert run.handoff.live_no_call_needed
+    again = ExtractionHandoff.model_validate_json(run.handoff.model_dump_json())
+    assert "live_no_call_needed" in again.model_fields_set
+    assert _coord().reason_handoff(again, RunMode.LIVE).marker == "LIVE-NO-CALL"
 
 
 def test_failed_required_inference_is_degraded() -> None:
@@ -79,7 +156,9 @@ def test_one_failed_image_out_of_three_is_partial() -> None:
 
 
 def test_non_live_modes_have_no_live_status() -> None:
-    run = Coordinator().analyze(AnalysisRequest(claim_id="CLM-SYN-004"))
+    run = Coordinator(settings_loader=offline_settings).analyze(
+        AnalysisRequest(claim_id="CLM-SYN-004")
+    )
     assert run.execution.live_status is None
     assert run.marker == "DETERMINISTIC"
 

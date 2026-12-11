@@ -157,7 +157,7 @@
       "id": "AT-18",
       "capability": "Fresh evaluator startup (disposable copy, no key)",
       "mode": "deterministic",
-      "kind": "automated (scripts/m5_fresh_checkout.py, this machine)",
+      "kind": "automated (scripts/m5_fresh_copy.py, this machine)",
       "reference": "results/m5/fresh-checkout.json",
       "status": "PARTIAL",
       "limitation": "Run on the developer machine with a disposable copy; a second-machine install by the teammate is still pending."

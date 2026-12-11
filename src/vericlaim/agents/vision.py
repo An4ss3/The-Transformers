@@ -126,6 +126,7 @@ class VisionAgent:
         images = claim.attachments_of(AttachmentType.IMAGE)
         if not images:
             return state.finish(skip_reason="the claim has no image attachment")
+        state.inference_needed = True
         if self.provider is not None:
             state.provider, state.simulated = self.provider.name, self.provider.simulated
             state.model = getattr(self.provider, "model", None)

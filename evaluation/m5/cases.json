@@ -1,0 +1,376 @@
+[
+  {
+    "id": "CLM-M5-001",
+    "scenario": "period-end",
+    "declaration": {
+      "date": "2026-12-31",
+      "amount": 2050
+    },
+    "estimate": {
+      "date": "2026-12-31",
+      "amount": 2050,
+      "currency": "EUR"
+    },
+    "expected": {
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0,
+      "eligible_amount_eur": 1750,
+      "required_clauses": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "id": "CLM-M5-002",
+    "scenario": "after-period",
+    "declaration": {
+      "date": "2027-01-01",
+      "amount": 2050
+    },
+    "estimate": {
+      "date": "2027-01-01",
+      "amount": 2050,
+      "currency": "EUR"
+    },
+    "expected": {
+      "coverage": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0,
+      "eligible_amount_eur": null,
+      "required_clauses": [
+        "C-01"
+      ]
+    }
+  },
+  {
+    "id": "CLM-M5-003",
+    "scenario": "period-start",
+    "declaration": {
+      "date": "2026-01-01",
+      "amount": 2750
+    },
+    "estimate": {
+      "date": "2026-01-02",
+      "amount": 2750,
+      "currency": "EUR"
+    },
+    "expected": {
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0,
+      "eligible_amount_eur": 2450,
+      "required_clauses": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "id": "CLM-M5-004",
+    "scenario": "before-period",
+    "declaration": {
+      "date": "2025-12-31",
+      "amount": 2750
+    },
+    "estimate": {
+      "date": "2025-12-31",
+      "amount": 2750,
+      "currency": "EUR"
+    },
+    "expected": {
+      "coverage": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0,
+      "eligible_amount_eur": null,
+      "required_clauses": [
+        "C-01"
+      ]
+    }
+  },
+  {
+    "id": "CLM-M5-005",
+    "scenario": "missing-estimate",
+    "declaration": {
+      "date": "2026-11-21",
+      "amount": 2050
+    },
+    "estimate": null,
+    "expected": {
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "unknown",
+      "fraud_score": null,
+      "eligible_amount_eur": null,
+      "required_clauses": [
+        "C-03"
+      ]
+    }
+  },
+  {
+    "id": "CLM-M5-006",
+    "scenario": "zero-payout",
+    "declaration": {
+      "date": "2026-11-22",
+      "amount": 240
+    },
+    "estimate": {
+      "date": "2026-11-22",
+      "amount": 240,
+      "currency": "EUR"
+    },
+    "expected": {
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0,
+      "eligible_amount_eur": 0,
+      "required_clauses": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "id": "CLM-M5-007",
+    "scenario": "close-declaration-higher",
+    "declaration": {
+      "date": "2026-10-12",
+      "amount": 2075
+    },
+    "estimate": {
+      "date": "2026-10-12",
+      "amount": 2050,
+      "currency": "EUR"
+    },
+    "expected": {
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0,
+      "eligible_amount_eur": 1750,
+      "required_clauses": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "id": "CLM-M5-008",
+    "scenario": "close-declaration-lower",
+    "declaration": {
+      "date": "2026-10-14",
+      "amount": 2025
+    },
+    "estimate": {
+      "date": "2026-10-15",
+      "amount": 2050,
+      "currency": "EUR"
+    },
+    "expected": {
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0,
+      "eligible_amount_eur": 1725,
+      "required_clauses": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "id": "CLM-M5-009",
+    "scenario": "different-currency",
+    "declaration": {
+      "date": "2026-09-03",
+      "amount": 2050
+    },
+    "estimate": {
+      "date": "2026-09-03",
+      "amount": 2050,
+      "currency": "USD"
+    },
+    "expected": {
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "unknown",
+      "fraud_score": null,
+      "eligible_amount_eur": null,
+      "required_clauses": []
+    }
+  },
+  {
+    "id": "CLM-M5-010",
+    "scenario": "finance-and-date",
+    "declaration": {
+      "date": "2026-11-21",
+      "amount": 5900
+    },
+    "estimate": {
+      "date": "2026-11-18",
+      "amount": 2050,
+      "currency": "EUR"
+    },
+    "expected": {
+      "coverage": "undetermined",
+      "route": "fraud_review",
+      "fraud_risk": "high",
+      "fraud_score": 0.65,
+      "eligible_amount_eur": null,
+      "required_clauses": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "id": "CLM-M5-011",
+    "scenario": "finance-only",
+    "declaration": {
+      "date": "2026-11-24",
+      "amount": 5900
+    },
+    "estimate": {
+      "date": "2026-11-24",
+      "amount": 2050,
+      "currency": "EUR"
+    },
+    "expected": {
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.35,
+      "eligible_amount_eur": null,
+      "required_clauses": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "id": "CLM-M5-012",
+    "scenario": "date-only",
+    "declaration": {
+      "date": "2026-11-27",
+      "amount": 2050
+    },
+    "estimate": {
+      "date": "2026-11-24",
+      "amount": 2050,
+      "currency": "EUR"
+    },
+    "expected": {
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.3,
+      "eligible_amount_eur": null,
+      "required_clauses": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "id": "CLM-M5-013",
+    "scenario": "financial-threshold",
+    "declaration": {
+      "date": "2026-07-12",
+      "amount": 1250
+    },
+    "estimate": {
+      "date": "2026-07-12",
+      "amount": 1000,
+      "currency": "EUR"
+    },
+    "expected": {
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.35,
+      "eligible_amount_eur": null,
+      "required_clauses": [
+        "C-01",
+        "C-04"
+      ]
+    }
+  },
+  {
+    "id": "CLM-M5-014",
+    "scenario": "date-grace",
+    "declaration": {
+      "date": "2026-08-05",
+      "amount": 1500
+    },
+    "estimate": {
+      "date": "2026-08-04",
+      "amount": 1500,
+      "currency": "EUR"
+    },
+    "expected": {
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0,
+      "eligible_amount_eur": 1200,
+      "required_clauses": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "id": "CLM-M5-015",
+    "scenario": "small-absolute-gap",
+    "declaration": {
+      "date": "2026-08-08",
+      "amount": 1160
+    },
+    "estimate": {
+      "date": "2026-08-08",
+      "amount": 920,
+      "currency": "EUR"
+    },
+    "expected": {
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0,
+      "eligible_amount_eur": 620,
+      "required_clauses": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  },
+  {
+    "id": "CLM-M5-016",
+    "scenario": "small-relative-gap",
+    "declaration": {
+      "date": "2026-08-09",
+      "amount": 5260
+    },
+    "estimate": {
+      "date": "2026-08-09",
+      "amount": 5000,
+      "currency": "EUR"
+    },
+    "expected": {
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0,
+      "eligible_amount_eur": 4700,
+      "required_clauses": [
+        "C-01",
+        "C-05"
+      ]
+    }
+  }
+]

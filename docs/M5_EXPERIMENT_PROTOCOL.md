@@ -4,16 +4,19 @@
 
 ```
 uv sync --locked
-uv run python scripts/m5_evaluate.py          # all M5 artifacts and figures (about 3 min)
-uv run python scripts/m5_evaluate.py --fast   # skip the pytest-based acceptance/security runs
-uv run pytest -p no:cacheprovider -m acceptance   # acceptance suite AT-01..AT-17 only
-uv run python scripts/m5_fresh_checkout.py    # AT-18: disposable copy, uv sync, start the app
+uv run python scripts/m5_benchmark.py          # all M5 artifacts and figures (about 3 min)
+uv run python scripts/m5_benchmark.py --fast   # skip the pytest-based acceptance/security runs
+uv run python scripts/m5_benchmark.py --out-dir DIR   # same, written to DIR
+uv run python scripts/m5_evaluate.py --out results/m5/<new>.json   # release gate (16 cases)
+uv run pytest -p no:cacheprovider -m acceptance   # AT-01..AT-17 plus the release-gate acceptance checks
+uv run python scripts/m5_fresh_copy.py       # AT-18: disposable copy of the working tree, start the app
+uv run python scripts/m5_fresh_checkout.py --ref HEAD --out results/m5/<new>.json   # clean clone of a commit
 uv run python scripts/m4_e2e.py --mode deterministic
 uv run python scripts/m4_e2e.py --mode simulation
 uv run python scripts/m3_evaluate.py          # M3 benchmark (results/m3/benchmark.json)
 ```
 
-`scripts/m5_evaluate.py` builds every coordinator with settings that ignore `.env` and the
+`scripts/m5_benchmark.py` builds every coordinator with settings that ignore `.env` and the
 environment, so it cannot create a live provider. It refuses to write an artifact that
 contains a local path. Latency figures differ between runs; every other value is
 deterministic.

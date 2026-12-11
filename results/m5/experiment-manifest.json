@@ -1,9 +1,9 @@
 {
   "experiment": "VeriClaim M5 offline evaluation",
-  "timestamp_utc": "2026-12-10T19:05:37+00:00",
-  "source_commit": "6d1677b543191177fe93ce4316be329a2d1735d9",
+  "timestamp_utc": "2026-12-11T00:23:55+00:00",
+  "source_commit": "861b3c3704111e698a7c10186611a17a5ea70a5e",
   "working_tree_modified": true,
-  "command": "uv run python scripts/m5_evaluate.py --fast",
+  "command": "uv run python scripts/m5_benchmark.py",
   "external_gemini_requests": 0,
   "external_gemini_requests_note": "this evaluation sends none; the live baseline it reads recorded 6 outbound attempts when the project owner ran it",
   "modes": [

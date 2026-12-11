@@ -130,7 +130,7 @@
       "source": "SUBMISSION",
       "requirement": "Evaluation with protocol and figures",
       "component": "docs/M5_EXPERIMENT_PROTOCOL.md; results/m5/",
-      "tests": "scripts/m5_evaluate.py",
+      "tests": "scripts/m5_benchmark.py, scripts/m5_evaluate.py",
       "evidence": "",
       "status": "PASS"
     },

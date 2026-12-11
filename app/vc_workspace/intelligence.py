@@ -172,7 +172,9 @@ def render_contract(run: AnalysisRun) -> None:
             if r["rule_ids"]:
                 st.markdown("**Related rules**: " + ", ".join(r["rule_ids"]))
             if r["missing"]:
-                st.markdown("**Unresolved / missing**: " + ", ".join(r["missing"]))
+                st.markdown(
+                    "**Unresolved / missing**: " + ", ".join(map(style.markdown_text, r["missing"]))
+                )
     deductible = [e for e in views.evidence_rows(run) if e["field"] == "policy_deductible"]
     for e in deductible:
         st.caption(f"Policy deductible: {style.fmt_amount(e['value'])} (`{e['evidence_id']}`)")

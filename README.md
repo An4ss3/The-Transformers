@@ -1,8 +1,39 @@
-# VeriClaim Hackathon
+# VeriClaim | The Transformers
 
-VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
+VeriClaim analyse un dossier de sinistre automobile, relie ses observations aux clauses
+du contrat et restitue une décision traçable. La couverture, l’orientation vers une revue
+et le risque sont présentés séparément.
 
-Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
+## Exécuter le prototype
+
+Les modes déterministe et simulation fonctionnent avec Python 3.12 et uv, sans clé Gemini.
+
+```powershell
+uv sync --locked
+uv run streamlit run app/main.py
+```
+
+Ouvrir [l’application locale](http://127.0.0.1:8501), choisir **Déterministe** et lancer
+`CLM-SYN-001`. Le dossier est couvert à **1 550 €** après franchise. Essayer ensuite
+`CLM-SYN-002` pour voir le comportement en l’absence de devis.
+
+L’API est disponible avec
+`uv run uvicorn vericlaim.api.main:app --host 127.0.0.1 --port 8000`.
+Les commandes de test, les autres modes et les exports sont décrits dans le
+[guide de démarrage](docs/QUICKSTART.md).
+
+## Résultats vérifiés pour le HackShield 2026
+
+- [Évaluation M5 de la révision unifiée (porte de publication)](results/m5/evaluation-merged.json)
+- [Benchmark M5 complet : 44 scénarios, acceptation, sécurité, live](docs/M5_EVALUATION.md)
+- [Analyse de l’essai Gemini réel](docs/M5_LIVE_BENCHMARK.md)
+- [Évaluation M5 préliminaire de aa02230, Ubuntu](results/m5/evaluation.json)
+- [Décision JSON de référence](results/example-decision.json)
+- [Protocole et reproduction depuis un clone propre](docs/M5_HANDOFF.md)
+- [Rapport technique PDF préliminaire (révision aa02230, à mettre à jour en M6)](docs/VeriClaim_Rapport_Technique.pdf)
+- [Guide de démonstration et dossier de rendu](docs/M6_SUBMISSION.md)
+
+Le dépôt conserve le sujet, la grille d’évaluation et les contrats d’échange du kit de départ.
 
 ## Demarrage rapide
 

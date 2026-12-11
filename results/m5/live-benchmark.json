@@ -955,7 +955,7 @@
           "mismatches": []
         },
         "replay_current_code": {
-          "marker": "LIVE-NOT-REQUIRED",
+          "marker": "LIVE-NO-CALL",
           "live_status": "not_required",
           "coverage": "not_covered",
           "route": "automatic",

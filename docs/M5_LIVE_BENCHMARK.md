@@ -11,7 +11,7 @@ Configuration: `GEMINI_MODEL=gemini-4-hydrogen`, `AI_TIMEOUT_SECONDS=30`,
 
 Everything below was produced **offline** from the saved artifacts. No new request was
 sent. Machine-readable results: `results/m5/live-benchmark.json` (written by
-`scripts/m5_evaluate.py`, module `evaluation/m5/live.py`).
+`scripts/m5_benchmark.py`, module `evaluation/m5/live.py`).
 
 ## 1. Preserved baseline
 
@@ -160,7 +160,8 @@ This re-reasons the saved live evidence with the current code. **It evaluates re
 on previously extracted live evidence; it is not a new live extraction.** Before any
 change (`replay-00-unchanged-code`) it reproduced the original live decisions exactly.
 With the current code: 0 decision changes. One classification change: CLM-SYN-004
-LIVE-DEGRADED -> LIVE-NOT-REQUIRED (section 6). Deterministic, simulated, M3 robustness
+LIVE-DEGRADED -> LIVE-NOT-REQUIRED (section 6; the unified marker is now LIVE-NO-CALL, and
+`replay-01-current-code` keeps the name it was written with). Deterministic, simulated, M3 robustness
 (31/31) and M5 generalization (42/44, holdout 37/37) results are unchanged.
 
 ## 6. Execution-status semantics
@@ -173,7 +174,7 @@ actually ran, separately from `requested_mode`:
 | `live_complete` | every required inference succeeded | LIVE |
 | `live_partial` | at least one genuine call succeeded, another required one failed | LIVE-PARTIAL |
 | `live_failed` | inference was required (image or provider call) and none succeeded | LIVE-DEGRADED |
-| `not_required` | no image, documents parsed deterministically: nothing to infer, no modality missing | LIVE-NOT-REQUIRED (new) |
+| `not_required` | no image, documents parsed deterministically: nothing to infer, no modality missing | LIVE-NO-CALL (historical name LIVE-NOT-REQUIRED) |
 
 The CLI rows (`live_status`), the live summary (`summary.live_execution`), the UI badge and
 the evaluation all use this field. The preserved baseline files keep their original names

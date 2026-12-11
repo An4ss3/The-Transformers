@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import io
 from typing import Any
 
@@ -98,8 +99,10 @@ def render_explorer(run: AnalysisRun) -> None:
 
 
 def _detail(row: dict[str, Any]) -> None:
-    st.markdown(f"**{style.md(row['evidence_id'])}** ({row['source_type']}, {_provenance(row)})")
-    st.markdown(style.md(row["claim"]))
+    st.markdown(
+        f"**{style.md(row['evidence_id'])}** ({row['source_type']}, {style.md(_provenance(row))})"
+    )
+    st.text(row["claim"])
     cols = st.columns(3)
     cols[0].markdown(f"**Value**: {style.md(row['value'])}")
     cols[1].markdown(
@@ -162,7 +165,7 @@ def _grounding(run: AnalysisRun, rows: list[dict[str, Any]]) -> None:
             )
             st.caption(
                 style.md(f"{r['evidence_id']}: {r['observation_status']} - {where}")
-                + f" ({_provenance(r)})"
+                + f" ({style.md(_provenance(r))})"
             )
 
 
@@ -188,7 +191,8 @@ def _overlay(preview: ImagePreview, obs: list[dict[str, Any]]) -> go.Figure:
         fig.add_annotation(
             x=box["x_min"] * w,
             y=box["y_min"] * h,
-            text=f"{r['value']} ({_provenance(r)})",
+            # Plotly annotations accept a small HTML subset, not Markdown: escape HTML.
+            text=html.escape(f"{r['value']} ({_provenance(r)})"),
             showarrow=False,
             yshift=10,
             font={"color": color},

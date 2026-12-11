@@ -53,7 +53,7 @@ def _heatmap(conf: dict[str, Any], title: str, key: str) -> None:
 def render() -> None:
     summary = _load("benchmark-summary.json")
     if summary is None:
-        st.info("No M5 artifact yet. Run: uv run python scripts/m5_evaluate.py (offline).")
+        st.info("No M5 artifact yet. Run: uv run python scripts/m5_benchmark.py (offline).")
         return
     manifest = _load("experiment-manifest.json") or {}
     st.caption(style.md(summary["notice"]))

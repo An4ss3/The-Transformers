@@ -39,7 +39,7 @@ addopts = "-ra --strict-markers --strict-config"
 xfail_strict = true
 filterwarnings = ["error"]
 markers = [
-    "acceptance: M5 functional acceptance tests AT-01..AT-17 (offline; run with -m acceptance)",
+    "acceptance: M5 release and functional acceptance checks (offline; run with -m acceptance)",
 ]
 
 [tool.coverage.run]

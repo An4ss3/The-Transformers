@@ -22,7 +22,7 @@ and the Gemini attempt budget.
 | Provider | bounded retries; global attempt budget; explicit degraded state; never simulated substitution | `providers/`, `pipeline/coordinator.py` |
 | Reasoning | BlindJudge reads only the frozen snapshot; TrustGate L1/L2/L3 on every decision | `decision/`, `trust/` |
 | Publication | a decision is published only if decided, L3-validated and not hypothetical | `pipeline/models.py`, `pipeline/exports.py` |
-| Secrets | `SecretStr`; output scans; repository key scan; artifacts refused if they contain local paths or the key | `core/config.py`, `scripts/m4_e2e.py`, `scripts/m5_evaluate.py` |
+| Secrets | `SecretStr`; output scans; repository key scan; artifacts refused if they contain local paths or the key | `core/config.py`, `scripts/m4_e2e.py`, `scripts/m5_benchmark.py` |
 | UI | every dynamic text Markdown-escaped; HTML only for one static CSS block; per-session runs | `app/vc_workspace/style.py` |
 | Network | Streamlit and API bound to 127.0.0.1; tests block non-loopback sockets | `.streamlit/config.toml`, `api/__main__.py` |
 

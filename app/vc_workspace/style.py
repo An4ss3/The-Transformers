@@ -49,7 +49,9 @@ MARKER = {
     "LIVE": ("Live Gemini inference (all calls succeeded)", "green"),
     "LIVE-PARTIAL": ("Live Gemini: some calls failed or images not analysed", "orange"),
     "LIVE-DEGRADED": ("Live requested: required model inference failed", "orange"),
-    "LIVE-NOT-REQUIRED": ("Live requested: no model inference needed (no image)", "blue"),
+    "LIVE-NO-CALL": ("Live requested: no model inference needed", "blue"),
+    # Historical name used by artifacts written before the unified status model.
+    "LIVE-NOT-REQUIRED": ("Live requested: no model inference needed", "blue"),
 }
 RELATION_STYLE = {
     "SUPPORTS": (SUCCESS, "solid"),
@@ -66,6 +68,11 @@ def inject_css() -> None:
 def badge(mapping: dict[str, tuple[str, str]], value: str | None, default: str = "n/a") -> None:
     label, color = mapping.get(value or "", (value or default, "gray"))
     st.badge(label, color=color)  # type: ignore[arg-type]
+
+
+def markdown_text(value: object) -> str:
+    """Render a dynamic value literally inside a Markdown component (alias of ``md``)."""
+    return md(value)
 
 
 def fmt_amount(value: Any, currency: str | None = "EUR") -> str:

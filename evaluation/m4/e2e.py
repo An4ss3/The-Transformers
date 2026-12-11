@@ -54,12 +54,15 @@ def row(run: AnalysisRun, expected: dict[str, Any] | None) -> dict[str, Any]:
     )
     official = exports.decision_output(run)
     evidences = r.snapshot.store.evidences if r and r.snapshot else ()
+    image_source = SOURCE[run.execution.requested_mode]
+    if run.execution.requested_mode is RunMode.LIVE and not run.execution.live_inference:
+        image_source = "no live inference"
     out: dict[str, Any] = {
         "claim_id": run.claim_id,
         "run_status": run.status.value,
         "marker": run.marker,
         "requested_mode": run.execution.requested_mode.value,
-        "image_evidence_source": SOURCE[run.execution.requested_mode],
+        "image_evidence_source": image_source,
         "simulated": run.simulated,
         "live_inference": run.execution.live_inference,
         "live_complete": run.execution.live_complete,

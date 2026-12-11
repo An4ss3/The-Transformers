@@ -5,6 +5,7 @@
   "mode": "mock",
   "simulated": true,
   "live_inference": false,
+  "live_no_call_needed": false,
   "notice": "SIMULATED: AI-derived evidence in this handoff was produced by a mock provider. It is not genuine model inference and must not be used to measure accuracy.",
   "claim_id": "CLM-DEMO-001",
   "source_file": "data/sample-claim/claim.json",

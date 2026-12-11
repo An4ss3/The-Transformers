@@ -116,8 +116,7 @@ def render_audit(run: AnalysisRun) -> None:
 
 def render_exports(run: AnalysisRun) -> None:
     st.caption(
-        "File names carry the provenance marker (DETERMINISTIC, SIMULATED, LIVE, LIVE-PARTIAL, "
-        "LIVE-DEGRADED, LIVE-NOT-REQUIRED). "
+        "File names carry the provenance marker shown for the run. "
         "The official decision file is produced only for an L3-validated run; otherwise a "
         "diagnostic file explains why there is no decision."
     )

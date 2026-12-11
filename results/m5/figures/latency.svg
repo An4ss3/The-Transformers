@@ -8,24 +8,24 @@
 <line x1='70' y1='315.0' x2='520' y2='315.0' stroke='#E2E8F0'/>
 <text x='62.0' y='319.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>41 ms</text>
 <line x1='70' y1='240.0' x2='520' y2='240.0' stroke='#E2E8F0'/>
-<text x='62.0' y='244.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>83 ms</text>
+<text x='62.0' y='244.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>82 ms</text>
 <line x1='70' y1='165.0' x2='520' y2='165.0' stroke='#E2E8F0'/>
-<text x='62.0' y='169.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>124 ms</text>
+<text x='62.0' y='169.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>123 ms</text>
 <line x1='70' y1='90.0' x2='520' y2='90.0' stroke='#E2E8F0'/>
-<text x='62.0' y='94.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>165 ms</text>
-<rect x='90.0' y='356.6' width='54.0' height='33.4' rx='3' fill='#2563EB'/>
-<text x='117.0' y='350.6' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>18 ms</text>
-<rect x='150.0' y='381.9' width='54.0' height='8.1' rx='3' fill='#059669'/>
-<text x='177.0' y='375.9' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>4 ms</text>
-<rect x='210.0' y='140.1' width='54.0' height='249.9' rx='3' fill='#D97706'/>
-<text x='237.0' y='134.1' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>138 ms</text>
+<text x='62.0' y='94.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>164 ms</text>
+<rect x='90.0' y='356.4' width='54.0' height='33.6' rx='3' fill='#2563EB'/>
+<text x='117.0' y='350.4' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>18 ms</text>
+<rect x='150.0' y='382.0' width='54.0' height='8.0' rx='3' fill='#059669'/>
+<text x='177.0' y='376.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>4 ms</text>
+<rect x='210.0' y='138.5' width='54.0' height='251.5' rx='3' fill='#D97706'/>
+<text x='237.0' y='132.5' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>138 ms</text>
 <text x='180.0' y='410.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#102A43' text-anchor='middle' font-weight='normal'>deterministic</text>
-<rect x='310.0' y='354.4' width='54.0' height='35.6' rx='3' fill='#2563EB'/>
-<text x='337.0' y='348.4' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>20 ms</text>
-<rect x='370.0' y='379.7' width='54.0' height='10.3' rx='3' fill='#059669'/>
-<text x='397.0' y='373.7' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>6 ms</text>
+<rect x='310.0' y='354.3' width='54.0' height='35.7' rx='3' fill='#2563EB'/>
+<text x='337.0' y='348.3' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>20 ms</text>
+<rect x='370.0' y='379.9' width='54.0' height='10.1' rx='3' fill='#059669'/>
+<text x='397.0' y='373.9' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>6 ms</text>
 <rect x='430.0' y='129.1' width='54.0' height='260.9' rx='3' fill='#D97706'/>
-<text x='457.0' y='123.1' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>144 ms</text>
+<text x='457.0' y='123.1' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>143 ms</text>
 <text x='400.0' y='410.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#102A43' text-anchor='middle' font-weight='normal'>simulation</text>
 <rect x='70' y='460' width='12' height='12' fill='#2563EB'/>
 <text x='88.0' y='470.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#102A43' text-anchor='start' font-weight='normal'>extraction (mean)</text>

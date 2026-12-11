@@ -39,7 +39,7 @@ second-machine installation.
 | Resolution Advisor and What-If Lab | `src/vericlaim/reasoning/` | AT-11, AT-12, experiment E |
 | Decision Replay | `src/vericlaim/reasoning/replay.py` | AT-13 |
 | Global live budget + offline re-evaluation of live handoffs | `pipeline/coordinator.py`, `scripts/m4_e2e.py` | `tests/m4/test_release_checks.py` |
-| Execution status separating failed live inference from claims that need none (`live_status`, LIVE-NOT-REQUIRED) | `pipeline/models.py`, `pipeline/coordinator.py` | `tests/m5/test_live_benchmark.py` |
+| Execution status separating failed live inference from claims that need none (`live_status`, LIVE-NO-CALL) | `pipeline/models.py`, `pipeline/coordinator.py` | `tests/m5/test_live_benchmark.py` |
 | Evaluation Center reading real artifacts | `app/vc_workspace/evaluation_m5.py` | `tests/m5/test_evaluation_center.py` |
 
 ## Report-ready figures (`results/m5/figures/`, SVG and PNG)

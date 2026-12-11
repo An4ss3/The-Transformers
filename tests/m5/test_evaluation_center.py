@@ -12,7 +12,7 @@ from vericlaim.pipeline.coordinator import REPO_ROOT
 SUMMARY = REPO_ROOT / "results" / "m5" / "benchmark-summary.json"
 
 
-@pytest.mark.skipif(not SUMMARY.exists(), reason="run scripts/m5_evaluate.py first")
+@pytest.mark.skipif(not SUMMARY.exists(), reason="run scripts/m5_benchmark.py first")
 def test_m5_views_render_artifact_values(
     monkeypatch: pytest.MonkeyPatch, no_external_network: list
 ) -> None:
