@@ -1,39 +1,109 @@
 # VeriClaim | The Transformers
 
-VeriClaim analyse un dossier de sinistre automobile, relie ses observations aux clauses
-du contrat et restitue une décision traçable. La couverture, l’orientation vers une revue
-et le risque sont présentés séparément.
+**Evidence-First Insurance Intelligence** — *Every decision has a proof. Every doubt has a reason.*
 
-## Exécuter le prototype
+HackShield Graduate Hackathon 2026 · Data & AI Challenge (AXA × SecDojo) · équipe **The Transformers**
+(@An4ss3, @Yahya-tlemcani).
 
-Les modes déterministe et simulation fonctionnent avec Python 3.12 et uv, sans clé Gemini.
+VeriClaim transforme un dossier de sinistre automobile (formulaire, devis, images, police) en dossier de
+décision traçable : des agents extraient des preuves structurées, un moteur déterministe les confronte au
+contrat et entre elles, un indice de risque explicable est calculé, puis un arbitre aveugle aux pièces
+brutes décide sur un snapshot validé. TrustGate L1/L2/L3 bloque toute décision non justifiée ; l'incertitude
+part en revue humaine avec sa raison. VeriClaim aide à instruire un sinistre ; il ne prouve pas une fraude.
+
+**Rapport technique :** [docs/VeriClaim_Rapport_Technique.pdf](docs/VeriClaim_Rapport_Technique.pdf)
+(source reproductible : [docs/report/build_report.py](docs/report/build_report.py)) ·
+**Dossier de rendu :** [docs/M6_SUBMISSION.md](docs/M6_SUBMISSION.md)
+
+![Architecture](docs/report/assets/architecture.png)
+
+## Démarrage rapide (sans clé API)
 
 ```powershell
 uv sync --locked
-uv run streamlit run app/main.py
+uv run streamlit run app/main.py                                     # http://127.0.0.1:8501
+uv run uvicorn vericlaim.api.main:app --host 127.0.0.1 --port 8000   # API REST
+uv run pytest -p no:cacheprovider --cov=vericlaim --cov-branch       # 770 tests
 ```
 
-Ouvrir [l’application locale](http://127.0.0.1:8501), choisir **Déterministe** et lancer
-`CLM-SYN-001`. Le dossier est couvert à **1 550 €** après franchise. Essayer ensuite
-`CLM-SYN-002` pour voir le comportement en l’absence de devis.
+Dans l'application, choisir **Deterministic** puis analyser `CLM-SYN-001` : couvert, automatique,
+**1 550 EUR** après franchise. `CLM-SYN-002` montre la revue humaine faute de devis, `CLM-SYN-003` la revue
+fraude. Détails : [docs/QUICKSTART.md](docs/QUICKSTART.md).
 
-L’API est disponible avec
-`uv run uvicorn vericlaim.api.main:app --host 127.0.0.1 --port 8000`.
-Les commandes de test, les autres modes et les exports sont décrits dans le
-[guide de démarrage](docs/QUICKSTART.md).
+| Decision Overview | FraudDNA |
+|---|---|
+| ![SYN-001](docs/report/screenshots/02-syn001-decision-overview.png) | ![SYN-003](docs/report/screenshots/10-syn003-frauddna.png) |
 
-## Résultats vérifiés pour le HackShield 2026
+## Innovations
 
-- [Évaluation M5 de la révision unifiée (porte de publication)](results/m5/evaluation-merged.json)
-- [Benchmark M5 complet : 44 scénarios, acceptation, sécurité, live](docs/M5_EVALUATION.md)
-- [Analyse de l’essai Gemini réel](docs/M5_LIVE_BENCHMARK.md)
-- [Évaluation M5 préliminaire de aa02230, Ubuntu](results/m5/evaluation.json)
-- [Décision JSON de référence](results/example-decision.json)
-- [Protocole et reproduction depuis un clone propre](docs/M5_HANDOFF.md)
-- [Rapport technique PDF préliminaire (révision aa02230, à mettre à jour en M6)](docs/VeriClaim_Rapport_Technique.pdf)
-- [Guide de démonstration et dossier de rendu](docs/M6_SUBMISSION.md)
+EvidenceGraph · CrossCheck · Hierarchical Evidence Matching (ambiguïté d'orientation ≠ contradiction) ·
+FraudDNA (indice heuristique explicable, pas une probabilité) · BlindJudge (décision sur snapshot figé) ·
+TrustGate L1/L2/L3 · Resolution Advisor · What-If Lab (isolé, marqué HYPOTHETICAL) · Decision Replay ·
+statuts d'exécution explicites.
 
-Le dépôt conserve le sujet, la grille d’évaluation et les contrats d’échange du kit de départ.
+| Marqueur | Signification |
+|---|---|
+| DETERMINISTIC | aucun modèle ni réseau ; images non observées |
+| SIMULATED | observations visuelles scriptées, toujours marquées |
+| LIVE / LIVE-PARTIAL | inférence Gemini réelle, complète / partielle |
+| LIVE-DEGRADED | inférence nécessaire mais échouée (jamais remplacée par de la simulation) |
+| LIVE-NO-CALL | mode réel demandé, aucune pièce ne nécessitait le modèle |
+
+## Résultats (données synthétiques, jeux rapportés séparément)
+
+| Benchmark | Résultat |
+|---|---|
+| Cas officiels, déterministe / simulation | 4/4 et 4/4 conformes ; 5/5 publiés et validés L3 |
+| Généralisation, 44 scénarios rédigés par l'équipe | 42/44 conformes ; routage 43/44 ; fraude P 6/6, R 6/7, F1 0,923 (4 abstentions, jamais comptées comme vrais négatifs) |
+| Porte de publication, 16 cas | 16/16 ; 80/80 champs |
+| TrustGate L3 (mutations) | 163/163 et 38/38 décisions fausses rejetées (L1/L2 seuls : 41 et 30) |
+| Contrôles visuels | 15/16 |
+| Essai Gemini réel (1 exécution) | 3/4 ; 1 appel sur 6 réussi (5 × HTTP 503) ; SYN-001 envoyé en revue humaine suite à une erreur d'orientation du modèle |
+| Sécurité | 38/38 menaces couvertes par des tests qui passent |
+
+Ces chiffres ne mesurent pas une précision réelle : cas officiels connus pendant le développement,
+scénarios écrits avec la connaissance des règles, aucune photographie réelle. Voir
+[docs/M5_EVALUATION.md](docs/M5_EVALUATION.md) et [docs/M5_LIVE_BENCHMARK.md](docs/M5_LIVE_BENCHMARK.md).
+
+Exemple de sortie officielle : [results/example-decision.json](results/example-decision.json) ·
+schéma : [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json).
+
+## Reproduire l'évaluation (hors ligne)
+
+```powershell
+uv run pytest -p no:cacheprovider -m acceptance
+uv run python scripts/m5_evaluate.py --out results/m5/new-release-evaluation.json
+uv run python scripts/m5_benchmark.py --out-dir results/m5/new-benchmark
+uv run python scripts/m4_e2e.py --from-handoffs results/m5/live-baseline/run-01/live --out results/m5/new-live-replay
+uv run python scripts/m5_fresh_checkout.py --ref HEAD --out results/m5/new-clean-checkout.json
+```
+
+Les commandes écrivent dans de nouveaux chemins et ne réécrivent jamais les résultats historiques. Le mode
+Gemini réel est optionnel (`.env` local, jamais versionné) : voir [docs/QUICKSTART.md](docs/QUICKSTART.md).
+
+## Structure du code
+
+```text
+app/                 espace de travail Streamlit
+src/vericlaim/       ingestion, agents, evidence, retrieval, consistency, fraud, decision, trust, pipeline, api
+evaluation/          évaluations M3, M4 et M5 (seul endroit qui lit les labels, avec les tests)
+scripts/             CLI de bout en bout et d'évaluation
+results/             artefacts mesurés (example-decision, m3, m4, m5)
+docs/                rapport, protocoles, sécurité, dossier de rendu
+tests/               770 tests (pytest)
+```
+
+## Limites
+
+Données synthétiques ; peu de cas positifs de fraude ; FraudDNA non calibré et seuil sensible ; vision
+réelle mesurée sur un seul dessin (orientation erronée) ; disponibilité du fournisseur (5 × 503) ; prototype
+local sans authentification ni persistance.
+
+---
+
+# Kit officiel du hackathon
+
+Le contenu ci-dessous est celui du kit de départ fourni par les organisateurs.
 
 ## Demarrage rapide
 

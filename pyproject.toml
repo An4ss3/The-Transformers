@@ -72,3 +72,5 @@ select = ["E", "W", "F", "I", "B", "UP", "N", "SIM", "RUF", "PT", "S", "C4"]
 # Requirement and threat tables: one row per line is easier to review than wrapped rows.
 "evaluation/m5/security.py" = ["E501"]
 "evaluation/m5/compliance.py" = ["E501"]
+# Report generator: French prose, HTML/SVG templates and DevTools JS snippets kept one per line.
+"docs/report/*.py" = ["E501", "RUF001", "UP031", "N806", "S101", "S603", "S607", "S310"]

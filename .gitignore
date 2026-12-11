@@ -70,3 +70,5 @@ models/
 # Downloaded VehiDE files (keep the official README tracked)
 data/vehide/*
 !data/vehide/README.md
+# Organizer-facing team details for the report (never committed)
+*.local.json
