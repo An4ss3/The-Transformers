@@ -49,6 +49,7 @@ from vericlaim.pipeline.models import (
     ExecutionInfo,
     ImagePreview,
     LivePlan,
+    LiveStatus,
     ModalityStatus,
     RunMode,
     RunStatus,
@@ -246,11 +247,16 @@ class Coordinator:
         mode: RunMode,
         confirm_live_synthetic: bool = False,
         max_attempts: int | None = None,
+        policies: PolicyRegister | None = None,
     ) -> AnalysisRun:
-        """Analyze a claim from any claim file (used for safe uploads)."""
+        """Analyze a claim from any claim file (uploads, evaluation datasets).
+
+        ``policies`` defaults to the official synthetic register.
+        """
         t0 = time.perf_counter()
-        source = ClaimSource(claim_file, roots, display_root, self.policies)
-        result = normalize_claim_file(claim_file, policies=self.policies, display_root=display_root)
+        register = policies or self.policies
+        source = ClaimSource(claim_file, roots, display_root, register)
+        result = normalize_claim_file(claim_file, policies=register, display_root=display_root)
         label = claim_file.name
         if not result.contexts:
             errors = [e for _, failure in result.failures for e in failure.errors] or [
@@ -331,7 +337,7 @@ class Coordinator:
         info = _with_usage(info, handoff, provider, attempts_before, refused_before)
         provider_status = "unavailable" if unavailable else "ok"
         provider_detail = unavailable or (info.provider or "no AI provider (deterministic)")
-        if handoff.live_no_call_needed:
+        if info.live_status == "not_required":
             provider_status = "skipped"
             provider_detail = "no provider inference needed"
         stages.append(
@@ -680,13 +686,42 @@ def _with_usage(
         )
         calls_ok = all(c.outcome == "success" for c in handoff.provider_calls)
         update["live_complete"] = handoff.live_inference and vision_ok and calls_ok
-    if handoff.live_no_call_needed:
+        update["live_status"] = _live_status(handoff, has_images, vision_ok, calls_ok)
+    if update.get("live_status") == "not_required":
         update["live_unavailable_reason"] = None
     elif handoff.mode is ExtractionMode.LIVE and not handoff.live_inference:
         update["live_unavailable_reason"] = info.live_unavailable_reason or (
             "no successful live provider call (see provider errors)"
         )
     return info.model_copy(update=update)
+
+
+def _live_status(
+    handoff: ExtractionHandoff, has_images: bool, vision_ok: bool, calls_ok: bool
+) -> LiveStatus:
+    """Actual live execution, independent of the requested mode (see ``ExecutionInfo``).
+
+    A handoff written by the current extraction agents carries ``live_no_call_needed``: the
+    agents report whether any modality needed a model (an image, a scanned page, or a text
+    document whose key fields deterministic parsing could not settle). That flag decides
+    directly, so a document that needed the model is never "not required" merely because
+    no provider was configured. Older handoffs without the field fall back to a
+    conservative derivation: no image, no provider call and no agent error.
+    """
+    if "live_no_call_needed" in handoff.model_fields_set:
+        required = not handoff.live_no_call_needed
+    else:
+        required = (
+            has_images
+            or bool(handoff.provider_calls)
+            or any(a.errors for a in handoff.agents)
+            or bool(handoff.store.agent_failures)
+        )
+    if not required:
+        return "not_required"
+    if handoff.live_inference:
+        return "live_complete" if vision_ok and calls_ok else "live_partial"
+    return "live_failed"
 
 
 __all__ = ["ClaimSource", "Coordinator", "entry", "lf_sha256", "modalities"]

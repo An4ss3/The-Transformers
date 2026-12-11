@@ -250,6 +250,18 @@ def decide_from_analysis(
             "The deductible is unknown or contradictory; the eligible amount cannot be computed.",
             b.ids(F.REPAIR_AMOUNT, F.POLICY_DEDUCTIBLE) + b.clause("C-05"),
         )
+    elif fraud.status is not AssessmentStatus.EVALUATED:
+        # A payment needs a complete fraud assessment: an unverifiable claim is never
+        # covered automatically or otherwise (unknown risk is not low risk).
+        coverage = CoverageDecision.UNDETERMINED
+        b.add(
+            "C-01",
+            "Consistency of the reported damage with the declared event cannot be verified ("
+            + "; ".join(fraud.missing_inputs)
+            + "), so C-01 coverage cannot be confirmed.",
+            b.ids(F.INCIDENT_TYPE, F.POLICY_COVERAGES, F.REPAIR_AMOUNT, F.INCIDENT_DATE)
+            + b.clause("C-01"),
+        )
     else:
         coverage = CoverageDecision.COVERED
         doc_fact = next(
@@ -292,6 +304,17 @@ def decide_from_analysis(
         )
 
     route = _route(analysis, config, coverage=coverage, blocked=blocked)
+    if route is Route.FRAUD_REVIEW and not any(item.rule_id == "C-04" for item in b.items):
+        # A fraud review always rests on C-04, even when coverage is refused for another
+        # (contractual) reason.
+        b.add(
+            "C-04",
+            "Material contradictions ("
+            + ", ".join(s.rule_id for s in fraud.signals)
+            + ") reach the high-concern threshold; C-04 requires a fraud review. These are "
+            "risk indicators, not proof.",
+            [e for s in fraud.signals for e in s.evidence_ids] + b.clause("C-04"),
+        )
     concern = breakdown_from_assessment(fraud, config)
     _fraud_reason(b, facts, analysis, concern)
     citations = tuple(dict.fromkeys(e for item in b.items for e in item.evidence_ids))

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import io
 from typing import Any
 
@@ -99,16 +100,15 @@ def render_explorer(run: AnalysisRun) -> None:
 
 def _detail(row: dict[str, Any]) -> None:
     st.markdown(
-        f"**{row['evidence_id']}** ({row['source_type']}, {style.markdown_text(_provenance(row))})"
+        f"**{style.md(row['evidence_id'])}** ({row['source_type']}, {style.md(_provenance(row))})"
     )
     st.text(row["claim"])
     cols = st.columns(3)
-    cols[0].markdown(f"**Value**: {style.markdown_text(style.text(row['value']))}")
+    cols[0].markdown(f"**Value**: {style.md(row['value'])}")
     cols[1].markdown(
-        f"**Confidence**: {row['confidence']:.2f} "
-        f"({style.markdown_text(style.text(row['confidence_basis']))})"
+        f"**Confidence**: {row['confidence']:.2f} ({style.md(row['confidence_basis'])})"
     )
-    cols[2].markdown(f"**Source**: {style.markdown_text(row['source_ref'] or 'n/a')}")
+    cols[2].markdown(f"**Source**: {style.md(row['source_ref'] or 'n/a')}")
     if row["findings"]:
         st.markdown(
             "**Findings citing it**: "
@@ -140,7 +140,7 @@ def _grounding(run: AnalysisRun, rows: list[dict[str, Any]]) -> None:
             if r["attachment_id"] == preview.attachment_id and r["field"] == "damage_observation"
         ]
         st.markdown(
-            f"**{preview.attachment_id}** - {style.markdown_text(preview.file_name)} "
+            f"**{style.md(preview.attachment_id)}** - {style.md(preview.file_name)} "
             f"({preview.width}x{preview.height})"
         )
         cols = st.columns(2)
@@ -164,8 +164,8 @@ def _grounding(run: AnalysisRun, rows: list[dict[str, Any]]) -> None:
                 else "no box returned"
             )
             st.caption(
-                f"`{r['evidence_id']}`: {r['observation_status']} - {where} "
-                f"({style.markdown_text(_provenance(r))})"
+                style.md(f"{r['evidence_id']}: {r['observation_status']} - {where}")
+                + f" ({style.md(_provenance(r))})"
             )
 
 
@@ -191,7 +191,8 @@ def _overlay(preview: ImagePreview, obs: list[dict[str, Any]]) -> go.Figure:
         fig.add_annotation(
             x=box["x_min"] * w,
             y=box["y_min"] * h,
-            text=f"{r['value']} ({style.markdown_text(_provenance(r))})",
+            # Plotly annotations accept a small HTML subset, not Markdown: escape HTML.
+            text=html.escape(f"{r['value']} ({_provenance(r)})"),
             showarrow=False,
             yshift=10,
             font={"color": color},

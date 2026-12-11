@@ -28,7 +28,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from typing import Literal
 
 from vericlaim.agents.vocabulary import slug
-from vericlaim.consistency.crosscheck import CrossCheckResult
+from vericlaim.consistency.crosscheck import REQUIRED_COVERAGE, CrossCheckResult
 from vericlaim.consistency.models import RuleFinding
 from vericlaim.core.base import ContractModel, NonEmptyStr
 from vericlaim.core.enums import AssessmentStatus, FraudCategory, FraudRisk, Severity
@@ -166,8 +166,15 @@ def assess_fraud(
 
     itype = facts.incident_type
     incident = itype.value if itype is not None and itype.usable else None
+    required = REQUIRED_COVERAGE.get(incident) if incident is not None else None
+    coverages = facts.coverages
+    # A payment could be due only for a payable type the policy covers (or when the type or
+    # the coverages are unknown); otherwise repair evidence cannot change the outcome.
+    payable = incident is None or (
+        incident in config.payable_incident_types and (coverages is None or required in coverages)
+    )
     missing: list[str] = []
-    if incident is None or incident in config.payable_incident_types:
+    if payable:
         for rule_id in REQUIRED_FOR_PAYABLE:
             f = crosscheck.get(rule_id)
             if f is None or not f.evaluated:

@@ -1,0 +1,859 @@
+{
+  "handoff_version": "m2.handoff.v1",
+  "vocabulary_version": "m2.v1",
+  "mode": "live",
+  "simulated": false,
+  "live_inference": false,
+  "notice": null,
+  "claim_id": "CLM-DEMO-001",
+  "source_file": "data/sample-claim/claim.json",
+  "record_pointer": "",
+  "claim": {
+    "claim_id": "CLM-DEMO-001",
+    "domain": "auto",
+    "input_format": "sample_claim",
+    "policy": {
+      "policy_id": "POL-SYN-001",
+      "coverage_label": "dommages collision",
+      "deductible_eur": 300.0
+    },
+    "incident": {
+      "date": "2026-11-17",
+      "incident_type": null,
+      "description": "Choc lateral gauche lors d'une manoeuvre de stationnement.",
+      "location": "Parking public - zone A"
+    },
+    "financials": {
+      "declared_amount": 1850.0,
+      "currency": "EUR"
+    },
+    "attachments": [
+      {
+        "attachment_id": "att-1",
+        "attachment_type": "image",
+        "type_origin": "declared",
+        "source_ref": "damage-left-side.svg",
+        "media_type": "image/svg+xml"
+      },
+      {
+        "attachment_id": "att-2",
+        "attachment_type": "image",
+        "type_origin": "declared",
+        "source_ref": "damage-front-bumper.svg",
+        "media_type": "image/svg+xml"
+      },
+      {
+        "attachment_id": "att-3",
+        "attachment_type": "image",
+        "type_origin": "declared",
+        "source_ref": "damage-rear-view.svg",
+        "media_type": "image/svg+xml"
+      },
+      {
+        "attachment_id": "att-4",
+        "attachment_type": "pdf",
+        "type_origin": "declared",
+        "source_ref": "repair-estimate.txt",
+        "media_type": "text/plain"
+      }
+    ],
+    "declared_at": "2026-11-18T09:30:00Z",
+    "reported_by": null
+  },
+  "policy_record": null,
+  "policy_resolution": "unresolved",
+  "defaults_applied": [],
+  "unmapped_fields": [],
+  "rejected_attachments": [],
+  "gaps": [
+    {
+      "gap_id": "gap-incident-incident-type-not-provided",
+      "kind": "not_provided",
+      "field": "incident.incident_type",
+      "description": "incident type not provided",
+      "attachment_id": null,
+      "expected_source_type": null,
+      "source_location": null,
+      "raw_value": null
+    },
+    {
+      "gap_id": "gap-policy-record-unresolved-reference",
+      "kind": "unresolved_reference",
+      "field": "policy.record",
+      "description": "policy POL-SYN-001 not found in data/synthetic-dataset/policies.json",
+      "attachment_id": null,
+      "expected_source_type": null,
+      "source_location": "/policy/policy_id",
+      "raw_value": "POL-SYN-001"
+    },
+    {
+      "gap_id": "gap-visual-observation-not-observed-att-1",
+      "kind": "not_observed",
+      "field": "visual_observation",
+      "description": "no visual observation for att-1: provider_unavailable",
+      "attachment_id": "att-1",
+      "expected_source_type": "image",
+      "source_location": null,
+      "raw_value": null
+    },
+    {
+      "gap_id": "gap-visual-observation-not-observed-att-2",
+      "kind": "not_observed",
+      "field": "visual_observation",
+      "description": "no visual observation for att-2: provider_unavailable",
+      "attachment_id": "att-2",
+      "expected_source_type": "image",
+      "source_location": null,
+      "raw_value": null
+    },
+    {
+      "gap_id": "gap-visual-observation-not-observed-att-3",
+      "kind": "not_observed",
+      "field": "visual_observation",
+      "description": "no visual observation for att-3: provider_unavailable",
+      "attachment_id": "att-3",
+      "expected_source_type": "image",
+      "source_location": null,
+      "raw_value": null
+    }
+  ],
+  "agents": [
+    {
+      "agent_name": "form-agent",
+      "status": "success",
+      "evidence_ids": [
+        "ev-form-claim-id",
+        "ev-form-incident-date",
+        "ev-form-incident-description",
+        "ev-form-declared-damage-zones",
+        "ev-form-incident-location",
+        "ev-form-declared-amount",
+        "ev-form-declared-at",
+        "ev-form-policy-id",
+        "ev-form-embedded-policy-coverages",
+        "ev-form-embedded-policy-deductible"
+      ],
+      "errors": [],
+      "metadata": {
+        "started_at": "2026-12-10T17:54:16.674835Z",
+        "finished_at": "2026-12-10T17:54:16.679836Z",
+        "latency_ms": 5.001,
+        "provider": null,
+        "model": null,
+        "simulated": false,
+        "attempts": 1
+      },
+      "skip_reason": null
+    },
+    {
+      "agent_name": "document-agent",
+      "status": "success",
+      "evidence_ids": [
+        "ev-pdf-att-4-document-type",
+        "ev-pdf-att-4-estimate-reference",
+        "ev-pdf-att-4-repair-parts",
+        "ev-pdf-att-4-repair-amount",
+        "ev-pdf-att-4-estimate-date"
+      ],
+      "errors": [],
+      "metadata": {
+        "started_at": "2026-12-10T17:54:16.680841Z",
+        "finished_at": "2026-12-10T17:54:16.684835Z",
+        "latency_ms": 3.994,
+        "provider": null,
+        "model": null,
+        "simulated": false,
+        "attempts": 1
+      },
+      "skip_reason": null
+    },
+    {
+      "agent_name": "vision-agent",
+      "status": "failed",
+      "evidence_ids": [],
+      "errors": [
+        {
+          "code": "provider_unavailable",
+          "message": "HTTP 503 UNAVAILABLE: service unavailable",
+          "component": "provider-gemini",
+          "recoverable": true,
+          "evidence_ids": [],
+          "attachment_id": "att-1"
+        },
+        {
+          "code": "provider_unavailable",
+          "message": "HTTP 503 UNAVAILABLE: service unavailable",
+          "component": "provider-gemini",
+          "recoverable": true,
+          "evidence_ids": [],
+          "attachment_id": "att-2"
+        },
+        {
+          "code": "provider_unavailable",
+          "message": "HTTP 503 UNAVAILABLE: service unavailable",
+          "component": "provider-gemini",
+          "recoverable": true,
+          "evidence_ids": [],
+          "attachment_id": "att-3"
+        }
+      ],
+      "metadata": {
+        "started_at": "2026-12-10T17:54:16.684835Z",
+        "finished_at": "2026-12-10T17:54:29.489597Z",
+        "latency_ms": 12804.762,
+        "provider": "gemini",
+        "model": "gemini-4-hydrogen",
+        "simulated": false,
+        "attempts": 3
+      },
+      "skip_reason": null
+    }
+  ],
+  "store": {
+    "claim_id": "CLM-DEMO-001",
+    "domain": "auto",
+    "analysis_status": "in_progress",
+    "evidences": [
+      {
+        "evidence_id": "ev-form-claim-id",
+        "source_type": "form",
+        "claim": "The claim form identifies the claim as CLM-DEMO-001.",
+        "confidence": 1.0,
+        "source_ref": "data/sample-claim/claim.json#/claim_id",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "claim_id",
+          "value": "CLM-DEMO-001",
+          "value_type": "identifier",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "claim_id",
+            "extracted_value": "CLM-DEMO-001",
+            "source_location": "/claim_id",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-incident-date",
+        "source_type": "form",
+        "claim": "The claim form states the incident date 2026-11-17.",
+        "confidence": 1.0,
+        "source_ref": "data/sample-claim/claim.json#/incident/date",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "incident_date",
+          "value": "2026-11-17",
+          "value_type": "date",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "incident.date",
+            "extracted_value": "2026-11-17",
+            "source_location": "/incident/date",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-incident-description",
+        "source_type": "form",
+        "claim": "The claim form describes the incident as: \"Choc lateral gauche lors d'une manoeuvre de stationnement.\"",
+        "confidence": 1.0,
+        "source_ref": "data/sample-claim/claim.json#/incident/description",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "incident_description",
+          "value": "Choc lateral gauche lors d'une manoeuvre de stationnement.",
+          "value_type": "text",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "incident.description",
+            "extracted_value": "Choc lateral gauche lors d'une manoeuvre de stationnement.",
+            "source_location": "/incident/description",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-declared-damage-zones",
+        "source_type": "form",
+        "claim": "The incident description explicitly mentions damage zone(s): left_side.",
+        "confidence": 0.8,
+        "source_ref": "data/sample-claim/claim.json#/incident/description",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "declared_damage_zones",
+          "value": [
+            "left_side"
+          ],
+          "value_type": "list",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_keyword",
+          "source_category": "claim_form",
+          "matched_text": [
+            "lateral gauche"
+          ],
+          "provenance": {
+            "extraction_method": "deterministic_parser",
+            "source_format": "claim_json",
+            "field_name": "incident.description",
+            "extracted_value": "Choc lateral gauche lors d'une manoeuvre de stationnement.",
+            "source_location": "/incident/description",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-incident-location",
+        "source_type": "form",
+        "claim": "The claim form states the incident location \"Parking public - zone A\".",
+        "confidence": 1.0,
+        "source_ref": "data/sample-claim/claim.json#/incident/location",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "incident_location",
+          "value": "Parking public - zone A",
+          "value_type": "text",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "incident.location",
+            "extracted_value": "Parking public - zone A",
+            "source_location": "/incident/location",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-declared-amount",
+        "source_type": "form",
+        "claim": "The claim form declares an estimated amount of 1850 EUR.",
+        "confidence": 1.0,
+        "source_ref": "data/sample-claim/claim.json#/incident/estimated_amount_eur",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "declared_amount",
+          "value": 1850.0,
+          "value_type": "money",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form",
+          "currency": "EUR",
+          "currency_basis": "source field name suffix _eur",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "financials.declared_amount",
+            "extracted_value": 1850,
+            "source_location": "/incident/estimated_amount_eur",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-declared-at",
+        "source_type": "form",
+        "claim": "The claim was declared at 2026-11-18T09:30:00Z (UTC).",
+        "confidence": 1.0,
+        "source_ref": "data/sample-claim/claim.json#/declared_at",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "declared_at",
+          "value": "2026-11-18T09:30:00Z",
+          "value_type": "datetime",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "declared_at",
+            "extracted_value": "2026-11-18T09:30:00Z",
+            "source_location": "/declared_at",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-policy-id",
+        "source_type": "form",
+        "claim": "The claim references policy POL-SYN-001.",
+        "confidence": 1.0,
+        "source_ref": "data/sample-claim/claim.json#/policy/policy_id",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "policy_id",
+          "value": "POL-SYN-001",
+          "value_type": "identifier",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form",
+          "policy_resolution": "unresolved",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "policy.policy_id",
+            "extracted_value": "POL-SYN-001",
+            "source_location": "/policy/policy_id",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-embedded-policy-coverages",
+        "source_type": "form",
+        "claim": "The claim form states the coverage \"dommages collision\".",
+        "confidence": 1.0,
+        "source_ref": "data/sample-claim/claim.json#/policy/coverage",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "policy_coverages",
+          "value": [
+            "collision_damage"
+          ],
+          "value_type": "list",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form_embedded_policy",
+          "raw_values": [
+            "dommages collision"
+          ],
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "policy.coverage_label",
+            "extracted_value": "dommages collision",
+            "source_location": "/policy/coverage",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-form-embedded-policy-deductible",
+        "source_type": "form",
+        "claim": "The claim form states a deductible of 300 EUR.",
+        "confidence": 1.0,
+        "source_ref": "data/sample-claim/claim.json#/policy/deductible_eur",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "policy_deductible",
+          "value": 300.0,
+          "value_type": "money",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:form_field",
+          "source_category": "claim_form_embedded_policy",
+          "currency": "EUR",
+          "provenance": {
+            "extraction_method": "form_field",
+            "source_format": "claim_json",
+            "field_name": "policy.deductible_eur",
+            "extracted_value": 300,
+            "source_location": "/policy/deductible_eur",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-att-4-document-type",
+        "source_type": "pdf",
+        "claim": "The document data/sample-claim/repair-estimate.txt is a repair estimate.",
+        "confidence": 0.95,
+        "source_ref": "data/sample-claim/repair-estimate.txt#line=1",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "document_type",
+          "value": "repair_estimate",
+          "value_type": "enum",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:labeled_line",
+          "attachment_id": "att-4",
+          "source_category": "document",
+          "media_type": "text/plain",
+          "document_kind": "text",
+          "raw_text": "DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION",
+          "parsing_rule": "heading_keyword",
+          "provenance": {
+            "extraction_method": "deterministic_parser",
+            "source_format": "text/plain",
+            "field_name": "(heading)",
+            "extracted_value": "DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION",
+            "source_location": "line=1",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-att-4-estimate-reference",
+        "source_type": "pdf",
+        "claim": "The document data/sample-claim/repair-estimate.txt has reference DEV-001.",
+        "confidence": 0.95,
+        "source_ref": "data/sample-claim/repair-estimate.txt#line=2",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "estimate_reference",
+          "value": "DEV-001",
+          "value_type": "identifier",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:labeled_line",
+          "attachment_id": "att-4",
+          "source_category": "document",
+          "media_type": "text/plain",
+          "document_kind": "text",
+          "raw_text": "Reference: DEV-001",
+          "parsing_rule": "labeled_line",
+          "provenance": {
+            "extraction_method": "deterministic_parser",
+            "source_format": "text/plain",
+            "field_name": "Reference",
+            "extracted_value": "DEV-001",
+            "source_location": "line=2",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-att-4-repair-parts",
+        "source_type": "pdf",
+        "claim": "The document data/sample-claim/repair-estimate.txt lists repair parts: aile avant gauche, portiere avant gauche.",
+        "confidence": 0.85,
+        "source_ref": "data/sample-claim/repair-estimate.txt#line=4",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "repair_parts",
+          "value": [
+            "left_front_door",
+            "left_front_fender"
+          ],
+          "value_type": "list",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:labeled_line_item",
+          "attachment_id": "att-4",
+          "source_category": "document",
+          "media_type": "text/plain",
+          "document_kind": "text",
+          "raw_text": "Zone: aile avant gauche et portiere avant gauche",
+          "parsing_rule": "labeled_line_item",
+          "raw_values": [
+            "aile avant gauche",
+            "portiere avant gauche"
+          ],
+          "items": [
+            {
+              "canonical": "left_front_fender",
+              "raw": "aile avant gauche",
+              "location": "line=4"
+            },
+            {
+              "canonical": "left_front_door",
+              "raw": "portiere avant gauche",
+              "location": "line=4"
+            }
+          ],
+          "unmapped_raw_values": [],
+          "locations": [
+            "line=4"
+          ],
+          "provenance": {
+            "extraction_method": "deterministic_parser",
+            "source_format": "text/plain",
+            "field_name": "Zone",
+            "extracted_value": "aile avant gauche",
+            "source_location": "line=4",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-att-4-repair-amount",
+        "source_type": "pdf",
+        "claim": "The document data/sample-claim/repair-estimate.txt states a total repair amount of 1850 EUR TTC.",
+        "confidence": 0.95,
+        "source_ref": "data/sample-claim/repair-estimate.txt#line=5",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "repair_amount",
+          "value": 1850.0,
+          "value_type": "money",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:labeled_line",
+          "attachment_id": "att-4",
+          "source_category": "document",
+          "media_type": "text/plain",
+          "document_kind": "text",
+          "raw_text": "Montant total TTC: 1850 EUR",
+          "parsing_rule": "labeled_line",
+          "currency": "EUR",
+          "amount_basis": "TTC",
+          "provenance": {
+            "extraction_method": "deterministic_parser",
+            "source_format": "text/plain",
+            "field_name": "Montant total TTC",
+            "extracted_value": "1850 EUR",
+            "source_location": "line=5",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-att-4-estimate-date",
+        "source_type": "pdf",
+        "claim": "The document data/sample-claim/repair-estimate.txt is dated 2026-11-18.",
+        "confidence": 0.95,
+        "source_ref": "data/sample-claim/repair-estimate.txt#line=6",
+        "attributes": {
+          "vocabulary_version": "m2.v1",
+          "field": "estimate_date",
+          "value": "2026-11-18",
+          "value_type": "date",
+          "value_status": "stated",
+          "quality": "sufficient",
+          "quality_reasons": [],
+          "confidence_basis": "fixed_rule:labeled_line",
+          "attachment_id": "att-4",
+          "source_category": "document",
+          "media_type": "text/plain",
+          "document_kind": "text",
+          "raw_text": "Date du devis: 2026-11-18",
+          "parsing_rule": "labeled_line:iso_8601",
+          "provenance": {
+            "extraction_method": "deterministic_parser",
+            "source_format": "text/plain",
+            "field_name": "Date du devis",
+            "extracted_value": "2026-11-18",
+            "source_location": "line=6",
+            "simulated": false,
+            "derived_from": []
+          }
+        }
+      }
+    ],
+    "graph": {
+      "relations": []
+    },
+    "fraud": {
+      "status": "not_assessed",
+      "score": null,
+      "risk": "unknown",
+      "signals": [],
+      "missing_inputs": [],
+      "scoring_version": null
+    },
+    "consistency_status": null,
+    "consistency_issues": [],
+    "missing_evidence": [
+      {
+        "requirement_id": "gap-incident-incident-type-not-provided",
+        "description": "[not_provided] incident type not provided",
+        "expected_source_type": null,
+        "rule_id": null
+      },
+      {
+        "requirement_id": "gap-policy-record-unresolved-reference",
+        "description": "[unresolved_reference] policy POL-SYN-001 not found in data/synthetic-dataset/policies.json",
+        "expected_source_type": null,
+        "rule_id": null
+      },
+      {
+        "requirement_id": "gap-visual-observation-not-observed-att-1",
+        "description": "[not_observed] no visual observation for att-1: provider_unavailable",
+        "expected_source_type": "image",
+        "rule_id": null
+      },
+      {
+        "requirement_id": "gap-visual-observation-not-observed-att-2",
+        "description": "[not_observed] no visual observation for att-2: provider_unavailable",
+        "expected_source_type": "image",
+        "rule_id": null
+      },
+      {
+        "requirement_id": "gap-visual-observation-not-observed-att-3",
+        "description": "[not_observed] no visual observation for att-3: provider_unavailable",
+        "expected_source_type": "image",
+        "rule_id": null
+      }
+    ],
+    "agent_failures": [
+      {
+        "code": "provider_unavailable",
+        "message": "HTTP 503 UNAVAILABLE: service unavailable",
+        "component": "provider-gemini",
+        "recoverable": true,
+        "evidence_ids": [],
+        "attachment_id": "att-1"
+      },
+      {
+        "code": "provider_unavailable",
+        "message": "HTTP 503 UNAVAILABLE: service unavailable",
+        "component": "provider-gemini",
+        "recoverable": true,
+        "evidence_ids": [],
+        "attachment_id": "att-2"
+      },
+      {
+        "code": "provider_unavailable",
+        "message": "HTTP 503 UNAVAILABLE: service unavailable",
+        "component": "provider-gemini",
+        "recoverable": true,
+        "evidence_ids": [],
+        "attachment_id": "att-3"
+      }
+    ],
+    "executions": [
+      {
+        "agent_name": "form-agent",
+        "status": "success",
+        "metadata": {
+          "started_at": "2026-12-10T17:54:16.674835Z",
+          "finished_at": "2026-12-10T17:54:16.679836Z",
+          "latency_ms": 5.001,
+          "provider": null,
+          "model": null,
+          "simulated": false,
+          "attempts": 1
+        }
+      },
+      {
+        "agent_name": "document-agent",
+        "status": "success",
+        "metadata": {
+          "started_at": "2026-12-10T17:54:16.680841Z",
+          "finished_at": "2026-12-10T17:54:16.684835Z",
+          "latency_ms": 3.994,
+          "provider": null,
+          "model": null,
+          "simulated": false,
+          "attempts": 1
+        }
+      },
+      {
+        "agent_name": "vision-agent",
+        "status": "failed",
+        "metadata": {
+          "started_at": "2026-12-10T17:54:16.684835Z",
+          "finished_at": "2026-12-10T17:54:29.489597Z",
+          "latency_ms": 12804.762,
+          "provider": "gemini",
+          "model": "gemini-4-hydrogen",
+          "simulated": false,
+          "attempts": 3
+        }
+      }
+    ]
+  },
+  "validation": {
+    "subject": "internal_evidence_store",
+    "levels_checked": [
+      "L1_structural",
+      "L2_referential"
+    ],
+    "issues": []
+  },
+  "evidence_issues": [],
+  "provider_calls": [
+    {
+      "request_id": "req-clm-demo-001-att-1-vision",
+      "task": "damage_observation",
+      "provider": "gemini",
+      "model": "gemini-4-hydrogen",
+      "simulated": false,
+      "outcome": "provider_unavailable",
+      "attempts": 1,
+      "latency_ms": 6627.227,
+      "http_status": 503,
+      "prompt_tokens": null,
+      "output_tokens": null,
+      "thoughts_tokens": null,
+      "total_tokens": null
+    },
+    {
+      "request_id": "req-clm-demo-001-att-2-vision",
+      "task": "damage_observation",
+      "provider": "gemini",
+      "model": "gemini-4-hydrogen",
+      "simulated": false,
+      "outcome": "provider_unavailable",
+      "attempts": 1,
+      "latency_ms": 2477.308,
+      "http_status": 503,
+      "prompt_tokens": null,
+      "output_tokens": null,
+      "thoughts_tokens": null,
+      "total_tokens": null
+    },
+    {
+      "request_id": "req-clm-demo-001-att-3-vision",
+      "task": "damage_observation",
+      "provider": "gemini",
+      "model": "gemini-4-hydrogen",
+      "simulated": false,
+      "outcome": "provider_unavailable",
+      "attempts": 1,
+      "latency_ms": 3631.124,
+      "http_status": 503,
+      "prompt_tokens": null,
+      "output_tokens": null,
+      "thoughts_tokens": null,
+      "total_tokens": null
+    }
+  ],
+  "started_at": "2026-12-10T17:54:16.674835Z",
+  "finished_at": "2026-12-10T17:54:29.490601Z",
+  "latency_ms": 12815.766
+}

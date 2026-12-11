@@ -20,7 +20,7 @@ def _source_revision() -> dict[str, str | bool | None]:
     git = shutil.which("git")
     if git is None:
         return {"commit": None, "worktree_clean": None}
-    rev = subprocess.run(  # noqa: S603
+    rev = subprocess.run(
         [git, "rev-parse", "--verify", "HEAD"],
         cwd=REPO,
         capture_output=True,
@@ -29,7 +29,7 @@ def _source_revision() -> dict[str, str | bool | None]:
     )
     if rev.returncode:
         return {"commit": None, "worktree_clean": None}
-    status = subprocess.run(  # noqa: S603
+    status = subprocess.run(
         [git, "status", "--porcelain=v1"], cwd=REPO, capture_output=True, text=True, check=True
     )
     return {"commit": rev.stdout.strip(), "worktree_clean": not status.stdout}

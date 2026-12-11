@@ -67,7 +67,6 @@ def test_latency_reports_empty_input_and_nearest_rank_p95() -> None:
 @pytest.mark.acceptance
 def test_m5_replays_a_saved_live_handoff(tmp_path: Path, no_network: None) -> None:
     from tests.m4.conftest import FakeLiveProvider, configured_settings
-
     from vericlaim.pipeline.coordinator import Coordinator
     from vericlaim.pipeline.models import AnalysisRequest, RunMode
 
@@ -92,12 +91,21 @@ def test_m5_replays_a_saved_live_handoff(tmp_path: Path, no_network: None) -> No
     assert "errors" not in replay["rows"][0]
 
 
-def test_existing_report_is_preserved(tmp_path: Path) -> None:
+def test_existing_report_is_preserved(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import scripts.m5_evaluate as release
     from scripts.m5_evaluate import main
 
+    def must_not_run(**_kwargs: object) -> None:
+        raise AssertionError("the evaluation ran although --out already exists")
+
+    monkeypatch.setattr(release, "evaluate", must_not_run)
     report = tmp_path / "report.json"
     report.write_text("historical run", encoding="utf-8")
     with pytest.raises(SystemExit) as error:
         main(["--out", str(report)])
     assert error.value.code == 2
+    # The refusal is the overwrite guard, not an argparse rejection of an unknown option.
+    assert "--out already exists" in capsys.readouterr().err
     assert report.read_text(encoding="utf-8") == "historical run"

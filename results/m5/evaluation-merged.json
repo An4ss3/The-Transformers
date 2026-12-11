@@ -1,0 +1,4484 @@
+{
+  "format": "vericlaim.m5.evaluation.v1",
+  "scope": "Synthetic fixtures authored by the developers. Vision simulation uses fixtures.",
+  "offline_passed": true,
+  "release_checks": {
+    "official_modes": true,
+    "frozen_synthetic_cases": true,
+    "extraction": true,
+    "trustgate": true,
+    "latency_runs": true
+  },
+  "official": {
+    "deterministic": {
+      "format": "vericlaim.e2e.v1",
+      "notice": "End-to-end run of the official synthetic claims. Known development labels; not a measure of real-world accuracy.",
+      "mode": "deterministic",
+      "image_evidence_source": "deterministic raw extraction; no image observation",
+      "external_requests": 0,
+      "attempts_used": 0,
+      "total_tokens": 0,
+      "summary": {
+        "claims": 5,
+        "labelled": 4,
+        "correct": 4,
+        "mismatches": {},
+        "published": 5,
+        "l3_validated": 5,
+        "evidence_store_schema_valid": 5,
+        "total_ms_mean": 61.221,
+        "total_ms_max": 146.521
+      },
+      "rows": [
+        {
+          "claim_id": "CLM-DEMO-001",
+          "run_status": "decided",
+          "marker": "DETERMINISTIC",
+          "requested_mode": "deterministic",
+          "image_evidence_source": "deterministic raw extraction; no image observation",
+          "simulated": false,
+          "live_inference": false,
+          "live_complete": false,
+          "live_status": null,
+          "reevaluated_from_handoff": false,
+          "model": null,
+          "external_requests": 0,
+          "attempts_used": null,
+          "budget_scope": null,
+          "budget_attempts_used_total": null,
+          "refused_calls": null,
+          "provider_calls": [],
+          "total_tokens": 0,
+          "agents": {
+            "form-agent": "success",
+            "document-agent": "success",
+            "vision-agent": "failed"
+          },
+          "evidence_counts": {
+            "total": 20,
+            "case": 15,
+            "by_source": {
+              "form": 10,
+              "pdf": 5,
+              "image": 0,
+              "contract": 5
+            },
+            "simulated": 0
+          },
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "fraud_status": "evaluated",
+          "fraud_score": 0.0,
+          "fraud_concern": "low",
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-01",
+            "C-02"
+          ],
+          "validation_status": "l3_validated",
+          "levels_checked": [
+            "L1_structural",
+            "L2_referential",
+            "L3_semantic"
+          ],
+          "official_output_published": true,
+          "official_output_keys_ok": true,
+          "evidence_store_schema_valid": true,
+          "extraction_ms": 52.314,
+          "reasoning_ms": 4.679,
+          "total_ms": 146.521,
+          "citations_valid": true,
+          "error_codes": [
+            "provider_unavailable"
+          ],
+          "missing_information_count": 7
+        },
+        {
+          "claim_id": "CLM-SYN-001",
+          "run_status": "decided",
+          "marker": "DETERMINISTIC",
+          "requested_mode": "deterministic",
+          "image_evidence_source": "deterministic raw extraction; no image observation",
+          "simulated": false,
+          "live_inference": false,
+          "live_complete": false,
+          "live_status": null,
+          "reevaluated_from_handoff": false,
+          "model": null,
+          "external_requests": 0,
+          "attempts_used": null,
+          "budget_scope": null,
+          "budget_attempts_used_total": null,
+          "refused_calls": null,
+          "provider_calls": [],
+          "total_tokens": 0,
+          "agents": {
+            "form-agent": "success",
+            "document-agent": "success",
+            "vision-agent": "failed"
+          },
+          "evidence_counts": {
+            "total": 22,
+            "case": 17,
+            "by_source": {
+              "form": 12,
+              "pdf": 5,
+              "image": 0,
+              "contract": 5
+            },
+            "simulated": 0
+          },
+          "coverage": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_status": "evaluated",
+          "fraud_score": 0.0,
+          "fraud_concern": "low",
+          "eligible_amount_eur": 1550.0,
+          "cited_clauses": [
+            "C-01",
+            "C-05"
+          ],
+          "validation_status": "l3_validated",
+          "levels_checked": [
+            "L1_structural",
+            "L2_referential",
+            "L3_semantic"
+          ],
+          "official_output_published": true,
+          "official_output_keys_ok": true,
+          "evidence_store_schema_valid": true,
+          "extraction_ms": 15.902,
+          "reasoning_ms": 4.305,
+          "total_ms": 51.079,
+          "expected": {
+            "coverage": "covered",
+            "route": "automatic",
+            "fraud_risk": "low",
+            "required_citations": [
+              "C-01",
+              "C-05"
+            ],
+            "eligible_amount_eur": 1550.0
+          },
+          "checks": {
+            "coverage": true,
+            "route": true,
+            "fraud_risk": true,
+            "citations": true,
+            "l3_validated": true,
+            "published": true,
+            "eligible_amount": true
+          },
+          "mismatches": [],
+          "correct": true,
+          "citations_valid": true,
+          "error_codes": [
+            "provider_unavailable"
+          ],
+          "missing_information_count": 3
+        },
+        {
+          "claim_id": "CLM-SYN-002",
+          "run_status": "decided",
+          "marker": "DETERMINISTIC",
+          "requested_mode": "deterministic",
+          "image_evidence_source": "deterministic raw extraction; no image observation",
+          "simulated": false,
+          "live_inference": false,
+          "live_complete": false,
+          "live_status": null,
+          "reevaluated_from_handoff": false,
+          "model": null,
+          "external_requests": 0,
+          "attempts_used": null,
+          "budget_scope": null,
+          "budget_attempts_used_total": null,
+          "refused_calls": null,
+          "provider_calls": [],
+          "total_tokens": 0,
+          "agents": {
+            "form-agent": "success",
+            "document-agent": "skipped",
+            "vision-agent": "failed"
+          },
+          "evidence_counts": {
+            "total": 18,
+            "case": 13,
+            "by_source": {
+              "form": 13,
+              "pdf": 0,
+              "image": 0,
+              "contract": 5
+            },
+            "simulated": 0
+          },
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "fraud_status": "incomplete",
+          "fraud_score": null,
+          "fraud_concern": "unknown",
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-03"
+          ],
+          "validation_status": "l3_validated",
+          "levels_checked": [
+            "L1_structural",
+            "L2_referential",
+            "L3_semantic"
+          ],
+          "official_output_published": true,
+          "official_output_keys_ok": true,
+          "evidence_store_schema_valid": true,
+          "extraction_ms": 14.291,
+          "reasoning_ms": 3.884,
+          "total_ms": 49.395,
+          "expected": {
+            "coverage": "undetermined",
+            "route": "human_review",
+            "fraud_risk": "unknown",
+            "required_citations": [
+              "C-03"
+            ]
+          },
+          "checks": {
+            "coverage": true,
+            "route": true,
+            "fraud_risk": true,
+            "citations": true,
+            "l3_validated": true,
+            "published": true
+          },
+          "mismatches": [],
+          "correct": true,
+          "citations_valid": true,
+          "error_codes": [
+            "provider_unavailable"
+          ],
+          "missing_information_count": 7
+        },
+        {
+          "claim_id": "CLM-SYN-003",
+          "run_status": "decided",
+          "marker": "DETERMINISTIC",
+          "requested_mode": "deterministic",
+          "image_evidence_source": "deterministic raw extraction; no image observation",
+          "simulated": false,
+          "live_inference": false,
+          "live_complete": false,
+          "live_status": null,
+          "reevaluated_from_handoff": false,
+          "model": null,
+          "external_requests": 0,
+          "attempts_used": null,
+          "budget_scope": null,
+          "budget_attempts_used_total": null,
+          "refused_calls": null,
+          "provider_calls": [],
+          "total_tokens": 0,
+          "agents": {
+            "form-agent": "success",
+            "document-agent": "success",
+            "vision-agent": "failed"
+          },
+          "evidence_counts": {
+            "total": 23,
+            "case": 18,
+            "by_source": {
+              "form": 13,
+              "pdf": 5,
+              "image": 0,
+              "contract": 5
+            },
+            "simulated": 0
+          },
+          "coverage": "undetermined",
+          "route": "fraud_review",
+          "fraud_risk": "high",
+          "fraud_status": "evaluated",
+          "fraud_score": 0.65,
+          "fraud_concern": "high",
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-01",
+            "C-04"
+          ],
+          "validation_status": "l3_validated",
+          "levels_checked": [
+            "L1_structural",
+            "L2_referential",
+            "L3_semantic"
+          ],
+          "official_output_published": true,
+          "official_output_keys_ok": true,
+          "evidence_store_schema_valid": true,
+          "extraction_ms": 15.432,
+          "reasoning_ms": 5.023,
+          "total_ms": 50.695,
+          "expected": {
+            "coverage": "undetermined",
+            "route": "fraud_review",
+            "fraud_risk": "high",
+            "required_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "checks": {
+            "coverage": true,
+            "route": true,
+            "fraud_risk": true,
+            "citations": true,
+            "l3_validated": true,
+            "published": true
+          },
+          "mismatches": [],
+          "correct": true,
+          "citations_valid": true,
+          "error_codes": [
+            "provider_unavailable"
+          ],
+          "missing_information_count": 3
+        },
+        {
+          "claim_id": "CLM-SYN-004",
+          "run_status": "decided",
+          "marker": "DETERMINISTIC",
+          "requested_mode": "deterministic",
+          "image_evidence_source": "deterministic raw extraction; no image observation",
+          "simulated": false,
+          "live_inference": false,
+          "live_complete": false,
+          "live_status": null,
+          "reevaluated_from_handoff": false,
+          "model": null,
+          "external_requests": 0,
+          "attempts_used": null,
+          "budget_scope": null,
+          "budget_attempts_used_total": null,
+          "refused_calls": null,
+          "provider_calls": [],
+          "total_tokens": 0,
+          "agents": {
+            "form-agent": "success",
+            "document-agent": "success",
+            "vision-agent": "skipped"
+          },
+          "evidence_counts": {
+            "total": 22,
+            "case": 17,
+            "by_source": {
+              "form": 12,
+              "pdf": 5,
+              "image": 0,
+              "contract": 5
+            },
+            "simulated": 0
+          },
+          "coverage": "not_covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_status": "evaluated",
+          "fraud_score": 0.15,
+          "fraud_concern": "low",
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-02"
+          ],
+          "validation_status": "l3_validated",
+          "levels_checked": [
+            "L1_structural",
+            "L2_referential",
+            "L3_semantic"
+          ],
+          "official_output_published": true,
+          "official_output_keys_ok": true,
+          "evidence_store_schema_valid": true,
+          "extraction_ms": 2.863,
+          "reasoning_ms": 3.704,
+          "total_ms": 8.415,
+          "expected": {
+            "coverage": "not_covered",
+            "route": "automatic",
+            "fraud_risk": "low",
+            "required_citations": [
+              "C-02"
+            ]
+          },
+          "checks": {
+            "coverage": true,
+            "route": true,
+            "fraud_risk": true,
+            "citations": true,
+            "l3_validated": true,
+            "published": true
+          },
+          "mismatches": [],
+          "correct": true,
+          "citations_valid": true,
+          "error_codes": [],
+          "missing_information_count": 3
+        }
+      ],
+      "metrics": {
+        "labelled": 4,
+        "unlabelled": 1,
+        "complete_match": {
+          "count": 4,
+          "total": 4,
+          "rate": 1.0
+        },
+        "automatic": {
+          "count": 2,
+          "total": 4,
+          "rate": 0.5
+        },
+        "automatic_complete_match": {
+          "count": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "published": {
+          "count": 5,
+          "total": 5,
+          "rate": 1.0
+        },
+        "human_review": {
+          "count": 2,
+          "total": 5,
+          "rate": 0.4
+        },
+        "fraud_review": {
+          "count": 1,
+          "total": 5,
+          "rate": 0.2
+        },
+        "invalid_citations": {
+          "count": 0,
+          "total": 5,
+          "rate": 0.0
+        },
+        "coverage": {
+          "covered": {
+            "covered": 1,
+            "not_covered": 0,
+            "undetermined": 0,
+            "unpublished": 0
+          },
+          "not_covered": {
+            "covered": 0,
+            "not_covered": 1,
+            "undetermined": 0,
+            "unpublished": 0
+          },
+          "undetermined": {
+            "covered": 0,
+            "not_covered": 0,
+            "undetermined": 2,
+            "unpublished": 0
+          }
+        },
+        "routing": {
+          "automatic": {
+            "automatic": 2,
+            "human_review": 0,
+            "fraud_review": 0,
+            "unpublished": 0
+          },
+          "human_review": {
+            "automatic": 0,
+            "human_review": 1,
+            "fraud_review": 0,
+            "unpublished": 0
+          },
+          "fraud_review": {
+            "automatic": 0,
+            "human_review": 0,
+            "fraud_review": 1,
+            "unpublished": 0
+          }
+        },
+        "fraud": {
+          "confusion": {
+            "low": {
+              "low": 2,
+              "high": 0,
+              "unknown": 0,
+              "unpublished": 0
+            },
+            "high": {
+              "low": 0,
+              "high": 1,
+              "unknown": 0,
+              "unpublished": 0
+            },
+            "unknown": {
+              "low": 0,
+              "high": 0,
+              "unknown": 1,
+              "unpublished": 0
+            }
+          },
+          "known_references": 3,
+          "risk_assessment_coverage": {
+            "count": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "abstained_on_known_references": 0,
+          "unpublished_on_known_references": 0,
+          "conditional_accuracy": {
+            "count": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "accuracy_over_known_references": {
+            "count": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "precision_on_known_references": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "recall_over_known_positives": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "f1_over_known_references": {
+            "count": 2,
+            "total": 2,
+            "rate": 1.0
+          }
+        }
+      }
+    },
+    "simulation": {
+      "format": "vericlaim.e2e.v1",
+      "notice": "End-to-end run of the official synthetic claims. Known development labels; not a measure of real-world accuracy.",
+      "mode": "simulation",
+      "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+      "external_requests": 0,
+      "attempts_used": 0,
+      "total_tokens": 0,
+      "summary": {
+        "claims": 5,
+        "labelled": 4,
+        "correct": 4,
+        "mismatches": {},
+        "published": 5,
+        "l3_validated": 5,
+        "evidence_store_schema_valid": 5,
+        "total_ms_mean": 63.171,
+        "total_ms_max": 143.45
+      },
+      "rows": [
+        {
+          "claim_id": "CLM-DEMO-001",
+          "run_status": "decided",
+          "marker": "SIMULATED",
+          "requested_mode": "simulation",
+          "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+          "simulated": true,
+          "live_inference": false,
+          "live_complete": false,
+          "live_status": null,
+          "reevaluated_from_handoff": false,
+          "model": "mock-deterministic",
+          "external_requests": 0,
+          "attempts_used": null,
+          "budget_scope": null,
+          "budget_attempts_used_total": null,
+          "refused_calls": null,
+          "provider_calls": [
+            {
+              "task": "damage_observation",
+              "outcome": "success",
+              "attempts": 1,
+              "http_status": null,
+              "latency_ms": 0.451,
+              "prompt_tokens": null,
+              "output_tokens": null,
+              "total_tokens": null
+            },
+            {
+              "task": "damage_observation",
+              "outcome": "success",
+              "attempts": 1,
+              "http_status": null,
+              "latency_ms": 0.326,
+              "prompt_tokens": null,
+              "output_tokens": null,
+              "total_tokens": null
+            },
+            {
+              "task": "damage_observation",
+              "outcome": "success",
+              "attempts": 1,
+              "http_status": null,
+              "latency_ms": 0.24,
+              "prompt_tokens": null,
+              "output_tokens": null,
+              "total_tokens": null
+            }
+          ],
+          "total_tokens": 0,
+          "agents": {
+            "form-agent": "success",
+            "document-agent": "success",
+            "vision-agent": "success"
+          },
+          "evidence_counts": {
+            "total": 35,
+            "case": 30,
+            "by_source": {
+              "form": 10,
+              "pdf": 5,
+              "image": 15,
+              "contract": 5
+            },
+            "simulated": 15
+          },
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "fraud_status": "evaluated",
+          "fraud_score": 0.0,
+          "fraud_concern": "low",
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-01",
+            "C-02"
+          ],
+          "validation_status": "l3_validated",
+          "levels_checked": [
+            "L1_structural",
+            "L2_referential",
+            "L3_semantic"
+          ],
+          "official_output_published": true,
+          "official_output_keys_ok": true,
+          "evidence_store_schema_valid": true,
+          "extraction_ms": 45.345,
+          "reasoning_ms": 6.598,
+          "total_ms": 143.45,
+          "citations_valid": true,
+          "error_codes": [],
+          "missing_information_count": 4
+        },
+        {
+          "claim_id": "CLM-SYN-001",
+          "run_status": "decided",
+          "marker": "SIMULATED",
+          "requested_mode": "simulation",
+          "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+          "simulated": true,
+          "live_inference": false,
+          "live_complete": false,
+          "live_status": null,
+          "reevaluated_from_handoff": false,
+          "model": "mock-deterministic",
+          "external_requests": 0,
+          "attempts_used": null,
+          "budget_scope": null,
+          "budget_attempts_used_total": null,
+          "refused_calls": null,
+          "provider_calls": [
+            {
+              "task": "damage_observation",
+              "outcome": "success",
+              "attempts": 1,
+              "http_status": null,
+              "latency_ms": 0.379,
+              "prompt_tokens": null,
+              "output_tokens": null,
+              "total_tokens": null
+            }
+          ],
+          "total_tokens": 0,
+          "agents": {
+            "form-agent": "success",
+            "document-agent": "success",
+            "vision-agent": "success"
+          },
+          "evidence_counts": {
+            "total": 28,
+            "case": 23,
+            "by_source": {
+              "form": 12,
+              "pdf": 5,
+              "image": 6,
+              "contract": 5
+            },
+            "simulated": 6
+          },
+          "coverage": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_status": "evaluated",
+          "fraud_score": 0.0,
+          "fraud_concern": "low",
+          "eligible_amount_eur": 1550.0,
+          "cited_clauses": [
+            "C-01",
+            "C-05"
+          ],
+          "validation_status": "l3_validated",
+          "levels_checked": [
+            "L1_structural",
+            "L2_referential",
+            "L3_semantic"
+          ],
+          "official_output_published": true,
+          "official_output_keys_ok": true,
+          "evidence_store_schema_valid": true,
+          "extraction_ms": 17.036,
+          "reasoning_ms": 5.304,
+          "total_ms": 54.754,
+          "expected": {
+            "coverage": "covered",
+            "route": "automatic",
+            "fraud_risk": "low",
+            "required_citations": [
+              "C-01",
+              "C-05"
+            ],
+            "eligible_amount_eur": 1550.0
+          },
+          "checks": {
+            "coverage": true,
+            "route": true,
+            "fraud_risk": true,
+            "citations": true,
+            "l3_validated": true,
+            "published": true,
+            "eligible_amount": true
+          },
+          "mismatches": [],
+          "correct": true,
+          "citations_valid": true,
+          "error_codes": [],
+          "missing_information_count": 2
+        },
+        {
+          "claim_id": "CLM-SYN-002",
+          "run_status": "decided",
+          "marker": "SIMULATED",
+          "requested_mode": "simulation",
+          "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+          "simulated": true,
+          "live_inference": false,
+          "live_complete": false,
+          "live_status": null,
+          "reevaluated_from_handoff": false,
+          "model": "mock-deterministic",
+          "external_requests": 0,
+          "attempts_used": null,
+          "budget_scope": null,
+          "budget_attempts_used_total": null,
+          "refused_calls": null,
+          "provider_calls": [
+            {
+              "task": "damage_observation",
+              "outcome": "success",
+              "attempts": 1,
+              "http_status": null,
+              "latency_ms": 0.313,
+              "prompt_tokens": null,
+              "output_tokens": null,
+              "total_tokens": null
+            }
+          ],
+          "total_tokens": 0,
+          "agents": {
+            "form-agent": "success",
+            "document-agent": "skipped",
+            "vision-agent": "success"
+          },
+          "evidence_counts": {
+            "total": 23,
+            "case": 18,
+            "by_source": {
+              "form": 13,
+              "pdf": 0,
+              "image": 5,
+              "contract": 5
+            },
+            "simulated": 5
+          },
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "fraud_status": "incomplete",
+          "fraud_score": null,
+          "fraud_concern": "unknown",
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-03"
+          ],
+          "validation_status": "l3_validated",
+          "levels_checked": [
+            "L1_structural",
+            "L2_referential",
+            "L3_semantic"
+          ],
+          "official_output_published": true,
+          "official_output_keys_ok": true,
+          "evidence_store_schema_valid": true,
+          "extraction_ms": 15.475,
+          "reasoning_ms": 4.871,
+          "total_ms": 52.204,
+          "expected": {
+            "coverage": "undetermined",
+            "route": "human_review",
+            "fraud_risk": "unknown",
+            "required_citations": [
+              "C-03"
+            ]
+          },
+          "checks": {
+            "coverage": true,
+            "route": true,
+            "fraud_risk": true,
+            "citations": true,
+            "l3_validated": true,
+            "published": true
+          },
+          "mismatches": [],
+          "correct": true,
+          "citations_valid": true,
+          "error_codes": [],
+          "missing_information_count": 6
+        },
+        {
+          "claim_id": "CLM-SYN-003",
+          "run_status": "decided",
+          "marker": "SIMULATED",
+          "requested_mode": "simulation",
+          "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+          "simulated": true,
+          "live_inference": false,
+          "live_complete": false,
+          "live_status": null,
+          "reevaluated_from_handoff": false,
+          "model": "mock-deterministic",
+          "external_requests": 0,
+          "attempts_used": null,
+          "budget_scope": null,
+          "budget_attempts_used_total": null,
+          "refused_calls": null,
+          "provider_calls": [
+            {
+              "task": "damage_observation",
+              "outcome": "success",
+              "attempts": 1,
+              "http_status": null,
+              "latency_ms": 0.322,
+              "prompt_tokens": null,
+              "output_tokens": null,
+              "total_tokens": null
+            }
+          ],
+          "total_tokens": 0,
+          "agents": {
+            "form-agent": "success",
+            "document-agent": "success",
+            "vision-agent": "success"
+          },
+          "evidence_counts": {
+            "total": 29,
+            "case": 24,
+            "by_source": {
+              "form": 13,
+              "pdf": 5,
+              "image": 6,
+              "contract": 5
+            },
+            "simulated": 6
+          },
+          "coverage": "undetermined",
+          "route": "fraud_review",
+          "fraud_risk": "high",
+          "fraud_status": "evaluated",
+          "fraud_score": 0.65,
+          "fraud_concern": "high",
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-01",
+            "C-04"
+          ],
+          "validation_status": "l3_validated",
+          "levels_checked": [
+            "L1_structural",
+            "L2_referential",
+            "L3_semantic"
+          ],
+          "official_output_published": true,
+          "official_output_keys_ok": true,
+          "evidence_store_schema_valid": true,
+          "extraction_ms": 17.13,
+          "reasoning_ms": 6.027,
+          "total_ms": 55.248,
+          "expected": {
+            "coverage": "undetermined",
+            "route": "fraud_review",
+            "fraud_risk": "high",
+            "required_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "checks": {
+            "coverage": true,
+            "route": true,
+            "fraud_risk": true,
+            "citations": true,
+            "l3_validated": true,
+            "published": true
+          },
+          "mismatches": [],
+          "correct": true,
+          "citations_valid": true,
+          "error_codes": [],
+          "missing_information_count": 2
+        },
+        {
+          "claim_id": "CLM-SYN-004",
+          "run_status": "decided",
+          "marker": "SIMULATED",
+          "requested_mode": "simulation",
+          "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+          "simulated": true,
+          "live_inference": false,
+          "live_complete": false,
+          "live_status": null,
+          "reevaluated_from_handoff": false,
+          "model": "mock-deterministic",
+          "external_requests": 0,
+          "attempts_used": null,
+          "budget_scope": null,
+          "budget_attempts_used_total": null,
+          "refused_calls": null,
+          "provider_calls": [],
+          "total_tokens": 0,
+          "agents": {
+            "form-agent": "success",
+            "document-agent": "success",
+            "vision-agent": "skipped"
+          },
+          "evidence_counts": {
+            "total": 22,
+            "case": 17,
+            "by_source": {
+              "form": 12,
+              "pdf": 5,
+              "image": 0,
+              "contract": 5
+            },
+            "simulated": 0
+          },
+          "coverage": "not_covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_status": "evaluated",
+          "fraud_score": 0.15,
+          "fraud_concern": "low",
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-02"
+          ],
+          "validation_status": "l3_validated",
+          "levels_checked": [
+            "L1_structural",
+            "L2_referential",
+            "L3_semantic"
+          ],
+          "official_output_published": true,
+          "official_output_keys_ok": true,
+          "evidence_store_schema_valid": true,
+          "extraction_ms": 3.125,
+          "reasoning_ms": 4.681,
+          "total_ms": 10.198,
+          "expected": {
+            "coverage": "not_covered",
+            "route": "automatic",
+            "fraud_risk": "low",
+            "required_citations": [
+              "C-02"
+            ]
+          },
+          "checks": {
+            "coverage": true,
+            "route": true,
+            "fraud_risk": true,
+            "citations": true,
+            "l3_validated": true,
+            "published": true
+          },
+          "mismatches": [],
+          "correct": true,
+          "citations_valid": true,
+          "error_codes": [],
+          "missing_information_count": 3
+        }
+      ],
+      "metrics": {
+        "labelled": 4,
+        "unlabelled": 1,
+        "complete_match": {
+          "count": 4,
+          "total": 4,
+          "rate": 1.0
+        },
+        "automatic": {
+          "count": 2,
+          "total": 4,
+          "rate": 0.5
+        },
+        "automatic_complete_match": {
+          "count": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "published": {
+          "count": 5,
+          "total": 5,
+          "rate": 1.0
+        },
+        "human_review": {
+          "count": 2,
+          "total": 5,
+          "rate": 0.4
+        },
+        "fraud_review": {
+          "count": 1,
+          "total": 5,
+          "rate": 0.2
+        },
+        "invalid_citations": {
+          "count": 0,
+          "total": 5,
+          "rate": 0.0
+        },
+        "coverage": {
+          "covered": {
+            "covered": 1,
+            "not_covered": 0,
+            "undetermined": 0,
+            "unpublished": 0
+          },
+          "not_covered": {
+            "covered": 0,
+            "not_covered": 1,
+            "undetermined": 0,
+            "unpublished": 0
+          },
+          "undetermined": {
+            "covered": 0,
+            "not_covered": 0,
+            "undetermined": 2,
+            "unpublished": 0
+          }
+        },
+        "routing": {
+          "automatic": {
+            "automatic": 2,
+            "human_review": 0,
+            "fraud_review": 0,
+            "unpublished": 0
+          },
+          "human_review": {
+            "automatic": 0,
+            "human_review": 1,
+            "fraud_review": 0,
+            "unpublished": 0
+          },
+          "fraud_review": {
+            "automatic": 0,
+            "human_review": 0,
+            "fraud_review": 1,
+            "unpublished": 0
+          }
+        },
+        "fraud": {
+          "confusion": {
+            "low": {
+              "low": 2,
+              "high": 0,
+              "unknown": 0,
+              "unpublished": 0
+            },
+            "high": {
+              "low": 0,
+              "high": 1,
+              "unknown": 0,
+              "unpublished": 0
+            },
+            "unknown": {
+              "low": 0,
+              "high": 0,
+              "unknown": 1,
+              "unpublished": 0
+            }
+          },
+          "known_references": 3,
+          "risk_assessment_coverage": {
+            "count": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "abstained_on_known_references": 0,
+          "unpublished_on_known_references": 0,
+          "conditional_accuracy": {
+            "count": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "accuracy_over_known_references": {
+            "count": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "precision_on_known_references": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "recall_over_known_positives": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "f1_over_known_references": {
+            "count": 2,
+            "total": 2,
+            "rate": 1.0
+          }
+        }
+      }
+    }
+  },
+  "raw_synthetic": {
+    "dataset": "cases.json",
+    "dataset_sha256": "d51860405b18072802d50618f4941a76c33dfe5f4bc1d745855f488a1963e2cc",
+    "mode": "deterministic",
+    "metrics": {
+      "labelled": 16,
+      "unlabelled": 0,
+      "complete_match": {
+        "count": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "automatic": {
+        "count": 10,
+        "total": 16,
+        "rate": 0.625
+      },
+      "automatic_complete_match": {
+        "count": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "published": {
+        "count": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "human_review": {
+        "count": 5,
+        "total": 16,
+        "rate": 0.3125
+      },
+      "fraud_review": {
+        "count": 1,
+        "total": 16,
+        "rate": 0.0625
+      },
+      "invalid_citations": {
+        "count": 0,
+        "total": 16,
+        "rate": 0.0
+      },
+      "coverage": {
+        "covered": {
+          "covered": 8,
+          "not_covered": 0,
+          "undetermined": 0,
+          "unpublished": 0
+        },
+        "not_covered": {
+          "covered": 0,
+          "not_covered": 2,
+          "undetermined": 0,
+          "unpublished": 0
+        },
+        "undetermined": {
+          "covered": 0,
+          "not_covered": 0,
+          "undetermined": 6,
+          "unpublished": 0
+        }
+      },
+      "routing": {
+        "automatic": {
+          "automatic": 10,
+          "human_review": 0,
+          "fraud_review": 0,
+          "unpublished": 0
+        },
+        "human_review": {
+          "automatic": 0,
+          "human_review": 5,
+          "fraud_review": 0,
+          "unpublished": 0
+        },
+        "fraud_review": {
+          "automatic": 0,
+          "human_review": 0,
+          "fraud_review": 1,
+          "unpublished": 0
+        }
+      },
+      "fraud": {
+        "confusion": {
+          "low": {
+            "low": 13,
+            "high": 0,
+            "unknown": 0,
+            "unpublished": 0
+          },
+          "high": {
+            "low": 0,
+            "high": 1,
+            "unknown": 0,
+            "unpublished": 0
+          },
+          "unknown": {
+            "low": 0,
+            "high": 0,
+            "unknown": 2,
+            "unpublished": 0
+          }
+        },
+        "known_references": 14,
+        "risk_assessment_coverage": {
+          "count": 14,
+          "total": 14,
+          "rate": 1.0
+        },
+        "abstained_on_known_references": 0,
+        "unpublished_on_known_references": 0,
+        "conditional_accuracy": {
+          "count": 14,
+          "total": 14,
+          "rate": 1.0
+        },
+        "accuracy_over_known_references": {
+          "count": 14,
+          "total": 14,
+          "rate": 1.0
+        },
+        "precision_on_known_references": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "recall_over_known_positives": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "f1_over_known_references": {
+          "count": 2,
+          "total": 2,
+          "rate": 1.0
+        }
+      }
+    },
+    "extraction_field_checks": {
+      "count": 80,
+      "total": 80,
+      "rate": 1.0
+    },
+    "unsupported_value_checks": {
+      "count": 0,
+      "total": 3,
+      "rate": 0.0
+    },
+    "rows": [
+      {
+        "claim_id": "CLM-M5-001",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.0,
+        "fraud_concern": "low",
+        "eligible_amount_eur": 1750.0,
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 3.37,
+        "reasoning_ms": 3.916,
+        "total_ms": 8.154,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3,
+        "scenario": "period-end",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_score": 0,
+          "eligible_amount_eur": 1750,
+          "required_clauses": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2026-12-31",
+            "declared_amount": 2050,
+            "estimate_date": "2026-12-31",
+            "repair_amount": 2050,
+            "repair_currency": "EUR"
+          },
+          "actual": {
+            "incident_date": [
+              "2026-12-31"
+            ],
+            "declared_amount": [
+              2050.0
+            ],
+            "estimate_date": [
+              "2026-12-31"
+            ],
+            "repair_amount": [
+              2050.0
+            ],
+            "repair_currency": [
+              "EUR"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-002",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.0,
+        "fraud_concern": "low",
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 2.901,
+        "reasoning_ms": 3.771,
+        "total_ms": 7.51,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3,
+        "scenario": "after-period",
+        "expected": {
+          "coverage": "not_covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_score": 0,
+          "eligible_amount_eur": null,
+          "required_clauses": [
+            "C-01"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2027-01-01",
+            "declared_amount": 2050,
+            "estimate_date": "2027-01-01",
+            "repair_amount": 2050,
+            "repair_currency": "EUR"
+          },
+          "actual": {
+            "incident_date": [
+              "2027-01-01"
+            ],
+            "declared_amount": [
+              2050.0
+            ],
+            "estimate_date": [
+              "2027-01-01"
+            ],
+            "repair_amount": [
+              2050.0
+            ],
+            "repair_currency": [
+              "EUR"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-003",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.0,
+        "fraud_concern": "low",
+        "eligible_amount_eur": 2450.0,
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 2.987,
+        "reasoning_ms": 3.794,
+        "total_ms": 7.605,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3,
+        "scenario": "period-start",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_score": 0,
+          "eligible_amount_eur": 2450,
+          "required_clauses": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2026-01-01",
+            "declared_amount": 2750,
+            "estimate_date": "2026-01-02",
+            "repair_amount": 2750,
+            "repair_currency": "EUR"
+          },
+          "actual": {
+            "incident_date": [
+              "2026-01-01"
+            ],
+            "declared_amount": [
+              2750.0
+            ],
+            "estimate_date": [
+              "2026-01-02"
+            ],
+            "repair_amount": [
+              2750.0
+            ],
+            "repair_currency": [
+              "EUR"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-004",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.0,
+        "fraud_concern": "low",
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 2.99,
+        "reasoning_ms": 4.464,
+        "total_ms": 8.282,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3,
+        "scenario": "before-period",
+        "expected": {
+          "coverage": "not_covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_score": 0,
+          "eligible_amount_eur": null,
+          "required_clauses": [
+            "C-01"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2025-12-31",
+            "declared_amount": 2750,
+            "estimate_date": "2025-12-31",
+            "repair_amount": 2750,
+            "repair_currency": "EUR"
+          },
+          "actual": {
+            "incident_date": [
+              "2025-12-31"
+            ],
+            "declared_amount": [
+              2750.0
+            ],
+            "estimate_date": [
+              "2025-12-31"
+            ],
+            "repair_amount": [
+              2750.0
+            ],
+            "repair_currency": [
+              "EUR"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-005",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "failed",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 18,
+          "case": 13,
+          "by_source": {
+            "form": 13,
+            "pdf": 0,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "fraud_status": "incomplete",
+        "fraud_score": null,
+        "fraud_concern": "unknown",
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-03"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 1.92,
+        "reasoning_ms": 3.224,
+        "total_ms": 6.025,
+        "citations_valid": true,
+        "error_codes": [
+          "missing_attachment"
+        ],
+        "missing_information_count": 7,
+        "scenario": "missing-estimate",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "fraud_score": null,
+          "eligible_amount_eur": null,
+          "required_clauses": [
+            "C-03"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2026-11-21",
+            "declared_amount": 2050,
+            "estimate_date": null,
+            "repair_amount": null,
+            "repair_currency": null
+          },
+          "actual": {
+            "incident_date": [
+              "2026-11-21"
+            ],
+            "declared_amount": [
+              2050.0
+            ],
+            "estimate_date": [],
+            "repair_amount": [],
+            "repair_currency": []
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-006",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.0,
+        "fraud_concern": "low",
+        "eligible_amount_eur": 0.0,
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 3.268,
+        "reasoning_ms": 4.083,
+        "total_ms": 8.158,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3,
+        "scenario": "zero-payout",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_score": 0,
+          "eligible_amount_eur": 0,
+          "required_clauses": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2026-11-22",
+            "declared_amount": 240,
+            "estimate_date": "2026-11-22",
+            "repair_amount": 240,
+            "repair_currency": "EUR"
+          },
+          "actual": {
+            "incident_date": [
+              "2026-11-22"
+            ],
+            "declared_amount": [
+              240.0
+            ],
+            "estimate_date": [
+              "2026-11-22"
+            ],
+            "repair_amount": [
+              240.0
+            ],
+            "repair_currency": [
+              "EUR"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-007",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.0,
+        "fraud_concern": "low",
+        "eligible_amount_eur": 1750.0,
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 2.899,
+        "reasoning_ms": 3.954,
+        "total_ms": 7.661,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3,
+        "scenario": "close-declaration-higher",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_score": 0,
+          "eligible_amount_eur": 1750,
+          "required_clauses": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2026-10-12",
+            "declared_amount": 2075,
+            "estimate_date": "2026-10-12",
+            "repair_amount": 2050,
+            "repair_currency": "EUR"
+          },
+          "actual": {
+            "incident_date": [
+              "2026-10-12"
+            ],
+            "declared_amount": [
+              2075.0
+            ],
+            "estimate_date": [
+              "2026-10-12"
+            ],
+            "repair_amount": [
+              2050.0
+            ],
+            "repair_currency": [
+              "EUR"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-008",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.0,
+        "fraud_concern": "low",
+        "eligible_amount_eur": 1725.0,
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 2.922,
+        "reasoning_ms": 3.741,
+        "total_ms": 7.459,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3,
+        "scenario": "close-declaration-lower",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_score": 0,
+          "eligible_amount_eur": 1725,
+          "required_clauses": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2026-10-14",
+            "declared_amount": 2025,
+            "estimate_date": "2026-10-15",
+            "repair_amount": 2050,
+            "repair_currency": "EUR"
+          },
+          "actual": {
+            "incident_date": [
+              "2026-10-14"
+            ],
+            "declared_amount": [
+              2025.0
+            ],
+            "estimate_date": [
+              "2026-10-15"
+            ],
+            "repair_amount": [
+              2050.0
+            ],
+            "repair_currency": [
+              "EUR"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-009",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "fraud_status": "incomplete",
+        "fraud_score": null,
+        "fraud_concern": "unknown",
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 2.963,
+        "reasoning_ms": 3.992,
+        "total_ms": 7.749,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 4,
+        "scenario": "different-currency",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "fraud_score": null,
+          "eligible_amount_eur": null,
+          "required_clauses": []
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2026-09-03",
+            "declared_amount": 2050,
+            "estimate_date": "2026-09-03",
+            "repair_amount": 2050,
+            "repair_currency": "USD"
+          },
+          "actual": {
+            "incident_date": [
+              "2026-09-03"
+            ],
+            "declared_amount": [
+              2050.0
+            ],
+            "estimate_date": [
+              "2026-09-03"
+            ],
+            "repair_amount": [
+              2050.0
+            ],
+            "repair_currency": [
+              "USD"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-010",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.65,
+        "fraud_concern": "high",
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 3.121,
+        "reasoning_ms": 4.095,
+        "total_ms": 8.071,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3,
+        "scenario": "finance-and-date",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "fraud_review",
+          "fraud_risk": "high",
+          "fraud_score": 0.65,
+          "eligible_amount_eur": null,
+          "required_clauses": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2026-11-21",
+            "declared_amount": 5900,
+            "estimate_date": "2026-11-18",
+            "repair_amount": 2050,
+            "repair_currency": "EUR"
+          },
+          "actual": {
+            "incident_date": [
+              "2026-11-21"
+            ],
+            "declared_amount": [
+              5900.0
+            ],
+            "estimate_date": [
+              "2026-11-18"
+            ],
+            "repair_amount": [
+              2050.0
+            ],
+            "repair_currency": [
+              "EUR"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-011",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.35,
+        "fraud_concern": "intermediate",
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 3.3,
+        "reasoning_ms": 4.545,
+        "total_ms": 8.765,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3,
+        "scenario": "finance-only",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "fraud_score": 0.35,
+          "eligible_amount_eur": null,
+          "required_clauses": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2026-11-24",
+            "declared_amount": 5900,
+            "estimate_date": "2026-11-24",
+            "repair_amount": 2050,
+            "repair_currency": "EUR"
+          },
+          "actual": {
+            "incident_date": [
+              "2026-11-24"
+            ],
+            "declared_amount": [
+              5900.0
+            ],
+            "estimate_date": [
+              "2026-11-24"
+            ],
+            "repair_amount": [
+              2050.0
+            ],
+            "repair_currency": [
+              "EUR"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-012",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.3,
+        "fraud_concern": "intermediate",
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 3.078,
+        "reasoning_ms": 4.395,
+        "total_ms": 8.432,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3,
+        "scenario": "date-only",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "fraud_score": 0.3,
+          "eligible_amount_eur": null,
+          "required_clauses": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2026-11-27",
+            "declared_amount": 2050,
+            "estimate_date": "2026-11-24",
+            "repair_amount": 2050,
+            "repair_currency": "EUR"
+          },
+          "actual": {
+            "incident_date": [
+              "2026-11-27"
+            ],
+            "declared_amount": [
+              2050.0
+            ],
+            "estimate_date": [
+              "2026-11-24"
+            ],
+            "repair_amount": [
+              2050.0
+            ],
+            "repair_currency": [
+              "EUR"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-013",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.35,
+        "fraud_concern": "intermediate",
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 3.185,
+        "reasoning_ms": 3.973,
+        "total_ms": 7.995,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3,
+        "scenario": "financial-threshold",
+        "expected": {
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "fraud_score": 0.35,
+          "eligible_amount_eur": null,
+          "required_clauses": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2026-07-12",
+            "declared_amount": 1250,
+            "estimate_date": "2026-07-12",
+            "repair_amount": 1000,
+            "repair_currency": "EUR"
+          },
+          "actual": {
+            "incident_date": [
+              "2026-07-12"
+            ],
+            "declared_amount": [
+              1250.0
+            ],
+            "estimate_date": [
+              "2026-07-12"
+            ],
+            "repair_amount": [
+              1000.0
+            ],
+            "repair_currency": [
+              "EUR"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-014",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.0,
+        "fraud_concern": "low",
+        "eligible_amount_eur": 1200.0,
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 3.029,
+        "reasoning_ms": 4.041,
+        "total_ms": 7.895,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3,
+        "scenario": "date-grace",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_score": 0,
+          "eligible_amount_eur": 1200,
+          "required_clauses": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2026-08-05",
+            "declared_amount": 1500,
+            "estimate_date": "2026-08-04",
+            "repair_amount": 1500,
+            "repair_currency": "EUR"
+          },
+          "actual": {
+            "incident_date": [
+              "2026-08-05"
+            ],
+            "declared_amount": [
+              1500.0
+            ],
+            "estimate_date": [
+              "2026-08-04"
+            ],
+            "repair_amount": [
+              1500.0
+            ],
+            "repair_currency": [
+              "EUR"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-015",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.0,
+        "fraud_concern": "low",
+        "eligible_amount_eur": 620.0,
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 2.99,
+        "reasoning_ms": 4.055,
+        "total_ms": 7.911,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3,
+        "scenario": "small-absolute-gap",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_score": 0,
+          "eligible_amount_eur": 620,
+          "required_clauses": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2026-08-08",
+            "declared_amount": 1160,
+            "estimate_date": "2026-08-08",
+            "repair_amount": 920,
+            "repair_currency": "EUR"
+          },
+          "actual": {
+            "incident_date": [
+              "2026-08-08"
+            ],
+            "declared_amount": [
+              1160.0
+            ],
+            "estimate_date": [
+              "2026-08-08"
+            ],
+            "repair_amount": [
+              920.0
+            ],
+            "repair_currency": [
+              "EUR"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      },
+      {
+        "claim_id": "CLM-M5-016",
+        "run_status": "decided",
+        "marker": "DETERMINISTIC",
+        "requested_mode": "deterministic",
+        "image_evidence_source": "deterministic raw extraction; no image observation",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": null,
+        "reevaluated_from_handoff": false,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.0,
+        "fraud_concern": "low",
+        "eligible_amount_eur": 4700.0,
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 3.167,
+        "reasoning_ms": 4.092,
+        "total_ms": 8.132,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3,
+        "scenario": "small-relative-gap",
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_score": 0,
+          "eligible_amount_eur": 4700,
+          "required_clauses": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "fraud_score": true,
+          "eligible_amount_eur": true,
+          "required_clauses": true,
+          "release_contract": true
+        },
+        "correct": true,
+        "extraction": {
+          "expected": {
+            "incident_date": "2026-08-09",
+            "declared_amount": 5260,
+            "estimate_date": "2026-08-09",
+            "repair_amount": 5000,
+            "repair_currency": "EUR"
+          },
+          "actual": {
+            "incident_date": [
+              "2026-08-09"
+            ],
+            "declared_amount": [
+              5260.0
+            ],
+            "estimate_date": [
+              "2026-08-09"
+            ],
+            "repair_amount": [
+              5000.0
+            ],
+            "repair_currency": [
+              "EUR"
+            ]
+          },
+          "checks": {
+            "incident_date": true,
+            "declared_amount": true,
+            "estimate_date": true,
+            "repair_amount": true,
+            "repair_currency": true
+          }
+        }
+      }
+    ]
+  },
+  "trustgate_ablation": {
+    "invalid_candidates": 38,
+    "invalid_rejected_l12": 30,
+    "invalid_rejected_l123": 38,
+    "valid_controls": 16,
+    "valid_controls_accepted_l123": 16,
+    "passed": true,
+    "rows": [
+      {
+        "claim_id": "CLM-M5-001",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-001",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-001",
+        "candidate": "wrong_amount",
+        "expected_valid": false,
+        "l12_valid": true,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "semantic_validation_failed"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-001",
+        "candidate": "wrong_risk_score",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "reference_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-002",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-002",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-002",
+        "candidate": "wrong_risk_score",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "reference_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-003",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-003",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-003",
+        "candidate": "wrong_amount",
+        "expected_valid": false,
+        "l12_valid": true,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "semantic_validation_failed"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-003",
+        "candidate": "wrong_risk_score",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "reference_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-004",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-004",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-004",
+        "candidate": "wrong_risk_score",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "reference_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-005",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-005",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-006",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-006",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-006",
+        "candidate": "wrong_amount",
+        "expected_valid": false,
+        "l12_valid": true,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "semantic_validation_failed"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-006",
+        "candidate": "wrong_risk_score",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "reference_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-007",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-007",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-007",
+        "candidate": "wrong_amount",
+        "expected_valid": false,
+        "l12_valid": true,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "semantic_validation_failed"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-007",
+        "candidate": "wrong_risk_score",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "reference_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-008",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-008",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-008",
+        "candidate": "wrong_amount",
+        "expected_valid": false,
+        "l12_valid": true,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "semantic_validation_failed"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-008",
+        "candidate": "wrong_risk_score",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "reference_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-009",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-009",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-010",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-010",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-010",
+        "candidate": "wrong_risk_score",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "reference_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-011",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-011",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-011",
+        "candidate": "wrong_risk_score",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "reference_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-012",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-012",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-012",
+        "candidate": "wrong_risk_score",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "reference_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-013",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-013",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-013",
+        "candidate": "wrong_risk_score",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "reference_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-014",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-014",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-014",
+        "candidate": "wrong_amount",
+        "expected_valid": false,
+        "l12_valid": true,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "semantic_validation_failed"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-014",
+        "candidate": "wrong_risk_score",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "reference_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-015",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-015",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-015",
+        "candidate": "wrong_amount",
+        "expected_valid": false,
+        "l12_valid": true,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "semantic_validation_failed"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-015",
+        "candidate": "wrong_risk_score",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "reference_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-016",
+        "candidate": "control",
+        "expected_valid": true,
+        "l12_valid": true,
+        "l123_valid": true,
+        "l123_issue_codes": []
+      },
+      {
+        "claim_id": "CLM-M5-016",
+        "candidate": "missing_citation",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "citation_invalid"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-016",
+        "candidate": "wrong_amount",
+        "expected_valid": false,
+        "l12_valid": true,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "semantic_validation_failed"
+        ]
+      },
+      {
+        "claim_id": "CLM-M5-016",
+        "candidate": "wrong_risk_score",
+        "expected_valid": false,
+        "l12_valid": false,
+        "l123_valid": false,
+        "l123_issue_codes": [
+          "reference_invalid"
+        ]
+      }
+    ]
+  },
+  "visual_matching_ablation_m3": {
+    "exact": {
+      "false_contradictions": {
+        "value": 0.6667,
+        "num": 2,
+        "den": 3
+      },
+      "detected_material_contradictions": {
+        "value": 1.0,
+        "num": 2,
+        "den": 2
+      },
+      "decisions_correct": {
+        "value": 0.8,
+        "num": 4,
+        "den": 5
+      },
+      "cases": [
+        {
+          "scenario": "RB-13",
+          "tags": [
+            "visual_exact"
+          ],
+          "VIS-001": "consistent",
+          "coverage": "covered",
+          "route": "automatic",
+          "correct": true
+        },
+        {
+          "scenario": "RB-14",
+          "tags": [
+            "orientation_only"
+          ],
+          "VIS-001": "contradictory",
+          "coverage": "undetermined",
+          "route": "human_review",
+          "correct": false
+        },
+        {
+          "scenario": "RB-15",
+          "tags": [
+            "orientation_only"
+          ],
+          "VIS-001": "contradictory",
+          "coverage": "undetermined",
+          "route": "human_review",
+          "correct": true
+        },
+        {
+          "scenario": "RB-19",
+          "tags": [
+            "cross_zone"
+          ],
+          "VIS-001": "contradictory",
+          "coverage": "undetermined",
+          "route": "fraud_review",
+          "correct": true
+        },
+        {
+          "scenario": "RB-27",
+          "tags": [
+            "cross_zone"
+          ],
+          "VIS-001": "contradictory",
+          "coverage": "undetermined",
+          "route": "human_review",
+          "correct": true
+        }
+      ]
+    },
+    "hierarchical": {
+      "false_contradictions": {
+        "value": 0.0,
+        "num": 0,
+        "den": 3
+      },
+      "detected_material_contradictions": {
+        "value": 1.0,
+        "num": 2,
+        "den": 2
+      },
+      "decisions_correct": {
+        "value": 1.0,
+        "num": 5,
+        "den": 5
+      },
+      "cases": [
+        {
+          "scenario": "RB-13",
+          "tags": [
+            "visual_exact"
+          ],
+          "VIS-001": "consistent",
+          "coverage": "covered",
+          "route": "automatic",
+          "correct": true
+        },
+        {
+          "scenario": "RB-14",
+          "tags": [
+            "orientation_only"
+          ],
+          "VIS-001": "ambiguous",
+          "coverage": "covered",
+          "route": "automatic",
+          "correct": true
+        },
+        {
+          "scenario": "RB-15",
+          "tags": [
+            "orientation_only"
+          ],
+          "VIS-001": "ambiguous",
+          "coverage": "undetermined",
+          "route": "human_review",
+          "correct": true
+        },
+        {
+          "scenario": "RB-19",
+          "tags": [
+            "cross_zone"
+          ],
+          "VIS-001": "contradictory",
+          "coverage": "undetermined",
+          "route": "fraud_review",
+          "correct": true
+        },
+        {
+          "scenario": "RB-27",
+          "tags": [
+            "cross_zone"
+          ],
+          "VIS-001": "contradictory",
+          "coverage": "undetermined",
+          "route": "human_review",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "local_performance": {
+    "warmup_passes": 1,
+    "measured_passes": 10,
+    "modes": {
+      "deterministic": {
+        "extraction_ms": {
+          "count": 50,
+          "median_ms": 15.557,
+          "p95_ms": 42.174
+        },
+        "reasoning_ms": {
+          "count": 50,
+          "median_ms": 4.332,
+          "p95_ms": 5.154
+        },
+        "total_ms": {
+          "count": 50,
+          "median_ms": 51.309,
+          "p95_ms": 135.302
+        },
+        "external_requests": 0,
+        "unpublished": 0
+      },
+      "simulation": {
+        "extraction_ms": {
+          "count": 50,
+          "median_ms": 16.911,
+          "p95_ms": 45.254
+        },
+        "reasoning_ms": {
+          "count": 50,
+          "median_ms": 5.556,
+          "p95_ms": 6.992
+        },
+        "total_ms": {
+          "count": 50,
+          "median_ms": 54.892,
+          "p95_ms": 144.326
+        },
+        "external_requests": 0,
+        "unpublished": 0
+      }
+    }
+  },
+  "live_handoff_replay": {
+    "status": "replayed",
+    "new_external_requests": 0,
+    "original_recorded_external_requests": 6,
+    "metrics": {
+      "labelled": 4,
+      "unlabelled": 1,
+      "complete_match": {
+        "count": 3,
+        "total": 4,
+        "rate": 0.75
+      },
+      "automatic": {
+        "count": 1,
+        "total": 4,
+        "rate": 0.25
+      },
+      "automatic_complete_match": {
+        "count": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "published": {
+        "count": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "human_review": {
+        "count": 3,
+        "total": 5,
+        "rate": 0.6
+      },
+      "fraud_review": {
+        "count": 1,
+        "total": 5,
+        "rate": 0.2
+      },
+      "invalid_citations": {
+        "count": 0,
+        "total": 5,
+        "rate": 0.0
+      },
+      "coverage": {
+        "covered": {
+          "covered": 0,
+          "not_covered": 0,
+          "undetermined": 1,
+          "unpublished": 0
+        },
+        "not_covered": {
+          "covered": 0,
+          "not_covered": 1,
+          "undetermined": 0,
+          "unpublished": 0
+        },
+        "undetermined": {
+          "covered": 0,
+          "not_covered": 0,
+          "undetermined": 2,
+          "unpublished": 0
+        }
+      },
+      "routing": {
+        "automatic": {
+          "automatic": 1,
+          "human_review": 1,
+          "fraud_review": 0,
+          "unpublished": 0
+        },
+        "human_review": {
+          "automatic": 0,
+          "human_review": 1,
+          "fraud_review": 0,
+          "unpublished": 0
+        },
+        "fraud_review": {
+          "automatic": 0,
+          "human_review": 0,
+          "fraud_review": 1,
+          "unpublished": 0
+        }
+      },
+      "fraud": {
+        "confusion": {
+          "low": {
+            "low": 2,
+            "high": 0,
+            "unknown": 0,
+            "unpublished": 0
+          },
+          "high": {
+            "low": 0,
+            "high": 1,
+            "unknown": 0,
+            "unpublished": 0
+          },
+          "unknown": {
+            "low": 0,
+            "high": 0,
+            "unknown": 1,
+            "unpublished": 0
+          }
+        },
+        "known_references": 3,
+        "risk_assessment_coverage": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "abstained_on_known_references": 0,
+        "unpublished_on_known_references": 0,
+        "conditional_accuracy": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "accuracy_over_known_references": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "precision_on_known_references": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "recall_over_known_positives": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "f1_over_known_references": {
+          "count": 2,
+          "total": 2,
+          "rate": 1.0
+        }
+      }
+    },
+    "rows": [
+      {
+        "claim_id": "CLM-DEMO-001",
+        "run_status": "decided",
+        "marker": "LIVE-DEGRADED",
+        "requested_mode": "live",
+        "image_evidence_source": "no live inference",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": "live_failed",
+        "reevaluated_from_handoff": true,
+        "model": "gemini-4-hydrogen",
+        "external_requests": 3,
+        "attempts_used": 3,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [
+          {
+            "task": "damage_observation",
+            "outcome": "provider_unavailable",
+            "attempts": 1,
+            "http_status": 503,
+            "latency_ms": 6627.227,
+            "prompt_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null
+          },
+          {
+            "task": "damage_observation",
+            "outcome": "provider_unavailable",
+            "attempts": 1,
+            "http_status": 503,
+            "latency_ms": 2477.308,
+            "prompt_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null
+          },
+          {
+            "task": "damage_observation",
+            "outcome": "provider_unavailable",
+            "attempts": 1,
+            "http_status": 503,
+            "latency_ms": 3631.124,
+            "prompt_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null
+          }
+        ],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "failed"
+        },
+        "evidence_counts": {
+          "total": 20,
+          "case": 15,
+          "by_source": {
+            "form": 10,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.0,
+        "fraud_concern": "low",
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01",
+          "C-02"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 12815.766,
+        "reasoning_ms": 3.82,
+        "total_ms": 3.845,
+        "citations_valid": true,
+        "error_codes": [
+          "provider_unavailable"
+        ],
+        "missing_information_count": 7
+      },
+      {
+        "claim_id": "CLM-SYN-001",
+        "run_status": "decided",
+        "marker": "LIVE",
+        "requested_mode": "live",
+        "image_evidence_source": "genuine Gemini inference through BudgetedProvider",
+        "simulated": false,
+        "live_inference": true,
+        "live_complete": true,
+        "live_status": "live_complete",
+        "reevaluated_from_handoff": true,
+        "model": "gemini-4-hydrogen",
+        "external_requests": 1,
+        "attempts_used": 1,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [
+          {
+            "task": "damage_observation",
+            "outcome": "success",
+            "attempts": 1,
+            "http_status": 200,
+            "latency_ms": 12989.407,
+            "prompt_tokens": 2370,
+            "output_tokens": 352,
+            "total_tokens": 4603
+          }
+        ],
+        "total_tokens": 4603,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "success"
+        },
+        "evidence_counts": {
+          "total": 31,
+          "case": 26,
+          "by_source": {
+            "form": 12,
+            "pdf": 5,
+            "image": 9,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.0,
+        "fraud_concern": "low",
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 13007.226,
+        "reasoning_ms": 6.256,
+        "total_ms": 6.28,
+        "expected": {
+          "coverage": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ],
+          "eligible_amount_eur": 1550.0
+        },
+        "checks": {
+          "coverage": false,
+          "route": false,
+          "fraud_risk": true,
+          "citations": false,
+          "l3_validated": true,
+          "published": true,
+          "eligible_amount": false
+        },
+        "mismatches": [
+          "coverage",
+          "route",
+          "citations",
+          "eligible_amount"
+        ],
+        "correct": false,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 2
+      },
+      {
+        "claim_id": "CLM-SYN-002",
+        "run_status": "decided",
+        "marker": "LIVE-DEGRADED",
+        "requested_mode": "live",
+        "image_evidence_source": "no live inference",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": "live_failed",
+        "reevaluated_from_handoff": true,
+        "model": "gemini-4-hydrogen",
+        "external_requests": 1,
+        "attempts_used": 1,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [
+          {
+            "task": "damage_observation",
+            "outcome": "provider_unavailable",
+            "attempts": 1,
+            "http_status": 503,
+            "latency_ms": 1755.104,
+            "prompt_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null
+          }
+        ],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "skipped",
+          "vision-agent": "failed"
+        },
+        "evidence_counts": {
+          "total": 18,
+          "case": 13,
+          "by_source": {
+            "form": 13,
+            "pdf": 0,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "fraud_status": "incomplete",
+        "fraud_score": null,
+        "fraud_concern": "unknown",
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-03"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 1770.043,
+        "reasoning_ms": 3.483,
+        "total_ms": 3.504,
+        "expected": {
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "required_citations": [
+            "C-03"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "citations": true,
+          "l3_validated": true,
+          "published": true
+        },
+        "mismatches": [],
+        "correct": true,
+        "citations_valid": true,
+        "error_codes": [
+          "provider_unavailable"
+        ],
+        "missing_information_count": 7
+      },
+      {
+        "claim_id": "CLM-SYN-003",
+        "run_status": "decided",
+        "marker": "LIVE-DEGRADED",
+        "requested_mode": "live",
+        "image_evidence_source": "no live inference",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": "live_failed",
+        "reevaluated_from_handoff": true,
+        "model": "gemini-4-hydrogen",
+        "external_requests": 1,
+        "attempts_used": 1,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [
+          {
+            "task": "damage_observation",
+            "outcome": "provider_unavailable",
+            "attempts": 1,
+            "http_status": 503,
+            "latency_ms": 1431.664,
+            "prompt_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null
+          }
+        ],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "failed"
+        },
+        "evidence_counts": {
+          "total": 23,
+          "case": 18,
+          "by_source": {
+            "form": 13,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.65,
+        "fraud_concern": "high",
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 1484.626,
+        "reasoning_ms": 4.706,
+        "total_ms": 4.727,
+        "expected": {
+          "coverage": "undetermined",
+          "route": "fraud_review",
+          "fraud_risk": "high",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "citations": true,
+          "l3_validated": true,
+          "published": true
+        },
+        "mismatches": [],
+        "correct": true,
+        "citations_valid": true,
+        "error_codes": [
+          "provider_unavailable"
+        ],
+        "missing_information_count": 3
+      },
+      {
+        "claim_id": "CLM-SYN-004",
+        "run_status": "decided",
+        "marker": "LIVE-NO-CALL",
+        "requested_mode": "live",
+        "image_evidence_source": "no live inference",
+        "simulated": false,
+        "live_inference": false,
+        "live_complete": false,
+        "live_status": "not_required",
+        "reevaluated_from_handoff": true,
+        "model": null,
+        "external_requests": 0,
+        "attempts_used": null,
+        "budget_scope": null,
+        "budget_attempts_used_total": null,
+        "refused_calls": null,
+        "provider_calls": [],
+        "total_tokens": 0,
+        "agents": {
+          "form-agent": "success",
+          "document-agent": "success",
+          "vision-agent": "skipped"
+        },
+        "evidence_counts": {
+          "total": 22,
+          "case": 17,
+          "by_source": {
+            "form": 12,
+            "pdf": 5,
+            "image": 0,
+            "contract": 5
+          },
+          "simulated": 0
+        },
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_status": "evaluated",
+        "fraud_score": 0.15,
+        "fraud_concern": "low",
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-02"
+        ],
+        "validation_status": "l3_validated",
+        "levels_checked": [
+          "L1_structural",
+          "L2_referential",
+          "L3_semantic"
+        ],
+        "official_output_published": true,
+        "official_output_keys_ok": true,
+        "evidence_store_schema_valid": true,
+        "extraction_ms": 1.933,
+        "reasoning_ms": 3.765,
+        "total_ms": 3.784,
+        "expected": {
+          "coverage": "not_covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "required_citations": [
+            "C-02"
+          ]
+        },
+        "checks": {
+          "coverage": true,
+          "route": true,
+          "fraud_risk": true,
+          "citations": true,
+          "l3_validated": true,
+          "published": true
+        },
+        "mismatches": [],
+        "correct": true,
+        "citations_valid": true,
+        "error_codes": [],
+        "missing_information_count": 3
+      }
+    ]
+  },
+  "source": {
+    "commit": "861b3c3704111e698a7c10186611a17a5ea70a5e",
+    "worktree_clean": false
+  },
+  "runtime": {
+    "system": "Windows",
+    "python": "3.12.13"
+  }
+}

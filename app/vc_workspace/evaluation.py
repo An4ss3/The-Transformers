@@ -9,7 +9,7 @@ from typing import Any
 import plotly.graph_objects as go
 import streamlit as st
 
-from vc_workspace import style
+from vc_workspace import evaluation_m5, style
 from vericlaim.pipeline.coordinator import REPO_ROOT
 
 BENCHMARK = REPO_ROOT / "results" / "m3" / "benchmark.json"
@@ -40,8 +40,17 @@ def render() -> None:
         return
     data = json.loads(BENCHMARK.read_text(encoding="utf-8"))
     tabs = st.tabs(
-        [*SECTIONS.values(), "Visual matching ablation", "Threshold sensitivity", "End-to-end runs"]
+        [
+            "M5 evaluation",
+            *SECTIONS.values(),
+            "Visual matching ablation",
+            "Threshold sensitivity",
+            "End-to-end runs",
+        ]
     )
+    with tabs[0]:
+        evaluation_m5.render()
+    tabs = tabs[1:]
     for tab, key in zip(tabs[:3], SECTIONS, strict=True):
         with tab:
             _benchmark(data[key])
@@ -55,7 +64,7 @@ def render() -> None:
 
 def _benchmark(section: dict[str, Any]) -> None:
     if section.get("notice"):
-        st.caption(section["notice"])
+        st.caption(style.md(section["notice"]))
     m = section["metrics"]
     counts = m["counts"]
     cols = st.columns(4)
@@ -226,7 +235,9 @@ def _e2e() -> None:
         with st.expander(
             f"{title}: {s['correct']}/{s['labelled']} labelled claims correct", expanded=True
         ):
-            st.caption(f"{report['notice']} Image evidence: {report['image_evidence_source']}.")
+            st.caption(
+                style.md(f"{report['notice']} Image evidence: {report['image_evidence_source']}.")
+            )
             st.dataframe(
                 [
                     {

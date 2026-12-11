@@ -15,10 +15,7 @@ REPO = Path(__file__).resolve().parents[1]
 
 def _run(command: list[str], cwd: Path, *, capture: bool = False) -> str:
     return (
-        subprocess.run(  # noqa: S603
-            command, cwd=cwd, check=True, text=True, capture_output=capture
-        ).stdout
-        or ""
+        subprocess.run(command, cwd=cwd, check=True, text=True, capture_output=capture).stdout or ""
     )
 
 

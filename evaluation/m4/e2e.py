@@ -66,6 +66,7 @@ def row(run: AnalysisRun, expected: dict[str, Any] | None) -> dict[str, Any]:
         "simulated": run.simulated,
         "live_inference": run.execution.live_inference,
         "live_complete": run.execution.live_complete,
+        "live_status": run.execution.live_status,
         "reevaluated_from_handoff": run.execution.reevaluated_from_handoff,
         "model": run.execution.model,
         "external_requests": run.execution.external_requests,
@@ -241,7 +242,7 @@ def reevaluate(
 def _report(mode: RunMode, rows: list[dict[str, Any]]) -> dict[str, Any]:
     labelled = [r for r in rows if "checks" in r]
     lat = sorted(r["total_ms"] for r in rows if r["total_ms"] is not None)
-    return {
+    report = {
         "format": "vericlaim.e2e.v1",
         "notice": "End-to-end run of the official synthetic claims. Known development labels; "
         "not a measure of real-world accuracy.",
@@ -263,6 +264,18 @@ def _report(mode: RunMode, rows: list[dict[str, Any]]) -> dict[str, Any]:
         },
         "rows": rows,
     }
+    if mode is RunMode.LIVE:
+        calls = [c for r in rows for c in r["provider_calls"]]
+        report["summary"]["live_execution"] = {
+            "notice": "requested mode is live for every claim; this is what actually ran",
+            **{
+                s: sum(r["live_status"] == s for r in rows)
+                for s in ("live_complete", "live_partial", "live_failed", "not_required")
+            },
+            "provider_calls": len(calls),
+            "provider_calls_succeeded": sum(c["outcome"] == "success" for c in calls),
+        }
+    return report
 
 
 def write(report: dict[str, Any], out_dir: Path) -> Path:

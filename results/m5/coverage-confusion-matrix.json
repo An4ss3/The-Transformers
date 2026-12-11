@@ -1,0 +1,317 @@
+{
+  "official_deterministic": {
+    "classes": [
+      "covered",
+      "not_covered",
+      "undetermined"
+    ],
+    "matrix": {
+      "covered": {
+        "covered": 1,
+        "not_covered": 0,
+        "undetermined": 0,
+        "none": 0
+      },
+      "not_covered": {
+        "covered": 0,
+        "not_covered": 1,
+        "undetermined": 0,
+        "none": 0
+      },
+      "undetermined": {
+        "covered": 0,
+        "not_covered": 0,
+        "undetermined": 2,
+        "none": 0
+      }
+    },
+    "per_class": {
+      "covered": {
+        "precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "support": 1
+      },
+      "not_covered": {
+        "precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "support": 1
+      },
+      "undetermined": {
+        "precision": {
+          "value": 1.0,
+          "num": 2,
+          "den": 2
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 2,
+          "den": 2
+        },
+        "support": 2
+      }
+    },
+    "accuracy": {
+      "value": 1.0,
+      "num": 4,
+      "den": 4
+    }
+  },
+  "official_simulation": {
+    "classes": [
+      "covered",
+      "not_covered",
+      "undetermined"
+    ],
+    "matrix": {
+      "covered": {
+        "covered": 1,
+        "not_covered": 0,
+        "undetermined": 0,
+        "none": 0
+      },
+      "not_covered": {
+        "covered": 0,
+        "not_covered": 1,
+        "undetermined": 0,
+        "none": 0
+      },
+      "undetermined": {
+        "covered": 0,
+        "not_covered": 0,
+        "undetermined": 2,
+        "none": 0
+      }
+    },
+    "per_class": {
+      "covered": {
+        "precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "support": 1
+      },
+      "not_covered": {
+        "precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "support": 1
+      },
+      "undetermined": {
+        "precision": {
+          "value": 1.0,
+          "num": 2,
+          "den": 2
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 2,
+          "den": 2
+        },
+        "support": 2
+      }
+    },
+    "accuracy": {
+      "value": 1.0,
+      "num": 4,
+      "den": 4
+    }
+  },
+  "robustness_m3": {
+    "expected_counts": {
+      "covered": 12,
+      "not_covered": 4,
+      "undetermined": 12
+    },
+    "matrix": {
+      "covered": {
+        "covered": 12
+      },
+      "not_covered": {
+        "not_covered": 4
+      },
+      "undetermined": {
+        "undetermined": 12
+      }
+    },
+    "predicted_counts": {
+      "covered": 12,
+      "not_covered": 4,
+      "undetermined": 12
+    }
+  },
+  "generalization_all": {
+    "classes": [
+      "covered",
+      "not_covered",
+      "undetermined"
+    ],
+    "matrix": {
+      "covered": {
+        "covered": 14,
+        "not_covered": 0,
+        "undetermined": 0,
+        "none": 0
+      },
+      "not_covered": {
+        "covered": 0,
+        "not_covered": 10,
+        "undetermined": 0,
+        "none": 0
+      },
+      "undetermined": {
+        "covered": 0,
+        "not_covered": 0,
+        "undetermined": 20,
+        "none": 0
+      }
+    },
+    "per_class": {
+      "covered": {
+        "precision": {
+          "value": 1.0,
+          "num": 14,
+          "den": 14
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 14,
+          "den": 14
+        },
+        "support": 14
+      },
+      "not_covered": {
+        "precision": {
+          "value": 1.0,
+          "num": 10,
+          "den": 10
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 10,
+          "den": 10
+        },
+        "support": 10
+      },
+      "undetermined": {
+        "precision": {
+          "value": 1.0,
+          "num": 20,
+          "den": 20
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 20,
+          "den": 20
+        },
+        "support": 20
+      }
+    },
+    "accuracy": {
+      "value": 1.0,
+      "num": 44,
+      "den": 44
+    }
+  },
+  "generalization_holdout": {
+    "classes": [
+      "covered",
+      "not_covered",
+      "undetermined"
+    ],
+    "matrix": {
+      "covered": {
+        "covered": 12,
+        "not_covered": 0,
+        "undetermined": 0,
+        "none": 0
+      },
+      "not_covered": {
+        "covered": 0,
+        "not_covered": 9,
+        "undetermined": 0,
+        "none": 0
+      },
+      "undetermined": {
+        "covered": 0,
+        "not_covered": 0,
+        "undetermined": 16,
+        "none": 0
+      }
+    },
+    "per_class": {
+      "covered": {
+        "precision": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "support": 12
+      },
+      "not_covered": {
+        "precision": {
+          "value": 1.0,
+          "num": 9,
+          "den": 9
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 9,
+          "den": 9
+        },
+        "support": 9
+      },
+      "undetermined": {
+        "precision": {
+          "value": 1.0,
+          "num": 16,
+          "den": 16
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 16,
+          "den": 16
+        },
+        "support": 16
+      }
+    },
+    "accuracy": {
+      "value": 1.0,
+      "num": 37,
+      "den": 37
+    }
+  }
+}

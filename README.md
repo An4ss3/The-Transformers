@@ -24,10 +24,13 @@ Les commandes de test, les autres modes et les exports sont décrits dans le
 
 ## Résultats vérifiés pour le HackShield 2026
 
-- [Résultats de bout en bout et évaluation M5](results/m5/evaluation.json)
+- [Évaluation M5 de la révision unifiée (porte de publication)](results/m5/evaluation-merged.json)
+- [Benchmark M5 complet : 44 scénarios, acceptation, sécurité, live](docs/M5_EVALUATION.md)
+- [Analyse de l’essai Gemini réel](docs/M5_LIVE_BENCHMARK.md)
+- [Évaluation M5 préliminaire de aa02230, Ubuntu](results/m5/evaluation.json)
 - [Décision JSON de référence](results/example-decision.json)
 - [Protocole et reproduction depuis un clone propre](docs/M5_HANDOFF.md)
-- [Rapport technique PDF](docs/VeriClaim_Rapport_Technique.pdf)
+- [Rapport technique PDF préliminaire (révision aa02230, à mettre à jour en M6)](docs/VeriClaim_Rapport_Technique.pdf)
 - [Guide de démonstration et dossier de rendu](docs/M6_SUBMISSION.md)
 
 Le dépôt conserve le sujet, la grille d’évaluation et les contrats d’échange du kit de départ.

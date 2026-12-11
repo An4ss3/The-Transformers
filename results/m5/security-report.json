@@ -1,0 +1,530 @@
+{
+  "scope": "Local single-user prototype. These tests check specific threats; they do not prove the absence of other vulnerabilities, and prompt-injection resistance is not complete immunity.",
+  "threats": 38,
+  "passed": 38,
+  "tests_run": 70,
+  "rows": [
+    {
+      "area": "input",
+      "threat": "Invalid claim JSON / non-claim content",
+      "mitigation": "Strict UTF-8 JSON parsing; normalizer returns invalid_input",
+      "tests": [
+        "tests/m4/test_uploads.py::test_limits_and_duplicates_are_enforced",
+        "tests/m4/test_uploads.py::test_invalid_claim_content_is_invalid_input"
+      ],
+      "results": {
+        "tests/m4/test_uploads.py::test_limits_and_duplicates_are_enforced": "passed",
+        "tests/m4/test_uploads.py::test_invalid_claim_content_is_invalid_input": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "input",
+      "threat": "Duplicate JSON keys, NaN",
+      "mitigation": "JSON loader rejects duplicates and non-finite numbers",
+      "tests": [
+        "tests/m2/test_normalizer.py::test_json_safety_rejects_duplicate_keys_and_nan"
+      ],
+      "results": {
+        "tests/m2/test_normalizer.py::test_json_safety_rejects_duplicate_keys_and_nan": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "input",
+      "threat": "Invalid or ambiguous dates",
+      "mitigation": "ISO dates only in contracts; ambiguous document dates refused",
+      "tests": [
+        "tests/unit/test_claim.py::test_invalid_date_rejected",
+        "tests/m2/test_document_agent.py::test_ambiguous_or_impossible_dates_rejected"
+      ],
+      "results": {
+        "tests/unit/test_claim.py::test_invalid_date_rejected": "passed",
+        "tests/m2/test_document_agent.py::test_ambiguous_or_impossible_dates_rejected": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "input",
+      "threat": "Negative or invalid amounts",
+      "mitigation": "Non-negative amount types",
+      "tests": [
+        "tests/unit/test_claim.py::test_negative_amount_rejected",
+        "tests/unit/test_claim.py::test_negative_deductible_rejected",
+        "tests/unit/test_decision.py::test_negative_eligible_amount_rejected"
+      ],
+      "results": {
+        "tests/unit/test_claim.py::test_negative_amount_rejected": "passed",
+        "tests/unit/test_claim.py::test_negative_deductible_rejected": "passed",
+        "tests/unit/test_decision.py::test_negative_eligible_amount_rejected": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "input",
+      "threat": "Missing or unknown policy",
+      "mitigation": "Unresolved policy is never scored or covered",
+      "tests": [
+        "tests/m3/test_crosscheck_and_fraud.py::test_missing_documents_and_policy_never_score",
+        "tests/m2/test_form_agent.py::test_policy_register_facts_are_separate_evidence"
+      ],
+      "results": {
+        "tests/m3/test_crosscheck_and_fraud.py::test_missing_documents_and_policy_never_score": "passed",
+        "tests/m2/test_form_agent.py::test_policy_register_facts_are_separate_evidence": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "input",
+      "threat": "Unsupported domain",
+      "mitigation": "Domain enum (auto only)",
+      "tests": [
+        "tests/unit/test_claim.py::test_invalid_domain_rejected"
+      ],
+      "results": {
+        "tests/unit/test_claim.py::test_invalid_domain_rejected": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "input",
+      "threat": "Path traversal",
+      "mitigation": "Containment in attachment roots; plain upload names",
+      "tests": [
+        "tests/m2/test_attachments.py::test_path_traversal_rejected",
+        "tests/m4/test_uploads.py::test_unsafe_attachment_names_are_rejected"
+      ],
+      "results": {
+        "tests/m2/test_attachments.py::test_path_traversal_rejected": "passed",
+        "tests/m4/test_uploads.py::test_unsafe_attachment_names_are_rejected": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "input",
+      "threat": "Absolute paths and external URLs",
+      "mitigation": "Refused by normalizer and AttachmentLoader; never fetched",
+      "tests": [
+        "tests/m2/test_attachments.py::test_absolute_paths_and_uris_rejected",
+        "tests/m4/test_uploads.py::test_references_outside_the_upload_are_never_read"
+      ],
+      "results": {
+        "tests/m2/test_attachments.py::test_absolute_paths_and_uris_rejected": "passed",
+        "tests/m4/test_uploads.py::test_references_outside_the_upload_are_never_read": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "input",
+      "threat": "Unsafe SVG (scripts, external or local resources)",
+      "mitigation": "SVG sanitizer; rendering with no resource access",
+      "tests": [
+        "tests/m2/test_vision_agent.py::test_active_or_external_svg_content_is_rejected",
+        "tests/m2/test_vision_agent.py::test_svg_cannot_reference_local_or_remote_resources",
+        "tests/m2/test_vision_agent.py::test_svg_next_to_a_real_local_file_is_still_rejected"
+      ],
+      "results": {
+        "tests/m2/test_vision_agent.py::test_active_or_external_svg_content_is_rejected": "passed",
+        "tests/m2/test_vision_agent.py::test_svg_cannot_reference_local_or_remote_resources": "passed",
+        "tests/m2/test_vision_agent.py::test_svg_next_to_a_real_local_file_is_still_rejected": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "input",
+      "threat": "Oversized files",
+      "mitigation": "Per-kind byte limits before and during reads; upload limits",
+      "tests": [
+        "tests/m2/test_attachments.py::test_oversized_file_rejected",
+        "tests/m2/test_vision_agent.py::test_malformed_or_oversized_svg_is_rejected"
+      ],
+      "results": {
+        "tests/m2/test_attachments.py::test_oversized_file_rejected": "passed",
+        "tests/m2/test_vision_agent.py::test_malformed_or_oversized_svg_is_rejected": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "input",
+      "threat": "Image decompression bombs",
+      "mitigation": "Pixel limit checked before decoding",
+      "tests": [
+        "tests/m2/test_vision_agent.py::test_decompression_bombs_are_rejected_before_decoding"
+      ],
+      "results": {
+        "tests/m2/test_vision_agent.py::test_decompression_bombs_are_rejected_before_decoding": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "input",
+      "threat": "Corrupted or empty documents",
+      "mitigation": "Explicit extraction errors, no guessed values",
+      "tests": [
+        "tests/m2/test_document_agent.py::test_corrupted_and_empty_pdf"
+      ],
+      "results": {
+        "tests/m2/test_document_agent.py::test_corrupted_and_empty_pdf": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "ai_extraction",
+      "threat": "Prompt injection in document content",
+      "mitigation": "Document text never changes configuration or rules; AI values need a verbatim quote",
+      "tests": [
+        "tests/m2/test_m2_security.py::test_document_text_cannot_change_configuration",
+        "tests/m2/test_document_agent.py::test_ai_fallback_rejects_injected_values_without_supporting_quote",
+        "tests/m5/test_security_m5.py::test_document_instructions_do_not_change_the_decision"
+      ],
+      "results": {
+        "tests/m2/test_m2_security.py::test_document_text_cannot_change_configuration": "passed",
+        "tests/m2/test_document_agent.py::test_ai_fallback_rejects_injected_values_without_supporting_quote": "passed",
+        "tests/m5/test_security_m5.py::test_document_instructions_do_not_change_the_decision": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "ai_extraction",
+      "threat": "Hallucinated quotations",
+      "mitigation": "Quotes must occur in the document",
+      "tests": [
+        "tests/m2/test_document_agent.py::test_ai_fallback_rejects_quotes_absent_from_the_document"
+      ],
+      "results": {
+        "tests/m2/test_document_agent.py::test_ai_fallback_rejects_quotes_absent_from_the_document": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "ai_extraction",
+      "threat": "Invalid structured model output",
+      "mitigation": "Strict schema validation; invalid output produces no evidence",
+      "tests": [
+        "tests/m2/test_gemini_provider.py::test_invalid_responses_are_rejected",
+        "tests/m2/test_vision_generation_schema.py::test_schema_invalid_output_produces_no_evidence",
+        "tests/m2/test_vision_agent.py::test_invalid_provider_output_produces_no_evidence"
+      ],
+      "results": {
+        "tests/m2/test_gemini_provider.py::test_invalid_responses_are_rejected": "passed",
+        "tests/m2/test_vision_generation_schema.py::test_schema_invalid_output_produces_no_evidence": "passed",
+        "tests/m2/test_vision_agent.py::test_invalid_provider_output_produces_no_evidence": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "ai_extraction",
+      "threat": "Invented damage categories or part codes",
+      "mitigation": "Closed vocabularies after generation",
+      "tests": [
+        "tests/m2/test_vision_generation_schema.py::test_invalid_values_are_rejected_after_generation",
+        "tests/m2/test_vision_generation_schema.py::test_invalid_view_and_visible_part_codes_rejected"
+      ],
+      "results": {
+        "tests/m2/test_vision_generation_schema.py::test_invalid_values_are_rejected_after_generation": "passed",
+        "tests/m2/test_vision_generation_schema.py::test_invalid_view_and_visible_part_codes_rejected": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "ai_extraction",
+      "threat": "Invalid bounding boxes",
+      "mitigation": "Rectangle and range checks; box only for visible damage",
+      "tests": [
+        "tests/m2/test_vision_agent.py::test_inconsistent_vision_fields_are_rejected",
+        "tests/m2/test_vision_agent.py::test_invalid_provider_output_produces_no_evidence"
+      ],
+      "results": {
+        "tests/m2/test_vision_agent.py::test_inconsistent_vision_fields_are_rejected": "passed",
+        "tests/m2/test_vision_agent.py::test_invalid_provider_output_produces_no_evidence": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "ai_extraction",
+      "threat": "Provider timeout, rate limiting, unavailability",
+      "mitigation": "Bounded retries; explicit degraded state; no simulated substitution",
+      "tests": [
+        "tests/m2/test_gemini_provider.py::test_retry_limit_is_enforced",
+        "tests/m5/test_security_m5.py::test_provider_failures_degrade_without_simulated_substitution"
+      ],
+      "results": {
+        "tests/m2/test_gemini_provider.py::test_retry_limit_is_enforced": "passed",
+        "tests/m5/test_security_m5.py::test_provider_failures_degrade_without_simulated_substitution": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "ai_extraction",
+      "threat": "Budget exhaustion",
+      "mitigation": "Hard global attempt cap; refused calls are not sent",
+      "tests": [
+        "tests/m2/test_gemini_provider.py::test_budget_charges_failed_attempts_and_never_exceeds_cap",
+        "tests/m4/test_release_checks.py::test_live_benchmark_budget_is_global"
+      ],
+      "results": {
+        "tests/m2/test_gemini_provider.py::test_budget_charges_failed_attempts_and_never_exceeds_cap": "passed",
+        "tests/m4/test_release_checks.py::test_live_benchmark_budget_is_global": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "reasoning",
+      "threat": "Fabricated evidence IDs",
+      "mitigation": "TrustGate L2 referential check",
+      "tests": [
+        "tests/unit/test_trustgate.py::test_invented_citation_rejected",
+        "tests/unit/test_trustgate.py::test_dangling_reasoning_reference_rejected"
+      ],
+      "results": {
+        "tests/unit/test_trustgate.py::test_invented_citation_rejected": "passed",
+        "tests/unit/test_trustgate.py::test_dangling_reasoning_reference_rejected": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "reasoning",
+      "threat": "Duplicate evidence",
+      "mitigation": "Unique IDs enforced in store and snapshot",
+      "tests": [
+        "tests/integration/test_snapshot.py::test_reload_rejects_duplicate_evidence_ids",
+        "tests/unit/test_trustgate.py::test_store_duplicates_and_dangling_refs_reported"
+      ],
+      "results": {
+        "tests/integration/test_snapshot.py::test_reload_rejects_duplicate_evidence_ids": "passed",
+        "tests/unit/test_trustgate.py::test_store_duplicates_and_dangling_refs_reported": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "reasoning",
+      "threat": "Irrelevant but existing citations / wrong clause",
+      "mitigation": "TrustGate L3 citation catalog",
+      "tests": [
+        "tests/m3/test_judge_and_trustgate.py::test_l3_rejects_an_unrelated_existing_citation",
+        "tests/m3/test_judge_and_trustgate.py::test_l3_rejects_unknown_rules_and_missing_required_clause"
+      ],
+      "results": {
+        "tests/m3/test_judge_and_trustgate.py::test_l3_rejects_an_unrelated_existing_citation": "passed",
+        "tests/m3/test_judge_and_trustgate.py::test_l3_rejects_unknown_rules_and_missing_required_clause": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "reasoning",
+      "threat": "Unsupported coverage",
+      "mitigation": "L3 recomputes coverage conditions",
+      "tests": [
+        "tests/m3/test_judge_and_trustgate.py::test_l3_rejects_coverage_flip",
+        "tests/m3/test_judge_and_trustgate.py::test_l3_rejects_unsupported_contractual_conclusion"
+      ],
+      "results": {
+        "tests/m3/test_judge_and_trustgate.py::test_l3_rejects_coverage_flip": "passed",
+        "tests/m3/test_judge_and_trustgate.py::test_l3_rejects_unsupported_contractual_conclusion": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "reasoning",
+      "threat": "Altered fraud contribution",
+      "mitigation": "L3 recomputes the index from configured weights",
+      "tests": [
+        "tests/m3/test_judge_and_trustgate.py::test_l3_rejects_an_altered_fraud_contribution"
+      ],
+      "results": {
+        "tests/m3/test_judge_and_trustgate.py::test_l3_rejects_an_altered_fraud_contribution": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "reasoning",
+      "threat": "Incorrect eligible amount",
+      "mitigation": "L3 recomputes min(declared, documented) - deductible",
+      "tests": [
+        "tests/m3/test_judge_and_trustgate.py::test_l3_rejects_altered_eligible_amount"
+      ],
+      "results": {
+        "tests/m3/test_judge_and_trustgate.py::test_l3_rejects_altered_eligible_amount": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "reasoning",
+      "threat": "Invalid automatic routing",
+      "mitigation": "L3 route checks (concern, prerequisites, contested exclusion)",
+      "tests": [
+        "tests/m3/test_judge_and_trustgate.py::test_l3_rejects_automatic_when_prerequisites_are_missing",
+        "tests/m5/test_regressions.py::test_l3_rejects_automatic_contested_exclusion"
+      ],
+      "results": {
+        "tests/m3/test_judge_and_trustgate.py::test_l3_rejects_automatic_when_prerequisites_are_missing": "passed",
+        "tests/m5/test_regressions.py::test_l3_rejects_automatic_contested_exclusion": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "reasoning",
+      "threat": "Snapshot mutation or tampering",
+      "mitigation": "Frozen models and content digest",
+      "tests": [
+        "tests/integration/test_snapshot.py::test_nested_data_cannot_be_mutated",
+        "tests/integration/test_snapshot.py::test_tampering_is_detected"
+      ],
+      "results": {
+        "tests/integration/test_snapshot.py::test_nested_data_cannot_be_mutated": "passed",
+        "tests/integration/test_snapshot.py::test_tampering_is_detected": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "reasoning",
+      "threat": "Unsupported duplicate-history metadata",
+      "mitigation": "Reuse context verified against snapshot evidence; unverifiable issue not scored",
+      "tests": [
+        "tests/m3/test_closure.py::test_fabricated_reuse_issue_is_not_scored_and_fails_safe",
+        "tests/m3/test_closure.py::test_fabricated_reuse_signal_is_rejected_by_l3"
+      ],
+      "results": {
+        "tests/m3/test_closure.py::test_fabricated_reuse_issue_is_not_scored_and_fails_safe": "passed",
+        "tests/m3/test_closure.py::test_fabricated_reuse_signal_is_rejected_by_l3": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "reasoning",
+      "threat": "Arbiter reading raw files",
+      "mitigation": "BlindJudge accepts only the validated snapshot",
+      "tests": [
+        "tests/integration/test_snapshot.py::test_blind_judge_rejects_anything_but_a_snapshot",
+        "tests/m3/test_judge_and_trustgate.py::test_judge_rejects_raw_inputs"
+      ],
+      "results": {
+        "tests/integration/test_snapshot.py::test_blind_judge_rejects_anything_but_a_snapshot": "passed",
+        "tests/m3/test_judge_and_trustgate.py::test_judge_rejects_raw_inputs": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "application",
+      "threat": "Hypothetical decision publication",
+      "mitigation": "published requires decided, L3-validated, not hypothetical",
+      "tests": [
+        "tests/m4/test_release_checks.py::test_hypothetical_result_is_never_publishable"
+      ],
+      "results": {
+        "tests/m4/test_release_checks.py::test_hypothetical_result_is_never_publishable": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "application",
+      "threat": "Simulated output presented as genuine",
+      "mitigation": "Markers in evidence, run, filenames; example refuses simulated runs",
+      "tests": [
+        "tests/m4/test_pipeline.py::test_simulation_markers_propagate",
+        "tests/m4/test_release_checks.py::test_simulated_run_cannot_become_the_example"
+      ],
+      "results": {
+        "tests/m4/test_pipeline.py::test_simulation_markers_propagate": "passed",
+        "tests/m4/test_release_checks.py::test_simulated_run_cannot_become_the_example": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "application",
+      "threat": "Session data leakage",
+      "mitigation": "Per-session run store; run IDs random",
+      "tests": [
+        "tests/m5/test_security_m5.py::test_sessions_do_not_share_runs",
+        "tests/m4/test_pipeline.py::test_runs_are_isolated_and_storage_is_bounded"
+      ],
+      "results": {
+        "tests/m5/test_security_m5.py::test_sessions_do_not_share_runs": "passed",
+        "tests/m4/test_pipeline.py::test_runs_are_isolated_and_storage_is_bounded": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "application",
+      "threat": "Credential leakage",
+      "mitigation": "SecretStr; output scans; repository key scan",
+      "tests": [
+        "tests/m4/test_pipeline.py::test_secret_never_appears_in_outputs",
+        "tests/m2/test_m2_security.py::test_configured_key_never_reaches_outputs",
+        "tests/security/test_config_and_secrets.py::test_repository_sources_contain_no_api_keys"
+      ],
+      "results": {
+        "tests/m4/test_pipeline.py::test_secret_never_appears_in_outputs": "passed",
+        "tests/m2/test_m2_security.py::test_configured_key_never_reaches_outputs": "passed",
+        "tests/security/test_config_and_secrets.py::test_repository_sources_contain_no_api_keys": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "application",
+      "threat": "Repeated inference on UI reruns",
+      "mitigation": "Provider created only on explicit Analyze",
+      "tests": [
+        "tests/m4/test_release_checks.py::test_ui_reruns_never_call_the_provider_again",
+        "tests/m5/test_acceptance.py::test_at17_session_and_quota"
+      ],
+      "results": {
+        "tests/m4/test_release_checks.py::test_ui_reruns_never_call_the_provider_again": "passed",
+        "tests/m5/test_acceptance.py::test_at17_session_and_quota": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "application",
+      "threat": "Unsafe rendering of untrusted content",
+      "mitigation": "All dynamic text Markdown-escaped; HTML only for static CSS",
+      "tests": [
+        "tests/m5/test_security_m5.py::test_untrusted_text_is_never_rendered_as_markdown",
+        "tests/m4/test_cli_and_static.py::test_ui_never_calls_the_judge_or_renders_untrusted_html"
+      ],
+      "results": {
+        "tests/m5/test_security_m5.py::test_untrusted_text_is_never_rendered_as_markdown": "passed",
+        "tests/m4/test_cli_and_static.py::test_ui_never_calls_the_judge_or_renders_untrusted_html": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "application",
+      "threat": "Oversized API requests and invalid run IDs",
+      "mitigation": "64 KiB body limit; run ID pattern",
+      "tests": [
+        "tests/m4/test_api.py::test_errors_are_structured"
+      ],
+      "results": {
+        "tests/m4/test_api.py::test_errors_are_structured": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "application",
+      "threat": "Public network exposure",
+      "mitigation": "Streamlit and API bind to 127.0.0.1",
+      "tests": [
+        "tests/m4/test_cli_and_static.py::test_streamlit_and_api_default_to_localhost"
+      ],
+      "results": {
+        "tests/m4/test_cli_and_static.py::test_streamlit_and_api_default_to_localhost": "passed"
+      },
+      "status": "PASS"
+    },
+    {
+      "area": "application",
+      "threat": "No network access in default runs",
+      "mitigation": "Socket guards in tests",
+      "tests": [
+        "tests/m2/test_m2_security.py::test_default_runs_make_no_network_request",
+        "tests/m3/test_service_replay_whatif.py::test_m3_makes_no_network_call"
+      ],
+      "results": {
+        "tests/m2/test_m2_security.py::test_default_runs_make_no_network_request": "passed",
+        "tests/m3/test_service_replay_whatif.py::test_m3_makes_no_network_call": "passed"
+      },
+      "status": "PASS"
+    }
+  ]
+}

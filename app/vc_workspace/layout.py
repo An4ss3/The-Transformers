@@ -220,7 +220,7 @@ def _run(job, message: str) -> None:  # type: ignore[no-untyped-def]
             try:
                 run = job()
             except UploadError as exc:
-                status.update(label=f"Import rejected: {exc}", state="error")
+                status.update(label="Import rejected: " + style.md(exc), state="error")
                 return
             elapsed = (time.perf_counter() - t0) * 1000
             ok = run.status is RunStatus.DECIDED

@@ -1,0 +1,44 @@
+{
+  "reference": "vericlaim-m5-official-extraction-reference",
+  "version": 1,
+  "method": "Written by hand from the official source files (data/synthetic-dataset/claims.json, data/synthetic-dataset/policies.json, data/sample-claim/claim.json, data/sample-claim/repair-estimate.txt, data/sample-claim/*.svg) without running VeriClaim. null = the source does not state the field (an extracted value would be unsupported). Part names use the M2 vocabulary (docs/M2_EVIDENCE_VOCABULARY.md). Lines are 1-based lines of repair-estimate.txt.",
+  "absent_vs_unknown": "null means 'not stated in the source'. Policy fields of CLM-DEMO-001 that come only from the unresolved register are null; the embedded policy block states coverage and deductible.",
+  "claims": {
+    "CLM-DEMO-001": {
+      "form": {"claim_id": "CLM-DEMO-001", "incident_type": null, "incident_date": "2026-11-17", "declared_amount": 1850, "currency": "EUR", "policy_id": "POL-SYN-001", "policy_start_date": null, "policy_end_date": null, "policy_coverages": ["collision_damage"], "policy_deductible": 300},
+      "documents": [{"file": "repair-estimate.txt", "document_type": "repair_estimate", "estimate_reference": "DEV-001", "estimate_date": "2026-11-18", "repair_amount": 1850, "currency": "EUR", "amount_basis": "TTC", "repair_parts": ["left_front_door", "left_front_fender"], "repair_operations": null, "lines": {"document_type": 1, "estimate_reference": 2, "repair_parts": 4, "repair_amount": 5, "estimate_date": 6}}]
+    },
+    "CLM-SYN-001": {
+      "form": {"claim_id": "CLM-SYN-001", "incident_type": "collision", "incident_date": "2026-11-17", "declared_amount": 1850, "currency": "EUR", "policy_id": "POL-SYN-AUTO-001", "policy_start_date": "2026-01-01", "policy_end_date": "2026-12-31", "policy_coverages": ["collision_damage", "glass", "theft"], "policy_deductible": 300},
+      "documents": [{"file": "repair-estimate.txt", "document_type": "repair_estimate", "estimate_reference": "DEV-001", "estimate_date": "2026-11-18", "repair_amount": 1850, "currency": "EUR", "amount_basis": "TTC", "repair_parts": ["left_front_door", "left_front_fender"], "repair_operations": null, "lines": {"document_type": 1, "estimate_reference": 2, "repair_parts": 4, "repair_amount": 5, "estimate_date": 6}}]
+    },
+    "CLM-SYN-002": {
+      "form": {"claim_id": "CLM-SYN-002", "incident_type": "collision", "incident_date": "2026-11-20", "declared_amount": 4200, "currency": "EUR", "policy_id": "POL-SYN-AUTO-002", "policy_start_date": "2026-01-01", "policy_end_date": "2026-12-31", "policy_coverages": ["collision_damage", "glass", "theft"], "policy_deductible": 500},
+      "documents": []
+    },
+    "CLM-SYN-003": {
+      "form": {"claim_id": "CLM-SYN-003", "incident_type": "collision", "incident_date": "2026-11-25", "declared_amount": 9800, "currency": "EUR", "policy_id": "POL-SYN-AUTO-003", "policy_start_date": "2026-06-01", "policy_end_date": "2026-12-31", "policy_coverages": ["collision_damage"], "policy_deductible": 750},
+      "documents": [{"file": "repair-estimate.txt", "document_type": "repair_estimate", "estimate_reference": "DEV-001", "estimate_date": "2026-11-18", "repair_amount": 1850, "currency": "EUR", "amount_basis": "TTC", "repair_parts": ["left_front_door", "left_front_fender"], "repair_operations": null, "lines": {"document_type": 1, "estimate_reference": 2, "repair_parts": 4, "repair_amount": 5, "estimate_date": 6}}]
+    },
+    "CLM-SYN-004": {
+      "form": {"claim_id": "CLM-SYN-004", "incident_type": "mechanical_failure", "incident_date": "2026-11-28", "declared_amount": 3100, "currency": "EUR", "policy_id": "POL-SYN-AUTO-004", "policy_start_date": "2026-01-01", "policy_end_date": "2026-12-31", "policy_coverages": ["third_party_liability"], "policy_deductible": 0},
+      "documents": [{"file": "repair-estimate.txt", "document_type": "repair_estimate", "estimate_reference": "DEV-001", "estimate_date": "2026-11-18", "repair_amount": 1850, "currency": "EUR", "amount_basis": "TTC", "repair_parts": ["left_front_door", "left_front_fender"], "repair_operations": null, "lines": {"document_type": 1, "estimate_reference": 2, "repair_parts": 4, "repair_amount": 5, "estimate_date": 6}}]
+    }
+  },
+  "vision": {
+    "damage-left-side.svg": {
+      "source": "SVG geometry (the red dashed region is path M465 280 L620 280 L620 395 L465 395) and the official reference data/sample-claim/expected-evidence-store.json (ev-image-left-side-damage: 'portiere avant gauche', severity moderate). The SVG title/desc/text labels state the same zone; they are removed before inference.",
+      "damage_present": true,
+      "part": "left_front_door",
+      "part_family": "door",
+      "zone": "side",
+      "side": "left",
+      "position": "front",
+      "severity": "moderate",
+      "bbox": {"x_min": 0.3875, "y_min": 0.4, "x_max": 0.5167, "y_max": 0.5643},
+      "notes": "Side and front/rear position come from the official reference text, not from the drawing: the label-free drawing has no unambiguous cue for them (see docs/M2_LIVE_VALIDATION.md)."
+    },
+    "damage-front-bumper.svg": {"source": "official reference ev-image-front-bumper-clear", "damage_present": false},
+    "damage-rear-view.svg": {"source": "official reference ev-image-rear-view-clear", "damage_present": false}
+  }
+}

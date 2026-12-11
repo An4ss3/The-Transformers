@@ -1,0 +1,996 @@
+{
+  "default": {
+    "low_below": 0.3,
+    "high_at_or_above": 0.65
+  },
+  "rationale": "0.30 / 0.65 were proposed by the supervisor in M3 and kept: 0.65 is the sum of the financial (0.35) and chronological (0.30) weights, i.e. two independent material anomalies of the strongest categories. They were set with the four official labels known and are experimental.",
+  "grid": [
+    {
+      "low_below": 0.2,
+      "high_at_or_above": 0.45,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.2,
+      "high_at_or_above": 0.5,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.2,
+      "high_at_or_above": 0.55,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.2,
+      "high_at_or_above": 0.6,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.2,
+      "high_at_or_above": 0.65,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.2,
+      "high_at_or_above": 0.7,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.8636,
+          "num": 38,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 6,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 0.1429,
+            "num": 1,
+            "den": 7
+          },
+          "f1": 0.2501
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 0.9714,
+        "num": 34,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.2,
+      "high_at_or_above": 0.75,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.8636,
+          "num": 38,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 6,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 0.1429,
+            "num": 1,
+            "den": 7
+          },
+          "f1": 0.2501
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 0.9714,
+        "num": 34,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.3,
+      "high_at_or_above": 0.45,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.3,
+      "high_at_or_above": 0.5,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.3,
+      "high_at_or_above": 0.55,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.3,
+      "high_at_or_above": 0.6,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.3,
+      "high_at_or_above": 0.65,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.3,
+      "high_at_or_above": 0.7,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.8636,
+          "num": 38,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 6,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 0.1429,
+            "num": 1,
+            "den": 7
+          },
+          "f1": 0.2501
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 0.9714,
+        "num": 34,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.3,
+      "high_at_or_above": 0.75,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.8636,
+          "num": 38,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 6,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 0.1429,
+            "num": 1,
+            "den": 7
+          },
+          "f1": 0.2501
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 0.9714,
+        "num": 34,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.4,
+      "high_at_or_above": 0.45,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.4,
+      "high_at_or_above": 0.5,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.4,
+      "high_at_or_above": 0.55,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.4,
+      "high_at_or_above": 0.6,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.4,
+      "high_at_or_above": 0.65,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.9773,
+          "num": 43,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 6,
+            "den": 6
+          },
+          "recall": {
+            "value": 0.8571,
+            "num": 6,
+            "den": 7
+          },
+          "f1": 0.9231
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 1.0,
+        "num": 35,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.4,
+      "high_at_or_above": 0.7,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.8636,
+          "num": 38,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 6,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 0.1429,
+            "num": 1,
+            "den": 7
+          },
+          "f1": 0.2501
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 0.9714,
+        "num": 34,
+        "den": 35
+      }
+    },
+    {
+      "low_below": 0.4,
+      "high_at_or_above": 0.75,
+      "generalization": {
+        "cases": 44,
+        "routing_accuracy": {
+          "value": 0.8636,
+          "num": 38,
+          "den": 44
+        },
+        "review_rate": {
+          "value": 0.5,
+          "num": 22,
+          "den": 44
+        },
+        "automatic_decision_accuracy": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "fraud": {
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 6,
+            "tn": 33,
+            "abstained_negatives": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 0.1429,
+            "num": 1,
+            "den": 7
+          },
+          "f1": 0.2501
+        }
+      },
+      "m3_official_and_robustness_all_correct": {
+        "value": 0.9714,
+        "num": 34,
+        "den": 35
+      }
+    }
+  ]
+}

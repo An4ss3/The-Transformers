@@ -19,6 +19,7 @@ from vericlaim.core.evidence import MissingEvidence
 from vericlaim.reasoning.service import ReasoningResult
 
 RUN_ID_PATTERN = r"^run-[0-9a-f]{12}$"
+LiveStatus = Literal["live_complete", "live_partial", "live_failed", "not_required"]
 
 
 class RunMode(StrEnum):
@@ -106,6 +107,22 @@ class ExecutionInfo(ContractModel):
     external_requests: int = 0
     live_complete: bool = False
     """Live only: every provider call succeeded and every image was analysed."""
+    live_status: LiveStatus | None = None
+    """Live only: what actually happened to the modalities that need a model.
+
+    * ``live_complete`` (marker LIVE): every required inference succeeded;
+    * ``live_partial`` (LIVE-PARTIAL): at least one genuine call succeeded, another required
+      one did not;
+    * ``live_failed`` (LIVE-DEGRADED): inference was required (an image, a scanned or
+      incompletely parsed document, a provider call) and none succeeded, including when no
+      provider is configured;
+    * ``not_required`` (LIVE-NO-CALL): nothing needed a model, so no request was sent and no
+      modality is missing.
+
+    Handoffs that carry ``live_no_call_needed`` (written by the extraction agents) decide
+    ``not_required`` directly; older handoffs without the field use a conservative
+    derivation (no image, no provider call, no agent error). ``requested_mode`` keeps what
+    was asked; this field records what was executed. ``None`` outside live mode."""
     reevaluated_from_handoff: bool = False
     """M3 re-run on a saved handoff; no provider call happened in this run."""
 
@@ -202,7 +219,9 @@ class AnalysisRun(ContractModel):
         if self.execution.live_inference:
             return "LIVE" if self.execution.live_complete else "LIVE-PARTIAL"
         if self.execution.requested_mode is RunMode.LIVE:
-            if self.handoff and self.handoff.live_no_call_needed:
+            if self.execution.live_status == "not_required" or (
+                self.handoff is not None and self.handoff.live_no_call_needed
+            ):
                 return "LIVE-NO-CALL"
             return "LIVE-DEGRADED"
         return "DETERMINISTIC"

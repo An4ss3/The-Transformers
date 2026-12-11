@@ -1,0 +1,55 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='750' height='490' viewBox='0 0 750 490'>
+<rect width='750' height='490' fill='white'/>
+<text x='24.0' y='32.0' font-family='Helvetica, Arial, sans-serif' font-size='18' fill='#102A43' text-anchor='start' font-weight='bold'>Threshold sensitivity (low threshold 0.30)</text>
+<text x='24.0' y='54.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748B' text-anchor='start' font-weight='normal'>44 generalization scenarios, same records for every threshold</text>
+<line x1='70' y1='390.0' x2='690' y2='390.0' stroke='#E2E8F0'/>
+<text x='62.0' y='394.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>0.00</text>
+<line x1='70' y1='315.0' x2='690' y2='315.0' stroke='#E2E8F0'/>
+<text x='62.0' y='319.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>0.25</text>
+<line x1='70' y1='240.0' x2='690' y2='240.0' stroke='#E2E8F0'/>
+<text x='62.0' y='244.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>0.50</text>
+<line x1='70' y1='165.0' x2='690' y2='165.0' stroke='#E2E8F0'/>
+<text x='62.0' y='169.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>0.75</text>
+<line x1='70' y1='90.0' x2='690' y2='90.0' stroke='#E2E8F0'/>
+<text x='62.0' y='94.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>1.00</text>
+<text x='70.0' y='408.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='middle' font-weight='normal'>0.45</text>
+<text x='173.3' y='408.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='middle' font-weight='normal'>0.50</text>
+<text x='276.7' y='408.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='middle' font-weight='normal'>0.55</text>
+<text x='380.0' y='408.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='middle' font-weight='normal'>0.60</text>
+<text x='483.3' y='408.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='middle' font-weight='normal'>0.65</text>
+<text x='586.7' y='408.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='middle' font-weight='normal'>0.70</text>
+<text x='690.0' y='408.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='middle' font-weight='normal'>0.75</text>
+<line x1='483.3' y1='90' x2='483.3' y2='390' stroke='#DC2626' stroke-dasharray='6 4'/>
+<text x='487.3' y='102.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#DC2626' text-anchor='start' font-weight='normal'>current</text>
+<polyline fill='none' stroke='#2563EB' stroke-width='2.5' points='70.0,132.9 173.3,132.9 276.7,132.9 380.0,132.9 483.3,132.9 586.7,347.1 690.0,347.1'/>
+<circle cx='70.0' cy='132.9' r='4' fill='#2563EB'/>
+<circle cx='173.3' cy='132.9' r='4' fill='#2563EB'/>
+<circle cx='276.7' cy='132.9' r='4' fill='#2563EB'/>
+<circle cx='380.0' cy='132.9' r='4' fill='#2563EB'/>
+<circle cx='483.3' cy='132.9' r='4' fill='#2563EB'/>
+<circle cx='586.7' cy='347.1' r='4' fill='#2563EB'/>
+<circle cx='690.0' cy='347.1' r='4' fill='#2563EB'/>
+<rect x='70' y='450' width='12' height='12' fill='#2563EB'/>
+<text x='88.0' y='460.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#102A43' text-anchor='start' font-weight='normal'>fraud recall (gen.)</text>
+<polyline fill='none' stroke='#059669' stroke-width='2.5' points='70.0,90.0 173.3,90.0 276.7,90.0 380.0,90.0 483.3,90.0 586.7,90.0 690.0,90.0'/>
+<circle cx='70.0' cy='90.0' r='4' fill='#059669'/>
+<circle cx='173.3' cy='90.0' r='4' fill='#059669'/>
+<circle cx='276.7' cy='90.0' r='4' fill='#059669'/>
+<circle cx='380.0' cy='90.0' r='4' fill='#059669'/>
+<circle cx='483.3' cy='90.0' r='4' fill='#059669'/>
+<circle cx='586.7' cy='90.0' r='4' fill='#059669'/>
+<circle cx='690.0' cy='90.0' r='4' fill='#059669'/>
+<rect x='260' y='450' width='12' height='12' fill='#059669'/>
+<text x='278.0' y='460.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#102A43' text-anchor='start' font-weight='normal'>fraud precision (gen.)</text>
+<polyline fill='none' stroke='#D97706' stroke-width='2.5' points='70.0,96.8 173.3,96.8 276.7,96.8 380.0,96.8 483.3,96.8 586.7,130.9 690.0,130.9'/>
+<circle cx='70.0' cy='96.8' r='4' fill='#D97706'/>
+<circle cx='173.3' cy='96.8' r='4' fill='#D97706'/>
+<circle cx='276.7' cy='96.8' r='4' fill='#D97706'/>
+<circle cx='380.0' cy='96.8' r='4' fill='#D97706'/>
+<circle cx='483.3' cy='96.8' r='4' fill='#D97706'/>
+<circle cx='586.7' cy='130.9' r='4' fill='#D97706'/>
+<circle cx='690.0' cy='130.9' r='4' fill='#D97706'/>
+<rect x='450' y='450' width='12' height='12' fill='#D97706'/>
+<text x='468.0' y='460.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#102A43' text-anchor='start' font-weight='normal'>routing accuracy (gen.)</text>
+<text x='380.0' y='430.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#64748B' text-anchor='middle' font-weight='normal'>high-concern threshold</text>
+</svg>

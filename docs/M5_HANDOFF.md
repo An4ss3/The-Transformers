@@ -75,11 +75,12 @@ The fresh-checkout run executes the full regression suite, including these exist
 Optional replay with sanitized M4 live handoffs.
 
 ```powershell
-uv run python scripts/m5_evaluate.py --from-handoffs results/m4/live --out results/tmp/m5-live-replay.json
+uv run python scripts/m5_evaluate.py --from-handoffs results/m5/live-baseline/run-01/live --out results/tmp/m5-live-replay.json
 ```
 
 Replay reuses recorded extraction and makes zero new model requests. The replay section is
 separate from offline release checks. It includes original recorded request counts and is not
 a fresh measurement of image extraction, provider latency or billing. The original benchmark
-and handoffs should remain available for comparison. With no saved artifacts the report
+and handoffs should remain available for comparison. The canonical, hash-verified copy of
+the first genuine live run is `results/m5/live-baseline/run-01/` (see `M5_LIVE_BENCHMARK.md`). With no saved artifacts the report
 records `not_provided`.

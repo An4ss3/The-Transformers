@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "undetermined",
+  "route": "human_review",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-type",
+    "ev-policy-record-coverages",
+    "ev-pdf-att-2-repair-parts",
+    "ev-image-att-1-obs-right-rear-door",
+    "ev-contract-c-01",
+    "ev-form-declared-amount",
+    "ev-pdf-att-2-repair-amount",
+    "ev-form-incident-date",
+    "ev-pdf-att-2-estimate-date",
+    "C-01"
+  ],
+  "confidence": 0.42,
+  "needs_human_review": true,
+  "explanation": "Consistency of the reported damage with the declared event is not established (VIS-001). FraudDNA index 0.0 (low concern; heuristic, not a probability) from no eligible signal."
+}

@@ -342,6 +342,15 @@ class RuleSemanticValidator:
                     )
                 )
         else:
+            # Only C-01 defines coverage conditions (for collision); a covered incident type
+            # without a defining clause is an unresolved contractual question.
+            no_defining_clause = (
+                isinstance(itype, str)
+                and itype != "collision"
+                and REQUIRED_COVERAGE.get(itype) is not None
+                and coverages is not None
+                and REQUIRED_COVERAGE[itype] in coverages
+            )
             reason = (
                 m3_gaps
                 or store.consistency_issues
@@ -351,6 +360,7 @@ class RuleSemanticValidator:
                 or coverages is None
                 or start is None
                 or end is None
+                or no_defining_clause
             )
             if not reason:
                 issues.append(
@@ -377,6 +387,27 @@ class RuleSemanticValidator:
                         "automatic route requires an evaluated low-concern fraud assessment",
                     )
                 )
+            if decision.coverage_decision is CoverageDecision.NOT_COVERED:
+                # A C-02 exclusion contested by a document (DOC-001 contradiction) is not
+                # automatic when the policy would cover the collision the document suggests.
+                cov_ev = self._first(list(store.evidences), "policy_coverages")
+                coverages = tuple(_value(cov_ev) or ()) if cov_ev is not None else ()
+                contested = any(
+                    i.rule_id == "DOC-001" and i.severity is Severity.HIGH
+                    for i in store.consistency_issues
+                )
+                if (
+                    any(r.rule_id == "C-02" for r in decision.reasoning)
+                    and contested
+                    and "collision_damage" in coverages
+                ):
+                    issues.append(
+                        _issue(
+                            "route",
+                            "automatic C-02 exclusion although a document contests the declared "
+                            "event and the policy covers collision damage",
+                        )
+                    )
             if decision.coverage_decision is CoverageDecision.COVERED:
                 gaps = [
                     m.requirement_id

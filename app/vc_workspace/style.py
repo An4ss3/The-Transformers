@@ -48,8 +48,10 @@ MARKER = {
     "SIMULATED": ("SIMULATED evidence", "violet"),
     "LIVE": ("Live Gemini inference (all calls succeeded)", "green"),
     "LIVE-PARTIAL": ("Live Gemini: some calls failed or images not analysed", "orange"),
+    "LIVE-DEGRADED": ("Live requested: required model inference failed", "orange"),
     "LIVE-NO-CALL": ("Live requested: no model inference needed", "blue"),
-    "LIVE-DEGRADED": ("Live requested: no successful model call", "orange"),
+    # Historical name used by artifacts written before the unified status model.
+    "LIVE-NOT-REQUIRED": ("Live requested: no model inference needed", "blue"),
 }
 RELATION_STYLE = {
     "SUPPORTS": (SUCCESS, "solid"),
@@ -69,8 +71,8 @@ def badge(mapping: dict[str, tuple[str, str]], value: str | None, default: str =
 
 
 def markdown_text(value: object) -> str:
-    """Render a dynamic value literally inside a Markdown component."""
-    return re.sub(r"([\\\x60*_\[\]{}()<>!#+|~])", r"\\\1", str(value))
+    """Render a dynamic value literally inside a Markdown component (alias of ``md``)."""
+    return md(value)
 
 
 def fmt_amount(value: Any, currency: str | None = "EUR") -> str:
@@ -93,3 +95,17 @@ def text(value: Any) -> str:
     if isinstance(value, list | tuple):
         return ", ".join(str(v) for v in value)
     return str(value)
+
+
+_MD_SPECIAL = re.compile(r"([\\`*_{}\[\]()#+\-.!|<>~$:])")
+
+
+def md(value: Any) -> str:
+    """Escape untrusted or data-derived text before it reaches a Markdown element.
+
+    Claim descriptions, document text, evidence statements and messages may contain
+    Markdown (images that a browser would fetch, links), Streamlit directives (``:red[]``),
+    LaTeX (``$``) or HTML. Every special character is backslash-escaped so it is displayed
+    literally.
+    """
+    return _MD_SPECIAL.sub(r"\\\1", text(value))

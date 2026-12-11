@@ -106,18 +106,33 @@ uv run python scripts/m4_e2e.py --mode live --confirm-free-tier-synthetic --max-
 `--max-attempts` is one global cap for the whole benchmark, retries included. Live mode never
 falls back to simulated evidence. Without a usable key, it extracts form and document
 evidence and reports vision as unavailable (marker LIVE-DEGRADED); a run where only some
-calls succeeded is marked LIVE-PARTIAL. If extraction completed without needing the model,
-the marker is LIVE-NO-CALL. See `docs/M4_HANDOFF.md` for the saved artifacts and
+calls succeeded is marked LIVE-PARTIAL. If extraction completed without needing the model
+(no image, estimate parsed deterministically), the marker is LIVE-NO-CALL, not degraded; a
+scanned or incompletely parsed document that needs the model stays LIVE-DEGRADED when no
+provider is available. See `docs/M4_HANDOFF.md` for the saved artifacts and
 offline re-evaluation (`--from-handoffs`).
 
 ## Tests
 
 ```
 uv run pytest -p no:cacheprovider --cov=vericlaim --cov-branch
+uv run pytest -p no:cacheprovider -m acceptance   # AT-01..AT-17 and release-gate checks
 uv run ruff check .
 ```
 
 Default tests make no external network request and need no key.
+
+## Evaluation (offline)
+
+```
+uv run python scripts/m5_benchmark.py                              # all M5 artifacts and figures
+uv run python scripts/m5_evaluate.py --out results/m5/<new>.json  # release gate (16 cases)
+```
+
+The benchmark writes all M5 metrics, per-case results and figures to `results/m5/` (no
+Gemini request); they are shown in **Evaluation Center > M5 evaluation**. See
+`docs/M5_EVALUATION.md`. The release gate writes one new report and refuses an existing
+path; see `docs/M5_HANDOFF.md`.
 
 ## Known limitations
 

@@ -22,7 +22,7 @@ def render_audit(run: AnalysisRun) -> None:
     cols[3].metric("External requests", run.execution.external_requests)
     e = run.execution
     if e.live_unavailable_reason:
-        st.warning(style.markdown_text(e.live_unavailable_reason))
+        st.warning(style.md(e.live_unavailable_reason))
     if e.attempt_budget is not None:
         st.caption(
             f"Attempt budget {e.attempt_budget}; used {e.attempts_used}; "
@@ -100,7 +100,7 @@ def render_audit(run: AnalysisRun) -> None:
                 run, state.coordinator().contract, config
             )
         except ActionError as exc:
-            st.error(style.markdown_text(exc))
+            st.error(style.md(exc))
     report = state.per_run("replay").get(run.run_id)
     if report is not None:
         if report.kind == "identical_replay" and report.identical:
@@ -108,7 +108,9 @@ def render_audit(run: AnalysisRun) -> None:
                 "Identical replay: same snapshot, contract, configuration and decision digest."
             )
         else:
-            st.warning(f"New scenario: {', '.join(report.differences) or 'decision differs'}")
+            st.warning(
+                "New scenario: " + style.md(", ".join(report.differences) or "decision differs")
+            )
         st.json(report.model_dump(mode="json"))
 
 
@@ -141,7 +143,7 @@ def render_exports(run: AnalysisRun) -> None:
     try:
         store = exports.evidence_store_output(run)
     except exports.ExportError as exc:
-        st.error(f"EvidenceStore export unavailable: {style.markdown_text(exc)}")
+        st.error("EvidenceStore export unavailable: " + style.md(exc))
     else:
         st.download_button(
             "Official EvidenceStore (validated against contracts/evidence-store.schema.json)",

@@ -1,0 +1,1494 @@
+{
+  "notice": "Each benchmark is reported separately; there is no merged headline accuracy. All datasets are synthetic. Official cases have known labels; the generalization scenarios are developer-authored by the implementing agent (not independent).",
+  "official_deterministic": {
+    "image_evidence_source": "deterministic raw extraction; no image observation",
+    "claims": 5,
+    "labelled": 4,
+    "correct": {
+      "value": 1.0,
+      "num": 4,
+      "den": 4
+    },
+    "coverage_confusion": {
+      "classes": [
+        "covered",
+        "not_covered",
+        "undetermined"
+      ],
+      "matrix": {
+        "covered": {
+          "covered": 1,
+          "not_covered": 0,
+          "undetermined": 0,
+          "none": 0
+        },
+        "not_covered": {
+          "covered": 0,
+          "not_covered": 1,
+          "undetermined": 0,
+          "none": 0
+        },
+        "undetermined": {
+          "covered": 0,
+          "not_covered": 0,
+          "undetermined": 2,
+          "none": 0
+        }
+      },
+      "per_class": {
+        "covered": {
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "support": 1
+        },
+        "not_covered": {
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "support": 1
+        },
+        "undetermined": {
+          "precision": {
+            "value": 1.0,
+            "num": 2,
+            "den": 2
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 2,
+            "den": 2
+          },
+          "support": 2
+        }
+      },
+      "accuracy": {
+        "value": 1.0,
+        "num": 4,
+        "den": 4
+      }
+    },
+    "routing_confusion": {
+      "classes": [
+        "automatic",
+        "human_review",
+        "fraud_review"
+      ],
+      "matrix": {
+        "automatic": {
+          "automatic": 2,
+          "human_review": 0,
+          "fraud_review": 0,
+          "none": 0
+        },
+        "human_review": {
+          "automatic": 0,
+          "human_review": 1,
+          "fraud_review": 0,
+          "none": 0
+        },
+        "fraud_review": {
+          "automatic": 0,
+          "human_review": 0,
+          "fraud_review": 1,
+          "none": 0
+        }
+      },
+      "per_class": {
+        "automatic": {
+          "precision": {
+            "value": 1.0,
+            "num": 2,
+            "den": 2
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 2,
+            "den": 2
+          },
+          "support": 2
+        },
+        "human_review": {
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "support": 1
+        },
+        "fraud_review": {
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "support": 1
+        }
+      },
+      "accuracy": {
+        "value": 1.0,
+        "num": 4,
+        "den": 4
+      }
+    },
+    "fraud": {
+      "cases": 4,
+      "positives": 1,
+      "negatives": 3,
+      "abstentions": {
+        "count": 1,
+        "on_positive_cases": 0,
+        "on_negative_cases": 1
+      },
+      "assessment_coverage": {
+        "value": 0.75,
+        "num": 3,
+        "den": 4
+      },
+      "three_way": {
+        "positive": {
+          "high": 1,
+          "low": 0,
+          "abstained": 0
+        },
+        "negative": {
+          "high": 0,
+          "low": 2,
+          "abstained": 1
+        }
+      },
+      "strict": {
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "abstained_negatives": 1
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 2
+        },
+        "false_negative_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 1
+        },
+        "specificity_all_negatives": {
+          "value": 0.6667,
+          "num": 2,
+          "den": 3
+        }
+      },
+      "excluding_abstentions": {
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "abstained_negatives": 0
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 2
+        },
+        "false_negative_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 1
+        },
+        "specificity_all_negatives": {
+          "value": 1.0,
+          "num": 2,
+          "den": 2
+        }
+      }
+    },
+    "l3_validated": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "published": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "schema_valid": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "external_requests": 0
+  },
+  "official_simulation": {
+    "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+    "claims": 5,
+    "labelled": 4,
+    "correct": {
+      "value": 1.0,
+      "num": 4,
+      "den": 4
+    },
+    "coverage_confusion": {
+      "classes": [
+        "covered",
+        "not_covered",
+        "undetermined"
+      ],
+      "matrix": {
+        "covered": {
+          "covered": 1,
+          "not_covered": 0,
+          "undetermined": 0,
+          "none": 0
+        },
+        "not_covered": {
+          "covered": 0,
+          "not_covered": 1,
+          "undetermined": 0,
+          "none": 0
+        },
+        "undetermined": {
+          "covered": 0,
+          "not_covered": 0,
+          "undetermined": 2,
+          "none": 0
+        }
+      },
+      "per_class": {
+        "covered": {
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "support": 1
+        },
+        "not_covered": {
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "support": 1
+        },
+        "undetermined": {
+          "precision": {
+            "value": 1.0,
+            "num": 2,
+            "den": 2
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 2,
+            "den": 2
+          },
+          "support": 2
+        }
+      },
+      "accuracy": {
+        "value": 1.0,
+        "num": 4,
+        "den": 4
+      }
+    },
+    "routing_confusion": {
+      "classes": [
+        "automatic",
+        "human_review",
+        "fraud_review"
+      ],
+      "matrix": {
+        "automatic": {
+          "automatic": 2,
+          "human_review": 0,
+          "fraud_review": 0,
+          "none": 0
+        },
+        "human_review": {
+          "automatic": 0,
+          "human_review": 1,
+          "fraud_review": 0,
+          "none": 0
+        },
+        "fraud_review": {
+          "automatic": 0,
+          "human_review": 0,
+          "fraud_review": 1,
+          "none": 0
+        }
+      },
+      "per_class": {
+        "automatic": {
+          "precision": {
+            "value": 1.0,
+            "num": 2,
+            "den": 2
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 2,
+            "den": 2
+          },
+          "support": 2
+        },
+        "human_review": {
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "support": 1
+        },
+        "fraud_review": {
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "support": 1
+        }
+      },
+      "accuracy": {
+        "value": 1.0,
+        "num": 4,
+        "den": 4
+      }
+    },
+    "fraud": {
+      "cases": 4,
+      "positives": 1,
+      "negatives": 3,
+      "abstentions": {
+        "count": 1,
+        "on_positive_cases": 0,
+        "on_negative_cases": 1
+      },
+      "assessment_coverage": {
+        "value": 0.75,
+        "num": 3,
+        "den": 4
+      },
+      "three_way": {
+        "positive": {
+          "high": 1,
+          "low": 0,
+          "abstained": 0
+        },
+        "negative": {
+          "high": 0,
+          "low": 2,
+          "abstained": 1
+        }
+      },
+      "strict": {
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "abstained_negatives": 1
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 2
+        },
+        "false_negative_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 1
+        },
+        "specificity_all_negatives": {
+          "value": 0.6667,
+          "num": 2,
+          "den": 3
+        }
+      },
+      "excluding_abstentions": {
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "abstained_negatives": 0
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 2
+        },
+        "false_negative_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 1
+        },
+        "specificity_all_negatives": {
+          "value": 1.0,
+          "num": 2,
+          "den": 2
+        }
+      }
+    },
+    "l3_validated": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "published": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "schema_valid": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "external_requests": 0
+  },
+  "live": {
+    "available": true,
+    "status": "executed once (genuine); see results/m5/live-benchmark.json",
+    "baseline": "results/m5/live-baseline/run-01",
+    "model": "gemini-4-hydrogen",
+    "official_decision_conformity": {
+      "value": 0.75,
+      "num": 3,
+      "den": 4
+    },
+    "published": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "l3_validated": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "evidence_store_schema_valid": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "live_execution": {
+      "live_complete": [
+        "CLM-SYN-001"
+      ],
+      "live_partial": [],
+      "live_failed": [
+        "CLM-DEMO-001",
+        "CLM-SYN-002",
+        "CLM-SYN-003"
+      ],
+      "not_required": [
+        "CLM-SYN-004"
+      ]
+    },
+    "fully_live": 0.25,
+    "fully_live_text": "1/4",
+    "provider_call_success": {
+      "value": 0.1667,
+      "num": 1,
+      "den": 6
+    },
+    "tokens": {
+      "prompt_tokens": 2370,
+      "output_tokens": 352,
+      "thoughts_tokens": 1881,
+      "total_tokens": 4603,
+      "note": "Only the one successful call reports usage. total = prompt + output + thoughts (2370 + 352 + 1881 = 4603)."
+    },
+    "failure_categories": {
+      "provider_unavailable_503": 5,
+      "success": 1
+    },
+    "replay_decision_changes": 0,
+    "replay_classification_changes": [
+      "CLM-SYN-004"
+    ],
+    "notice": "Genuine live benchmark executed once by the project owner (gemini-4-hydrogen, free tier, timeout 30 s, retries 0, global cap 10). Preserved verbatim in results/m5/live-baseline/run-01. The replay re-reasons the SAME saved live evidence with the current code: it evaluates reasoning, it is not a new live extraction and sends no request."
+  },
+  "robustness_m3": {
+    "automatic_decision_accuracy": {
+      "den": 15,
+      "num": 15,
+      "value": 1.0
+    },
+    "counts": {
+      "decision_scenarios": 28,
+      "labelled": 31,
+      "pipeline_scenarios": 3,
+      "rows": 31,
+      "status": {
+        "decided": 28,
+        "error": 1,
+        "rejected": 2
+      },
+      "unlabelled": 0
+    },
+    "coverage_accuracy": {
+      "den": 28,
+      "num": 28,
+      "value": 1.0
+    },
+    "coverage_confusion": {
+      "expected_counts": {
+        "covered": 12,
+        "not_covered": 4,
+        "undetermined": 12
+      },
+      "matrix": {
+        "covered": {
+          "covered": 12
+        },
+        "not_covered": {
+          "not_covered": 4
+        },
+        "undetermined": {
+          "undetermined": 12
+        }
+      },
+      "predicted_counts": {
+        "covered": 12,
+        "not_covered": 4,
+        "undetermined": 12
+      }
+    },
+    "decision_success": {
+      "den": 28,
+      "num": 28,
+      "value": 1.0
+    },
+    "eligible_amount_accuracy": {
+      "den": 12,
+      "num": 12,
+      "value": 1.0
+    },
+    "fraud": {
+      "confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 25,
+        "tp": 1
+      },
+      "f1": 1.0,
+      "false_negative_cases": [],
+      "false_positive_cases": [],
+      "label_counts": {
+        "high": 1,
+        "low": 25,
+        "unknown_excluded": 2
+      },
+      "positive_class": "high (fraud review expected)",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scored_cases": 26
+    },
+    "intermediate_concern_cases": [
+      "RB-08",
+      "RB-12"
+    ],
+    "invalid_citation_rate": {
+      "den": 28,
+      "num": 0,
+      "value": 0.0
+    },
+    "l3_validated_decisions": {
+      "den": 28,
+      "num": 28,
+      "value": 1.0
+    },
+    "review_rate": {
+      "den": 28,
+      "num": 13,
+      "value": 0.4643
+    },
+    "route_accuracy": {
+      "den": 28,
+      "num": 28,
+      "value": 1.0
+    },
+    "route_confusion": {
+      "expected_counts": {
+        "automatic": 15,
+        "fraud_review": 1,
+        "human_review": 12
+      },
+      "matrix": {
+        "automatic": {
+          "automatic": 15
+        },
+        "fraud_review": {
+          "fraud_review": 1
+        },
+        "human_review": {
+          "human_review": 12
+        }
+      },
+      "predicted_counts": {
+        "automatic": 15,
+        "fraud_review": 1,
+        "human_review": 12
+      }
+    },
+    "scenario_success": {
+      "den": 31,
+      "num": 31,
+      "value": 1.0
+    },
+    "unknown_fraud_assessments": {
+      "den": 28,
+      "num": 2,
+      "value": 0.0714
+    },
+    "validation_failures": {
+      "expected": [
+        {
+          "claim_id": "RB-29",
+          "expected_status": "rejected",
+          "matched": true,
+          "rejected_at": [
+            "L2_referential"
+          ],
+          "status": "rejected"
+        },
+        {
+          "claim_id": "RB-30",
+          "expected_status": "error",
+          "matched": true,
+          "rejected_at": [],
+          "status": "error"
+        },
+        {
+          "claim_id": "RB-31",
+          "expected_status": "rejected",
+          "matched": true,
+          "rejected_at": [
+            "L3_semantic"
+          ],
+          "status": "rejected"
+        }
+      ],
+      "rejected_by_level": {
+        "L1_structural": 0,
+        "L2_referential": 1,
+        "L3_semantic": 1
+      },
+      "unexpected_errors": [],
+      "unexpected_rejections": []
+    }
+  },
+  "generalization_all": {
+    "scenarios": 44,
+    "fraud_positive_cases": 7,
+    "pipeline_completed": {
+      "value": 1.0,
+      "num": 44,
+      "den": 44
+    },
+    "full_success": {
+      "value": 0.9545,
+      "num": 42,
+      "den": 44
+    },
+    "coverage_accuracy_all": {
+      "value": 1.0,
+      "num": 44,
+      "den": 44
+    },
+    "routing_accuracy_all": {
+      "value": 0.9773,
+      "num": 43,
+      "den": 44
+    },
+    "automatic_processing_rate": {
+      "value": 0.5,
+      "num": 22,
+      "den": 44
+    },
+    "automatic_decision_accuracy": {
+      "value": 1.0,
+      "num": 22,
+      "den": 22
+    },
+    "human_review_rate": {
+      "value": 0.3636,
+      "num": 16,
+      "den": 44
+    },
+    "fraud_review_rate": {
+      "value": 0.1364,
+      "num": 6,
+      "den": 44
+    },
+    "review_rate": {
+      "value": 0.5,
+      "num": 22,
+      "den": 44
+    },
+    "eligible_amount_accuracy": {
+      "value": 1.0,
+      "num": 14,
+      "den": 14
+    },
+    "required_citations_present": {
+      "value": 1.0,
+      "num": 44,
+      "den": 44
+    },
+    "l3_validated": {
+      "value": 1.0,
+      "num": 44,
+      "den": 44
+    },
+    "mismatches": {
+      "GS-20": [
+        "fraud_risk"
+      ],
+      "GS-39": [
+        "route",
+        "fraud_risk"
+      ]
+    },
+    "fraud": {
+      "positives": 7,
+      "negatives": 37,
+      "abstentions": {
+        "count": 4,
+        "on_positive_cases": 0,
+        "on_negative_cases": 4
+      },
+      "strict": {
+        "confusion": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "tn": 33,
+          "abstained_negatives": 4
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 6,
+          "den": 6
+        },
+        "recall": {
+          "value": 0.8571,
+          "num": 6,
+          "den": 7
+        },
+        "f1": 0.9231,
+        "false_positive_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 33
+        },
+        "false_negative_rate": {
+          "value": 0.1429,
+          "num": 1,
+          "den": 7
+        },
+        "specificity_all_negatives": {
+          "value": 0.8919,
+          "num": 33,
+          "den": 37
+        }
+      },
+      "assessment_coverage": {
+        "value": 0.9091,
+        "num": 40,
+        "den": 44
+      }
+    }
+  },
+  "generalization_holdout": {
+    "scenarios": 37,
+    "fraud_positive_cases": 6,
+    "pipeline_completed": {
+      "value": 1.0,
+      "num": 37,
+      "den": 37
+    },
+    "full_success": {
+      "value": 1.0,
+      "num": 37,
+      "den": 37
+    },
+    "coverage_accuracy_all": {
+      "value": 1.0,
+      "num": 37,
+      "den": 37
+    },
+    "routing_accuracy_all": {
+      "value": 1.0,
+      "num": 37,
+      "den": 37
+    },
+    "automatic_processing_rate": {
+      "value": 0.5135,
+      "num": 19,
+      "den": 37
+    },
+    "automatic_decision_accuracy": {
+      "value": 1.0,
+      "num": 19,
+      "den": 19
+    },
+    "human_review_rate": {
+      "value": 0.3243,
+      "num": 12,
+      "den": 37
+    },
+    "fraud_review_rate": {
+      "value": 0.1622,
+      "num": 6,
+      "den": 37
+    },
+    "review_rate": {
+      "value": 0.4865,
+      "num": 18,
+      "den": 37
+    },
+    "eligible_amount_accuracy": {
+      "value": 1.0,
+      "num": 12,
+      "den": 12
+    },
+    "required_citations_present": {
+      "value": 1.0,
+      "num": 37,
+      "den": 37
+    },
+    "l3_validated": {
+      "value": 1.0,
+      "num": 37,
+      "den": 37
+    },
+    "mismatches": {},
+    "fraud": {
+      "positives": 6,
+      "negatives": 31,
+      "abstentions": {
+        "count": 3,
+        "on_positive_cases": 0,
+        "on_negative_cases": 3
+      },
+      "strict": {
+        "confusion": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "tn": 28,
+          "abstained_negatives": 3
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 6,
+          "den": 6
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 6,
+          "den": 6
+        },
+        "f1": 1.0,
+        "false_positive_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 28
+        },
+        "false_negative_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 6
+        },
+        "specificity_all_negatives": {
+          "value": 0.9032,
+          "num": 28,
+          "den": 31
+        }
+      },
+      "assessment_coverage": {
+        "value": 0.9189,
+        "num": 34,
+        "den": 37
+      }
+    }
+  },
+  "generalization_dev": {
+    "scenarios": 7,
+    "fraud_positive_cases": 1,
+    "pipeline_completed": {
+      "value": 1.0,
+      "num": 7,
+      "den": 7
+    },
+    "full_success": {
+      "value": 0.7143,
+      "num": 5,
+      "den": 7
+    },
+    "coverage_accuracy_all": {
+      "value": 1.0,
+      "num": 7,
+      "den": 7
+    },
+    "routing_accuracy_all": {
+      "value": 0.8571,
+      "num": 6,
+      "den": 7
+    },
+    "automatic_processing_rate": {
+      "value": 0.4286,
+      "num": 3,
+      "den": 7
+    },
+    "automatic_decision_accuracy": {
+      "value": 1.0,
+      "num": 3,
+      "den": 3
+    },
+    "human_review_rate": {
+      "value": 0.5714,
+      "num": 4,
+      "den": 7
+    },
+    "fraud_review_rate": {
+      "value": 0.0,
+      "num": 0,
+      "den": 7
+    },
+    "review_rate": {
+      "value": 0.5714,
+      "num": 4,
+      "den": 7
+    },
+    "eligible_amount_accuracy": {
+      "value": 1.0,
+      "num": 2,
+      "den": 2
+    },
+    "required_citations_present": {
+      "value": 1.0,
+      "num": 7,
+      "den": 7
+    },
+    "l3_validated": {
+      "value": 1.0,
+      "num": 7,
+      "den": 7
+    },
+    "mismatches": {
+      "GS-20": [
+        "fraud_risk"
+      ],
+      "GS-39": [
+        "route",
+        "fraud_risk"
+      ]
+    },
+    "fraud": {
+      "positives": 1,
+      "negatives": 6,
+      "abstentions": {
+        "count": 1,
+        "on_positive_cases": 0,
+        "on_negative_cases": 1
+      },
+      "strict": {
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "tn": 5,
+          "abstained_negatives": 1
+        },
+        "precision": {
+          "value": null,
+          "num": 0,
+          "den": 0
+        },
+        "recall": {
+          "value": 0.0,
+          "num": 0,
+          "den": 1
+        },
+        "f1": null,
+        "false_positive_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 5
+        },
+        "false_negative_rate": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "specificity_all_negatives": {
+          "value": 0.8333,
+          "num": 5,
+          "den": 6
+        }
+      },
+      "assessment_coverage": {
+        "value": 0.8571,
+        "num": 6,
+        "den": 7
+      }
+    }
+  },
+  "generalization_dataset": {
+    "sha256_lf": "3edc6043931d161c6f32f9554027cfe5892b9763f16d4f8618e28553dec3167f",
+    "frozen": {
+      "dataset": "vericlaim-m5-generalization",
+      "version": 1,
+      "file": "evaluation/m5/generalization/scenarios.json",
+      "sha256_lf": "3edc6043931d161c6f32f9554027cfe5892b9763f16d4f8618e28553dec3167f",
+      "frozen_at_utc": "2026-12-10T16:32:35+00:00",
+      "frozen_before_first_engine_run": true,
+      "scenario_count": 44,
+      "splits": {
+        "holdout": 37,
+        "dev": 7
+      },
+      "categories": {
+        "covered": 14,
+        "exclusion": 9,
+        "incomplete": 4,
+        "ambiguous": 6,
+        "fraud": 7,
+        "single_anomaly": 4
+      },
+      "expected_routes": {
+        "automatic": 22,
+        "human_review": 15,
+        "fraud_review": 7
+      },
+      "expected_coverage": {
+        "covered": 14,
+        "not_covered": 10,
+        "undetermined": 20
+      },
+      "fraud_positives": 7
+    }
+  },
+  "before_after_corrections": {
+    "first_run_file": "results/m5/generalization-first-run.json",
+    "first_run": {
+      "all": {
+        "value": 0.8864,
+        "num": 39,
+        "den": 44
+      },
+      "holdout": {
+        "value": 0.9459,
+        "num": 35,
+        "den": 37
+      },
+      "dev": {
+        "value": 0.5714,
+        "num": 4,
+        "den": 7
+      }
+    },
+    "after": {
+      "all": {
+        "value": 0.9545,
+        "num": 42,
+        "den": 44
+      },
+      "holdout": {
+        "value": 1.0,
+        "num": 37,
+        "den": 37
+      },
+      "dev": {
+        "value": 0.7143,
+        "num": 5,
+        "den": 7
+      }
+    },
+    "changed_cases": [
+      {
+        "id": "GS-20",
+        "split": "dev",
+        "before": {
+          "run_status": "decided",
+          "coverage": "not_covered",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "cited_clauses": [],
+          "mismatches": [
+            "route"
+          ]
+        },
+        "after": {
+          "run_status": "decided",
+          "coverage": "not_covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "cited_clauses": [],
+          "mismatches": [
+            "fraud_risk"
+          ]
+        }
+      },
+      {
+        "id": "GS-26",
+        "split": "dev",
+        "before": {
+          "run_status": "decided",
+          "coverage": "covered",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "cited_clauses": [
+            "C-01",
+            "C-05"
+          ],
+          "mismatches": [
+            "coverage"
+          ]
+        },
+        "after": {
+          "run_status": "decided",
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "cited_clauses": [
+            "C-01"
+          ],
+          "mismatches": []
+        }
+      },
+      {
+        "id": "GS-30",
+        "split": "holdout",
+        "before": {
+          "run_status": "decision_rejected",
+          "coverage": null,
+          "route": null,
+          "fraud_risk": null,
+          "cited_clauses": [],
+          "mismatches": [
+            "coverage",
+            "route",
+            "fraud_risk",
+            "l3_validated"
+          ]
+        },
+        "after": {
+          "run_status": "decided",
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "cited_clauses": [],
+          "mismatches": []
+        }
+      },
+      {
+        "id": "GS-44",
+        "split": "holdout",
+        "before": {
+          "run_status": "decided",
+          "coverage": "not_covered",
+          "route": "fraud_review",
+          "fraud_risk": "high",
+          "cited_clauses": [
+            "C-01"
+          ],
+          "mismatches": [
+            "citations"
+          ]
+        },
+        "after": {
+          "run_status": "decided",
+          "coverage": "not_covered",
+          "route": "fraud_review",
+          "fraud_risk": "high",
+          "cited_clauses": [
+            "C-01",
+            "C-04"
+          ],
+          "mismatches": []
+        }
+      }
+    ]
+  },
+  "extraction": {
+    "official_overall": {
+      "counts": {
+        "correct": 75,
+        "absent_ok": 7
+      },
+      "stated_references": 75,
+      "exact_match_accuracy": {
+        "value": 1.0,
+        "num": 75,
+        "den": 75
+      },
+      "precision": {
+        "value": 1.0,
+        "num": 75,
+        "den": 75
+      },
+      "recall": {
+        "value": 1.0,
+        "num": 75,
+        "den": 75
+      },
+      "missing_value_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 75
+      },
+      "unsupported_value_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 7
+      },
+      "citation_support_rate": {
+        "value": 1.0,
+        "num": 20,
+        "den": 20
+      },
+      "f1": 1.0
+    },
+    "generalization_overall": {
+      "counts": {
+        "correct": 740,
+        "absent_ok": 52
+      },
+      "stated_references": 740,
+      "exact_match_accuracy": {
+        "value": 1.0,
+        "num": 740,
+        "den": 740
+      },
+      "precision": {
+        "value": 1.0,
+        "num": 740,
+        "den": 740
+      },
+      "recall": {
+        "value": 1.0,
+        "num": 740,
+        "den": 740
+      },
+      "missing_value_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 740
+      },
+      "unsupported_value_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 52
+      },
+      "citation_support_rate": {
+        "value": 1.0,
+        "num": 218,
+        "den": 218
+      },
+      "f1": 1.0
+    },
+    "vision_genuine": {
+      "samples": 2,
+      "correct_fields": {
+        "value": 0.5714,
+        "num": 8,
+        "den": 14
+      },
+      "bbox_iou": [
+        0.869,
+        0.842
+      ],
+      "checks": null
+    }
+  },
+  "trustgate_l3": {
+    "candidates": 163,
+    "rejected_by_l1_l2": {
+      "value": 0.2515,
+      "num": 41,
+      "den": 163
+    },
+    "rejected_by_l1_l2_l3": {
+      "value": 1.0,
+      "num": 163,
+      "den": 163
+    },
+    "per_mutation": {
+      "fabricated_fraud_contribution": {
+        "candidates": 16,
+        "rejected_l1_l2": 0,
+        "rejected_only_by_l3": 16,
+        "rejected_l1_l2_l3": 16
+      },
+      "incorrect_eligible_amount": {
+        "candidates": 15,
+        "rejected_l1_l2": 0,
+        "rejected_only_by_l3": 15,
+        "rejected_l1_l2_l3": 15
+      },
+      "invalid_route": {
+        "candidates": 49,
+        "rejected_l1_l2": 41,
+        "rejected_only_by_l3": 8,
+        "rejected_l1_l2_l3": 49
+      },
+      "irrelevant_existing_citation": {
+        "candidates": 49,
+        "rejected_l1_l2": 0,
+        "rejected_only_by_l3": 49,
+        "rejected_l1_l2_l3": 49
+      },
+      "unsupported_coverage": {
+        "candidates": 34,
+        "rejected_l1_l2": 0,
+        "rejected_only_by_l3": 34,
+        "rejected_l1_l2_l3": 34
+      }
+    },
+    "original_decisions_accepted_by_l3": 49,
+    "source_decisions": 49
+  },
+  "visual_controls": {
+    "controls": 16,
+    "correct": {
+      "value": 0.9375,
+      "num": 15,
+      "den": 16
+    },
+    "legitimate_orientation_auto_decided": {
+      "value": 1.0,
+      "num": 3,
+      "den": 3
+    },
+    "contradictions_not_auto_approved": {
+      "value": 1.0,
+      "num": 3,
+      "den": 3
+    },
+    "orientation_never_fraud_signal": true,
+    "mismatches": {
+      "NC-15": [
+        "route",
+        "risk"
+      ]
+    }
+  },
+  "security": {
+    "threats": 38,
+    "passed": 38
+  },
+  "acceptance": {
+    "PASS": 17,
+    "PARTIAL": 2,
+    "FAIL": 0,
+    "NOT RUN": 0
+  },
+  "invalid_citations_m3": {
+    "official": {
+      "den": 4,
+      "num": 0,
+      "value": 0.0
+    },
+    "robustness": {
+      "den": 28,
+      "num": 0,
+      "value": 0.0
+    }
+  }
+}
