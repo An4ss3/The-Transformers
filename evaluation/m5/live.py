@@ -57,9 +57,27 @@ def manifest() -> dict[str, Any]:
     return json.loads((BASELINE / "MANIFEST.json").read_text(encoding="utf-8"))
 
 
+def _matches_baseline_hash(path: Path, expected: str) -> bool:
+    if not path.is_file():
+        return False
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() == expected:
+        return True
+    if path.suffix != ".json":
+        return False
+    # The original Windows manifest used CRLF. Git can check out the same JSON with LF.
+    lf = data.replace(b"\r\n", b"\n")
+    crlf = lf.replace(b"\n", b"\r\n")
+    return expected in {hashlib.sha256(lf).hexdigest(), hashlib.sha256(crlf).hexdigest()}
+
+
 def baseline_integrity() -> dict[str, Any]:
     files = manifest()["files"]
-    bad = [name for name, meta in files.items() if _sha(BASELINE / name) != meta["sha256"]]
+    bad = [
+        name
+        for name, meta in files.items()
+        if not _matches_baseline_hash(BASELINE / name, meta["sha256"])
+    ]
     return {"files": len(files), "hash_mismatches": bad, "intact": not bad}
 
 

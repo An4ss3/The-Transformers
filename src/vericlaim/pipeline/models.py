@@ -173,6 +173,7 @@ class AnalysisRun(ContractModel):
     claim_source: NonEmptyStr
     """Display path of the claim file (never an absolute host path)."""
     status: RunStatus
+    input_origin: Literal["catalogue", "upload", "other"] = "other"
     execution: ExecutionInfo
     modalities: tuple[ModalityStatus, ...] = ()
     stages: tuple[StageTiming, ...] = ()

@@ -129,6 +129,8 @@ class GeminiProvider:
         key = api_key.get_secret_value() if isinstance(api_key, SecretStr) else api_key
         if not key or not key.strip():
             raise _error(ErrorCode.PROVIDER_UNAVAILABLE, "GEMINI_API_KEY is not configured")
+        if key.strip().startswith("gsk_"):
+            raise _error(ErrorCode.PROVIDER_UNAVAILABLE, "A Groq key cannot be used with Gemini")
         if not model or not model.strip():
             raise _error(ErrorCode.PROVIDER_UNAVAILABLE, "GEMINI_MODEL is not configured")
         self._api_key = SecretStr(key.strip())

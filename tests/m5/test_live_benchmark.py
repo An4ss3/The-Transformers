@@ -6,7 +6,9 @@ Everything here is offline: fake providers or saved artifacts, never a network c
 
 from __future__ import annotations
 
+import hashlib
 import json
+from pathlib import Path
 
 import pytest
 from evaluation.m5 import live, visual_controls
@@ -223,6 +225,24 @@ def test_abstention_on_a_negative_case_is_not_a_true_negative() -> None:
 # --- preserved live baseline (offline) -------------------------------------------------------
 
 needs_baseline = pytest.mark.skipif(not live.available(), reason="no preserved live baseline")
+
+
+def test_baseline_hash_accepts_git_line_endings_but_detects_json_changes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(live, "BASELINE", tmp_path)
+    file = tmp_path / "run.json"
+    content = b'{\r\n  "value": 1\r\n}\r\n'
+    checksum = hashlib.sha256(content).hexdigest()
+    (tmp_path / "MANIFEST.json").write_text(
+        json.dumps({"files": {file.name: {"sha256": checksum}}}), encoding="utf-8"
+    )
+    file.write_bytes(content)
+    assert live.baseline_integrity()["intact"]
+    file.write_bytes(content.replace(b"\r\n", b"\n"))
+    assert live.baseline_integrity()["intact"]
+    file.write_bytes(content.replace(b"1", b"2"))
+    assert live.baseline_integrity()["hash_mismatches"] == [file.name]
 
 
 @needs_baseline
