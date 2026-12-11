@@ -1,0 +1,105 @@
+{
+  "format": "vericlaim.m5.live-baseline.v1",
+  "description": "First genuine live benchmark, preserved verbatim. Never overwritten; replays live elsewhere.",
+  "command": "uv run python scripts/m4_e2e.py --mode live --confirm-free-tier-synthetic --max-attempts 10",
+  "executed_by": "project owner",
+  "executed_window_utc": {
+    "syn_001_started_at": "2026-12-10T17:54:29.610473Z",
+    "syn_001_finished_at": "2026-12-10T17:54:42.617699Z"
+  },
+  "configuration": {
+    "GEMINI_MODEL": "gemini-4-hydrogen",
+    "AI_TIMEOUT_SECONDS": "30",
+    "AI_MAX_RETRIES": "0"
+  },
+  "source_state": {
+    "head": "6d1677b543191177fe93ce4316be329a2d1735d9",
+    "branch": "BRANCH_The-Transformers",
+    "working_tree_dirty": true,
+    "tracked_diff_vs_head_sha256": "aa8e4480140b7d22a4b5acdd67d6dab730ac0ef1db1b73a1cfea4ce71ed1d26b",
+    "note": "The run used the uncommitted M5 working tree on top of HEAD; the diff hash was recorded at preservation time, before any further M5 change."
+  },
+  "observed": {
+    "external_requests": 6,
+    "attempts_used": 6,
+    "total_tokens": 4603,
+    "live_budget": {
+      "scope": "global (whole benchmark, retries included)",
+      "max_attempts": 10,
+      "planned_worst_case": 10,
+      "image_requests": 6,
+      "document_requests_max": 4,
+      "provider_available": true,
+      "unavailable_reason": null,
+      "attempts_used": 6,
+      "refused_calls": 0
+    }
+  },
+  "preserved_at": "2026-12-10T18:26:07.904502Z",
+  "files": {
+    "e2e-live.json": {
+      "source": "results/m4/e2e-live.json",
+      "sha256": "c008fbcb527e5a74f46f9f6c73ee010a3f47ea175e4ef23b031662c7323b7bc2"
+    },
+    "live/CLM-DEMO-001.handoff.json": {
+      "source": "results/m4/live/CLM-DEMO-001.handoff.json",
+      "sha256": "442508e825b4270398e702f53069e5b13d6597940f18d9efaf3555204f2e2d68"
+    },
+    "live/CLM-DEMO-001_decision_LIVE-DEGRADED_run-cdd0043a1ac9.json": {
+      "source": "results/m4/live/CLM-DEMO-001_decision_LIVE-DEGRADED_run-cdd0043a1ac9.json",
+      "sha256": "3688154bb465c6fdadf193742884db1c17d929b12cbc9004165f9ae3e3815f2f"
+    },
+    "live/CLM-DEMO-001_evidence-store_LIVE-DEGRADED_run-cdd0043a1ac9.json": {
+      "source": "results/m4/live/CLM-DEMO-001_evidence-store_LIVE-DEGRADED_run-cdd0043a1ac9.json",
+      "sha256": "be9614e232e81b32398bd042459b7ed20a48c848c7e02b8f0b16cb54cf908a43"
+    },
+    "live/CLM-SYN-001.handoff.json": {
+      "source": "results/m4/live/CLM-SYN-001.handoff.json",
+      "sha256": "a321c59d8db092af7b62fd8e82a0481f39ff07d1119949e4862cb9088d71f755"
+    },
+    "live/CLM-SYN-001_decision_LIVE_run-bae91811ce73.json": {
+      "source": "results/m4/live/CLM-SYN-001_decision_LIVE_run-bae91811ce73.json",
+      "sha256": "627f3f5f4f53c0f265228d6d605f24fe187674fc3330e4cc95456dd801e2f6fd"
+    },
+    "live/CLM-SYN-001_evidence-store_LIVE_run-bae91811ce73.json": {
+      "source": "results/m4/live/CLM-SYN-001_evidence-store_LIVE_run-bae91811ce73.json",
+      "sha256": "53e3ba5d252cb32bacb1527660ef444dd6320d7d61cdceb90a8e054f5dbb3a40"
+    },
+    "live/CLM-SYN-002.handoff.json": {
+      "source": "results/m4/live/CLM-SYN-002.handoff.json",
+      "sha256": "91d84f86da92afd8b57b4dd45c30e6018b16dae265eb1d00e4ec7cbec9a6f9ee"
+    },
+    "live/CLM-SYN-002_decision_LIVE-DEGRADED_run-a65d3340ff0b.json": {
+      "source": "results/m4/live/CLM-SYN-002_decision_LIVE-DEGRADED_run-a65d3340ff0b.json",
+      "sha256": "1d2e955d3d92f5bc065b23f34f83706969cd696704d98ccaec8c25e9a6c1a76e"
+    },
+    "live/CLM-SYN-002_evidence-store_LIVE-DEGRADED_run-a65d3340ff0b.json": {
+      "source": "results/m4/live/CLM-SYN-002_evidence-store_LIVE-DEGRADED_run-a65d3340ff0b.json",
+      "sha256": "8a5757b5009e7ac4e1fa080785f15f0a68d8588797531005139788ef3562195a"
+    },
+    "live/CLM-SYN-003.handoff.json": {
+      "source": "results/m4/live/CLM-SYN-003.handoff.json",
+      "sha256": "3b3a2317b60cbdb1b43d22c5d2d00a168ff0870718e10a12b1ff3d3f6a3b5405"
+    },
+    "live/CLM-SYN-003_decision_LIVE-DEGRADED_run-4702cdf9bb9f.json": {
+      "source": "results/m4/live/CLM-SYN-003_decision_LIVE-DEGRADED_run-4702cdf9bb9f.json",
+      "sha256": "ace00a3d41f4f7552c4c036f80cbe3c2fd6f07a9c8447908f8024e70c164f21c"
+    },
+    "live/CLM-SYN-003_evidence-store_LIVE-DEGRADED_run-4702cdf9bb9f.json": {
+      "source": "results/m4/live/CLM-SYN-003_evidence-store_LIVE-DEGRADED_run-4702cdf9bb9f.json",
+      "sha256": "a82f70dbbcb8eee7c35c8b2544b758c5263c5d1b250fe81b11fe7dd7418eb951"
+    },
+    "live/CLM-SYN-004.handoff.json": {
+      "source": "results/m4/live/CLM-SYN-004.handoff.json",
+      "sha256": "7966814b70cfa9559a93d2297ba0105ad61adcbf00151a60181a4e6a1d68228d"
+    },
+    "live/CLM-SYN-004_decision_LIVE-DEGRADED_run-e2c19a7c5963.json": {
+      "source": "results/m4/live/CLM-SYN-004_decision_LIVE-DEGRADED_run-e2c19a7c5963.json",
+      "sha256": "8b13ce1d0fcd75fc4d5d6f8f114241fbbd5ddf4784e5e9934c3678f817b8947e"
+    },
+    "live/CLM-SYN-004_evidence-store_LIVE-DEGRADED_run-e2c19a7c5963.json": {
+      "source": "results/m4/live/CLM-SYN-004_evidence-store_LIVE-DEGRADED_run-e2c19a7c5963.json",
+      "sha256": "c165c543872fa7feb71d3bd8c80e22920edbdaba795d0f5cb2ccc941b31cffca"
+    }
+  }
+}

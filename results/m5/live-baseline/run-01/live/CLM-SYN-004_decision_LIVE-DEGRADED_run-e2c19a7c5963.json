@@ -1,0 +1,21 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.15,
+  "fraud_risk": "low",
+  "fraud_signals": [
+    "DOC-001: The repair document att-1 describes bodywork (left_front_door, left_front_fender) while the claim declares a mechanical failure: the document does not appear to relate to the declared event."
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-type",
+    "ev-policy-record-coverages",
+    "ev-contract-c-02",
+    "ev-pdf-att-1-repair-parts",
+    "C-02"
+  ],
+  "confidence": 0.85,
+  "needs_human_review": false,
+  "explanation": "The declared incident is a mechanical failure without an insured collision, which C-02 excludes from collision_damage coverage. A submitted document does not match the declared event, but the policy has no collision_damage coverage either, so the outcome does not depend on it. FraudDNA index 0.15 (low concern; heuristic, not a probability) from DOC-001."
+}

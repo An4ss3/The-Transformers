@@ -1,0 +1,203 @@
+{
+  "rows": [
+    {
+      "id": "AT-01",
+      "capability": "Legitimate covered claim (SYN-001), UI values",
+      "mode": "deterministic",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at01_*",
+      "status": "PASS",
+      "limitation": "UI values checked through AppTest metrics; pixel layout not inspected."
+    },
+    {
+      "id": "AT-02",
+      "capability": "Incomplete claim (SYN-002), Unknown not zero, advisor",
+      "mode": "deterministic",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at02_*",
+      "status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "AT-03",
+      "capability": "Material fraud indicators (SYN-003)",
+      "mode": "deterministic",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at03_*",
+      "status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "AT-04",
+      "capability": "Contractual exclusion (SYN-004)",
+      "mode": "deterministic",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at04_*",
+      "status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "AT-05",
+      "capability": "Official sample claim (DEMO-001)",
+      "mode": "deterministic",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at05_*",
+      "status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "AT-06",
+      "capability": "Evidence Explorer",
+      "mode": "simulation",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at06_*",
+      "status": "PASS",
+      "limitation": "Evidence detail panel content checked; visual styling not inspected."
+    },
+    {
+      "id": "AT-07",
+      "capability": "EvidenceGraph",
+      "mode": "deterministic",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at07_*",
+      "status": "PASS",
+      "limitation": "Plotly figure not rendered in a browser; graph data and edge table checked."
+    },
+    {
+      "id": "AT-08",
+      "capability": "FraudDNA",
+      "mode": "deterministic",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at08_*",
+      "status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "AT-09",
+      "capability": "Contract Intelligence",
+      "mode": "deterministic",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at09_*",
+      "status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "AT-10",
+      "capability": "Visual grounding",
+      "mode": "simulation",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at10_*",
+      "status": "PASS",
+      "limitation": "Overlay checked on the Plotly figure object; not viewed in a browser."
+    },
+    {
+      "id": "AT-11",
+      "capability": "Resolution Advisor",
+      "mode": "deterministic",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at11_*",
+      "status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "AT-12",
+      "capability": "What-If Lab",
+      "mode": "deterministic + simulation",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at12_*",
+      "status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "AT-13",
+      "capability": "Decision Replay",
+      "mode": "deterministic",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at13_*",
+      "status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "AT-14",
+      "capability": "Export validation",
+      "mode": "deterministic + simulation",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at14_*",
+      "status": "PASS",
+      "limitation": "AppTest cannot read browser download payloads; the export functions behind the download buttons are tested instead."
+    },
+    {
+      "id": "AT-15",
+      "capability": "Custom claim import",
+      "mode": "deterministic",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at15_*",
+      "status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "AT-16",
+      "capability": "API acceptance",
+      "mode": "deterministic",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at16_*",
+      "status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "AT-17",
+      "capability": "Session and quota behaviour",
+      "mode": "live (fake provider, no network)",
+      "kind": "automated",
+      "reference": "tests/m5/test_acceptance.py::test_at17_*",
+      "status": "PASS",
+      "limitation": "Downloads cannot be clicked in AppTest; export functions are called instead."
+    },
+    {
+      "id": "AT-18",
+      "capability": "Fresh evaluator startup (disposable copy, no key)",
+      "mode": "deterministic",
+      "kind": "automated (scripts/m5_fresh_checkout.py, this machine)",
+      "reference": "results/m5/fresh-checkout.json",
+      "status": "PARTIAL",
+      "limitation": "Run on the developer machine with a disposable copy; a second-machine install by the teammate is still pending."
+    },
+    {
+      "id": "AT-19",
+      "capability": "Live Gemini end-to-end acceptance",
+      "mode": "live",
+      "kind": "opt-in experiment (executed once by the project owner)",
+      "reference": "results/m5/live-baseline/run-01/e2e-live.json; results/m5/live-benchmark.json",
+      "status": "PARTIAL",
+      "limitation": "One live run: 5/5 decisions published and L3-validated, but only 1 of 6 vision calls succeeded (5 x HTTP 503), so 3 of 4 image claims were decided without the image; 3/4 labels matched, the one live-vision claim (SYN-001) did not."
+    }
+  ],
+  "by_id": {
+    "AT-01": "PASS",
+    "AT-02": "PASS",
+    "AT-03": "PASS",
+    "AT-04": "PASS",
+    "AT-05": "PASS",
+    "AT-06": "PASS",
+    "AT-07": "PASS",
+    "AT-08": "PASS",
+    "AT-09": "PASS",
+    "AT-10": "PASS",
+    "AT-11": "PASS",
+    "AT-12": "PASS",
+    "AT-13": "PASS",
+    "AT-14": "PASS",
+    "AT-15": "PASS",
+    "AT-16": "PASS",
+    "AT-17": "PASS",
+    "AT-18": "PARTIAL",
+    "AT-19": "PARTIAL"
+  },
+  "counts": {
+    "PASS": 17,
+    "PARTIAL": 2,
+    "FAIL": 0,
+    "NOT RUN": 0
+  },
+  "command": "uv run pytest -p no:cacheprovider -m acceptance"
+}

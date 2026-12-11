@@ -7,8 +7,9 @@
   simulation markers) never enters this strict file; it is in ``analysis_output``.
 * ``evidence_store_output`` is the official EvidenceStore projection, validated against
   ``contracts/evidence-store.schema.json``.
-* Filenames carry the provenance marker (DETERMINISTIC, SIMULATED, LIVE, LIVE-DEGRADED,
-  HYPOTHETICAL) so actual, simulated and hypothetical outputs are never confused.
+* Filenames carry the provenance marker (DETERMINISTIC, SIMULATED, LIVE, LIVE-PARTIAL,
+  LIVE-DEGRADED, LIVE-NOT-REQUIRED, HYPOTHETICAL) so actual, simulated and hypothetical
+  outputs are never confused.
 """
 
 from __future__ import annotations

@@ -227,6 +227,11 @@ class GeminiProvider:
         match = re.search(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"', text)
         return float(match.group(1)) if match else None
 
+    def _sanitize(self, text: str) -> str:
+        """Provider message safe for records: one line, no key, at most 160 characters."""
+        clean = " ".join(text.replace(self._api_key.get_secret_value(), "[redacted]").split())
+        return clean[:160]
+
     def _map_exception(self, exc: Exception) -> _CallFailedError:
         from google.genai import errors as genai_errors
 
@@ -265,8 +270,14 @@ class GeminiProvider:
                     http_status=status,
                 )
             if status in RETRYABLE_STATUS:
+                # Keep the provider's own message (sanitized) so the actual cause stays
+                # auditable; "service unavailable" alone cannot tell overload from outage.
+                reason = self._sanitize(detail)
                 return _CallFailedError(
-                    _error(ErrorCode.PROVIDER_UNAVAILABLE, f"{label}: service unavailable"),
+                    _error(
+                        ErrorCode.PROVIDER_UNAVAILABLE,
+                        f"{label}: service unavailable" + (f" ({reason})" if reason else ""),
+                    ),
                     retry_after=1.0,
                     http_status=status,
                 )

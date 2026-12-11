@@ -1,0 +1,26 @@
+{
+  "files_copied": 281,
+  "steps": [
+    {
+      "step": "uv sync --locked",
+      "ok": true,
+      "seconds": 1.0
+    },
+    {
+      "step": "streamlit run app/main.py",
+      "health": "ok",
+      "page_status": 200,
+      "ok": true
+    },
+    {
+      "step": "analyze CLM-SYN-001 (deterministic)",
+      "output": "decided True 1550.0",
+      "ok": true
+    }
+  ],
+  "env_file_present": false,
+  "venv_present": false,
+  "ok": true,
+  "note": "Disposable copy on the developer machine with the local uv cache. Not a second-machine install; the teammate test is still pending.",
+  "python": "3.12.13"
+}

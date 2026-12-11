@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-SYN-003",
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "fraud_score": 0.65,
+  "fraud_risk": "high",
+  "fraud_signals": [
+    "FIN-001: Declared amount 9800.0 EUR differs materially from the documented repair amount 1850.0 EUR (difference 7950.0).",
+    "TMP-001: The repair estimate (2026-11-18) is dated 7 days before the declared incident (2026-11-25)."
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-declared-amount",
+    "ev-pdf-att-2-repair-amount",
+    "ev-form-incident-date",
+    "ev-pdf-att-2-estimate-date",
+    "ev-contract-c-04",
+    "ev-form-incident-type",
+    "ev-policy-record-coverages",
+    "ev-contract-c-01",
+    "C-01",
+    "C-04"
+  ],
+  "confidence": 0.47,
+  "needs_human_review": true,
+  "explanation": "Material contradictions (FIN-001, TMP-001) reach the high-concern threshold; C-04 requires a fraud review. These are risk indicators, not proof. Consistency of the reported damage with the declared event is not established, so C-01 coverage cannot be confirmed. FraudDNA index 0.65 (high concern; heuristic, not a probability) from FIN-001, TMP-001."
+}

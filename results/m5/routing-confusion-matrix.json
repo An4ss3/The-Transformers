@@ -1,0 +1,317 @@
+{
+  "official_deterministic": {
+    "classes": [
+      "automatic",
+      "human_review",
+      "fraud_review"
+    ],
+    "matrix": {
+      "automatic": {
+        "automatic": 2,
+        "human_review": 0,
+        "fraud_review": 0,
+        "none": 0
+      },
+      "human_review": {
+        "automatic": 0,
+        "human_review": 1,
+        "fraud_review": 0,
+        "none": 0
+      },
+      "fraud_review": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 1,
+        "none": 0
+      }
+    },
+    "per_class": {
+      "automatic": {
+        "precision": {
+          "value": 1.0,
+          "num": 2,
+          "den": 2
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 2,
+          "den": 2
+        },
+        "support": 2
+      },
+      "human_review": {
+        "precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "support": 1
+      },
+      "fraud_review": {
+        "precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "support": 1
+      }
+    },
+    "accuracy": {
+      "value": 1.0,
+      "num": 4,
+      "den": 4
+    }
+  },
+  "official_simulation": {
+    "classes": [
+      "automatic",
+      "human_review",
+      "fraud_review"
+    ],
+    "matrix": {
+      "automatic": {
+        "automatic": 2,
+        "human_review": 0,
+        "fraud_review": 0,
+        "none": 0
+      },
+      "human_review": {
+        "automatic": 0,
+        "human_review": 1,
+        "fraud_review": 0,
+        "none": 0
+      },
+      "fraud_review": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 1,
+        "none": 0
+      }
+    },
+    "per_class": {
+      "automatic": {
+        "precision": {
+          "value": 1.0,
+          "num": 2,
+          "den": 2
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 2,
+          "den": 2
+        },
+        "support": 2
+      },
+      "human_review": {
+        "precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "support": 1
+      },
+      "fraud_review": {
+        "precision": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 1,
+          "den": 1
+        },
+        "support": 1
+      }
+    },
+    "accuracy": {
+      "value": 1.0,
+      "num": 4,
+      "den": 4
+    }
+  },
+  "robustness_m3": {
+    "expected_counts": {
+      "automatic": 15,
+      "fraud_review": 1,
+      "human_review": 12
+    },
+    "matrix": {
+      "automatic": {
+        "automatic": 15
+      },
+      "fraud_review": {
+        "fraud_review": 1
+      },
+      "human_review": {
+        "human_review": 12
+      }
+    },
+    "predicted_counts": {
+      "automatic": 15,
+      "fraud_review": 1,
+      "human_review": 12
+    }
+  },
+  "generalization_all": {
+    "classes": [
+      "automatic",
+      "human_review",
+      "fraud_review"
+    ],
+    "matrix": {
+      "automatic": {
+        "automatic": 22,
+        "human_review": 0,
+        "fraud_review": 0,
+        "none": 0
+      },
+      "human_review": {
+        "automatic": 0,
+        "human_review": 15,
+        "fraud_review": 0,
+        "none": 0
+      },
+      "fraud_review": {
+        "automatic": 0,
+        "human_review": 1,
+        "fraud_review": 6,
+        "none": 0
+      }
+    },
+    "per_class": {
+      "automatic": {
+        "precision": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 22,
+          "den": 22
+        },
+        "support": 22
+      },
+      "human_review": {
+        "precision": {
+          "value": 0.9375,
+          "num": 15,
+          "den": 16
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 15,
+          "den": 15
+        },
+        "support": 15
+      },
+      "fraud_review": {
+        "precision": {
+          "value": 1.0,
+          "num": 6,
+          "den": 6
+        },
+        "recall": {
+          "value": 0.8571,
+          "num": 6,
+          "den": 7
+        },
+        "support": 7
+      }
+    },
+    "accuracy": {
+      "value": 0.9773,
+      "num": 43,
+      "den": 44
+    }
+  },
+  "generalization_holdout": {
+    "classes": [
+      "automatic",
+      "human_review",
+      "fraud_review"
+    ],
+    "matrix": {
+      "automatic": {
+        "automatic": 19,
+        "human_review": 0,
+        "fraud_review": 0,
+        "none": 0
+      },
+      "human_review": {
+        "automatic": 0,
+        "human_review": 12,
+        "fraud_review": 0,
+        "none": 0
+      },
+      "fraud_review": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 6,
+        "none": 0
+      }
+    },
+    "per_class": {
+      "automatic": {
+        "precision": {
+          "value": 1.0,
+          "num": 19,
+          "den": 19
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 19,
+          "den": 19
+        },
+        "support": 19
+      },
+      "human_review": {
+        "precision": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "support": 12
+      },
+      "fraud_review": {
+        "precision": {
+          "value": 1.0,
+          "num": 6,
+          "den": 6
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 6,
+          "den": 6
+        },
+        "support": 6
+      }
+    },
+    "accuracy": {
+      "value": 1.0,
+      "num": 37,
+      "den": 37
+    }
+  }
+}

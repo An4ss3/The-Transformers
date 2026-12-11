@@ -1,0 +1,764 @@
+{
+  "hierarchical_matching": {
+    "m3_robustness_scenarios": {
+      "exact": {
+        "false_contradictions": {
+          "value": 0.6667,
+          "num": 2,
+          "den": 3
+        },
+        "detected_material_contradictions": {
+          "value": 1.0,
+          "num": 2,
+          "den": 2
+        },
+        "decisions_correct": {
+          "value": 0.8,
+          "num": 4,
+          "den": 5
+        },
+        "cases": [
+          {
+            "scenario": "RB-13",
+            "tags": [
+              "visual_exact"
+            ],
+            "VIS-001": "consistent",
+            "coverage": "covered",
+            "route": "automatic",
+            "correct": true
+          },
+          {
+            "scenario": "RB-14",
+            "tags": [
+              "orientation_only"
+            ],
+            "VIS-001": "contradictory",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "correct": false
+          },
+          {
+            "scenario": "RB-15",
+            "tags": [
+              "orientation_only"
+            ],
+            "VIS-001": "contradictory",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "correct": true
+          },
+          {
+            "scenario": "RB-19",
+            "tags": [
+              "cross_zone"
+            ],
+            "VIS-001": "contradictory",
+            "coverage": "undetermined",
+            "route": "fraud_review",
+            "correct": true
+          },
+          {
+            "scenario": "RB-27",
+            "tags": [
+              "cross_zone"
+            ],
+            "VIS-001": "contradictory",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "correct": true
+          }
+        ]
+      },
+      "hierarchical": {
+        "false_contradictions": {
+          "value": 0.0,
+          "num": 0,
+          "den": 3
+        },
+        "detected_material_contradictions": {
+          "value": 1.0,
+          "num": 2,
+          "den": 2
+        },
+        "decisions_correct": {
+          "value": 1.0,
+          "num": 5,
+          "den": 5
+        },
+        "cases": [
+          {
+            "scenario": "RB-13",
+            "tags": [
+              "visual_exact"
+            ],
+            "VIS-001": "consistent",
+            "coverage": "covered",
+            "route": "automatic",
+            "correct": true
+          },
+          {
+            "scenario": "RB-14",
+            "tags": [
+              "orientation_only"
+            ],
+            "VIS-001": "ambiguous",
+            "coverage": "covered",
+            "route": "automatic",
+            "correct": true
+          },
+          {
+            "scenario": "RB-15",
+            "tags": [
+              "orientation_only"
+            ],
+            "VIS-001": "ambiguous",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "correct": true
+          },
+          {
+            "scenario": "RB-19",
+            "tags": [
+              "cross_zone"
+            ],
+            "VIS-001": "contradictory",
+            "coverage": "undetermined",
+            "route": "fraud_review",
+            "correct": true
+          },
+          {
+            "scenario": "RB-27",
+            "tags": [
+              "cross_zone"
+            ],
+            "VIS-001": "contradictory",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "correct": true
+          }
+        ]
+      }
+    },
+    "m5_generalization_visual": {
+      "exact": {
+        "generalization_visual_cases": 7,
+        "decisions_correct": {
+          "value": 0.8571,
+          "num": 6,
+          "den": 7
+        },
+        "false_visual_contradictions": {
+          "value": 0.1429,
+          "num": 1,
+          "den": 7
+        },
+        "review_rate": {
+          "value": 0.5714,
+          "num": 4,
+          "den": 7
+        },
+        "fraud_false_positives": 0,
+        "rows": [
+          {
+            "id": "GS-10",
+            "expected_route": "automatic",
+            "VIS-001": "consistent",
+            "coverage": "covered",
+            "route": "automatic",
+            "risk": "low",
+            "correct": true,
+            "false_visual_contradiction": false
+          },
+          {
+            "id": "GS-11",
+            "expected_route": "automatic",
+            "VIS-001": "consistent",
+            "coverage": "covered",
+            "route": "automatic",
+            "risk": "low",
+            "correct": true,
+            "false_visual_contradiction": false
+          },
+          {
+            "id": "GS-14",
+            "expected_route": "automatic",
+            "VIS-001": "consistent",
+            "coverage": "covered",
+            "route": "automatic",
+            "risk": "low",
+            "correct": true,
+            "false_visual_contradiction": false
+          },
+          {
+            "id": "GS-31",
+            "expected_route": "human_review",
+            "VIS-001": "contradictory",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "risk": "low",
+            "correct": true,
+            "false_visual_contradiction": true
+          },
+          {
+            "id": "GS-33",
+            "expected_route": "human_review",
+            "VIS-001": "not_evaluable",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "risk": "low",
+            "correct": true,
+            "false_visual_contradiction": false
+          },
+          {
+            "id": "GS-39",
+            "expected_route": "fraud_review",
+            "VIS-001": "not_evaluable",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "risk": "low",
+            "correct": false,
+            "false_visual_contradiction": false
+          },
+          {
+            "id": "GS-40",
+            "expected_route": "human_review",
+            "VIS-001": "consistent",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "risk": "low",
+            "correct": true,
+            "false_visual_contradiction": false
+          }
+        ]
+      },
+      "hierarchical": {
+        "generalization_visual_cases": 7,
+        "decisions_correct": {
+          "value": 0.8571,
+          "num": 6,
+          "den": 7
+        },
+        "false_visual_contradictions": {
+          "value": 0.0,
+          "num": 0,
+          "den": 7
+        },
+        "review_rate": {
+          "value": 0.5714,
+          "num": 4,
+          "den": 7
+        },
+        "fraud_false_positives": 0,
+        "rows": [
+          {
+            "id": "GS-10",
+            "expected_route": "automatic",
+            "VIS-001": "consistent",
+            "coverage": "covered",
+            "route": "automatic",
+            "risk": "low",
+            "correct": true,
+            "false_visual_contradiction": false
+          },
+          {
+            "id": "GS-11",
+            "expected_route": "automatic",
+            "VIS-001": "consistent",
+            "coverage": "covered",
+            "route": "automatic",
+            "risk": "low",
+            "correct": true,
+            "false_visual_contradiction": false
+          },
+          {
+            "id": "GS-14",
+            "expected_route": "automatic",
+            "VIS-001": "consistent",
+            "coverage": "covered",
+            "route": "automatic",
+            "risk": "low",
+            "correct": true,
+            "false_visual_contradiction": false
+          },
+          {
+            "id": "GS-31",
+            "expected_route": "human_review",
+            "VIS-001": "ambiguous",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "risk": "low",
+            "correct": true,
+            "false_visual_contradiction": false
+          },
+          {
+            "id": "GS-33",
+            "expected_route": "human_review",
+            "VIS-001": "not_evaluable",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "risk": "low",
+            "correct": true,
+            "false_visual_contradiction": false
+          },
+          {
+            "id": "GS-39",
+            "expected_route": "fraud_review",
+            "VIS-001": "not_evaluable",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "risk": "low",
+            "correct": false,
+            "false_visual_contradiction": false
+          },
+          {
+            "id": "GS-40",
+            "expected_route": "human_review",
+            "VIS-001": "consistent",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "risk": "low",
+            "correct": true,
+            "false_visual_contradiction": false
+          }
+        ]
+      }
+    },
+    "notice": "Both arms receive identical evidence (the same M2 handoffs). Image observations are SIMULATED (scripted); this measures the matching rule, not vision accuracy."
+  },
+  "multimodal": {
+    "arms": {
+      "deterministic": {
+        "rows": [
+          {
+            "claim_id": "CLM-DEMO-001",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "risk": "low",
+            "fraud_assessment": "evaluated",
+            "case_evidence": 15,
+            "image_evidence": 0,
+            "visual_findings_evaluated": 0,
+            "contradictions": [],
+            "external_requests": 0,
+            "extraction_ms": 41.648,
+            "reasoning_ms": 4.602,
+            "matches_label": null
+          },
+          {
+            "claim_id": "CLM-SYN-001",
+            "coverage": "covered",
+            "route": "automatic",
+            "risk": "low",
+            "fraud_assessment": "evaluated",
+            "case_evidence": 17,
+            "image_evidence": 0,
+            "visual_findings_evaluated": 0,
+            "contradictions": [],
+            "external_requests": 0,
+            "extraction_ms": 16.034,
+            "reasoning_ms": 4.935,
+            "matches_label": true
+          },
+          {
+            "claim_id": "CLM-SYN-002",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "risk": "unknown",
+            "fraud_assessment": "incomplete",
+            "case_evidence": 13,
+            "image_evidence": 0,
+            "visual_findings_evaluated": 0,
+            "contradictions": [],
+            "external_requests": 0,
+            "extraction_ms": 14.931,
+            "reasoning_ms": 3.982,
+            "matches_label": true
+          },
+          {
+            "claim_id": "CLM-SYN-003",
+            "coverage": "undetermined",
+            "route": "fraud_review",
+            "risk": "high",
+            "fraud_assessment": "evaluated",
+            "case_evidence": 18,
+            "image_evidence": 0,
+            "visual_findings_evaluated": 0,
+            "contradictions": [
+              "FIN-001",
+              "TMP-001"
+            ],
+            "external_requests": 0,
+            "extraction_ms": 17.172,
+            "reasoning_ms": 4.92,
+            "matches_label": true
+          },
+          {
+            "claim_id": "CLM-SYN-004",
+            "coverage": "not_covered",
+            "route": "automatic",
+            "risk": "low",
+            "fraud_assessment": "evaluated",
+            "case_evidence": 17,
+            "image_evidence": 0,
+            "visual_findings_evaluated": 0,
+            "contradictions": [
+              "COV-001",
+              "DOC-001"
+            ],
+            "external_requests": 0,
+            "extraction_ms": 2.787,
+            "reasoning_ms": 3.705,
+            "matches_label": true
+          }
+        ],
+        "labelled_correct": {
+          "value": 1.0,
+          "num": 4,
+          "den": 4
+        },
+        "review_rate": {
+          "value": 0.6,
+          "num": 3,
+          "den": 5
+        },
+        "image_evidence_items": 0,
+        "visual_findings_evaluated": 0,
+        "complete_fraud_assessments": {
+          "value": 0.8,
+          "num": 4,
+          "den": 5
+        },
+        "external_requests": 0
+      },
+      "simulation": {
+        "rows": [
+          {
+            "claim_id": "CLM-DEMO-001",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "risk": "low",
+            "fraud_assessment": "evaluated",
+            "case_evidence": 30,
+            "image_evidence": 15,
+            "visual_findings_evaluated": 2,
+            "contradictions": [],
+            "external_requests": 0,
+            "extraction_ms": 44.411,
+            "reasoning_ms": 6.545,
+            "matches_label": null
+          },
+          {
+            "claim_id": "CLM-SYN-001",
+            "coverage": "covered",
+            "route": "automatic",
+            "risk": "low",
+            "fraud_assessment": "evaluated",
+            "case_evidence": 23,
+            "image_evidence": 6,
+            "visual_findings_evaluated": 2,
+            "contradictions": [],
+            "external_requests": 0,
+            "extraction_ms": 17.675,
+            "reasoning_ms": 5.757,
+            "matches_label": true
+          },
+          {
+            "claim_id": "CLM-SYN-002",
+            "coverage": "undetermined",
+            "route": "human_review",
+            "risk": "unknown",
+            "fraud_assessment": "incomplete",
+            "case_evidence": 18,
+            "image_evidence": 5,
+            "visual_findings_evaluated": 1,
+            "contradictions": [
+              "VIS-002"
+            ],
+            "external_requests": 0,
+            "extraction_ms": 15.978,
+            "reasoning_ms": 5.17,
+            "matches_label": true
+          },
+          {
+            "claim_id": "CLM-SYN-003",
+            "coverage": "undetermined",
+            "route": "fraud_review",
+            "risk": "high",
+            "fraud_assessment": "evaluated",
+            "case_evidence": 24,
+            "image_evidence": 6,
+            "visual_findings_evaluated": 3,
+            "contradictions": [
+              "FIN-001",
+              "TMP-001"
+            ],
+            "external_requests": 0,
+            "extraction_ms": 17.559,
+            "reasoning_ms": 6.076,
+            "matches_label": true
+          },
+          {
+            "claim_id": "CLM-SYN-004",
+            "coverage": "not_covered",
+            "route": "automatic",
+            "risk": "low",
+            "fraud_assessment": "evaluated",
+            "case_evidence": 17,
+            "image_evidence": 0,
+            "visual_findings_evaluated": 0,
+            "contradictions": [
+              "COV-001",
+              "DOC-001"
+            ],
+            "external_requests": 0,
+            "extraction_ms": 2.965,
+            "reasoning_ms": 4.121,
+            "matches_label": true
+          }
+        ],
+        "labelled_correct": {
+          "value": 1.0,
+          "num": 4,
+          "den": 4
+        },
+        "review_rate": {
+          "value": 0.6,
+          "num": 3,
+          "den": 5
+        },
+        "image_evidence_items": 32,
+        "visual_findings_evaluated": 8,
+        "complete_fraud_assessments": {
+          "value": 0.8,
+          "num": 4,
+          "den": 5
+        },
+        "external_requests": 0
+      },
+      "live": {
+        "available": true,
+        "source": "results/m5/live-baseline/run-01/e2e-live.json (genuine, executed once)",
+        "rows": [
+          {
+            "claim_id": "CLM-DEMO-001",
+            "marker_recorded": "LIVE-DEGRADED",
+            "vision": "failed",
+            "image_evidence": 0,
+            "coverage": "undetermined",
+            "route": "human_review",
+            "matches_label": null
+          },
+          {
+            "claim_id": "CLM-SYN-001",
+            "marker_recorded": "LIVE",
+            "vision": "success",
+            "image_evidence": 9,
+            "coverage": "undetermined",
+            "route": "human_review",
+            "matches_label": false
+          },
+          {
+            "claim_id": "CLM-SYN-002",
+            "marker_recorded": "LIVE-DEGRADED",
+            "vision": "failed",
+            "image_evidence": 0,
+            "coverage": "undetermined",
+            "route": "human_review",
+            "matches_label": true
+          },
+          {
+            "claim_id": "CLM-SYN-003",
+            "marker_recorded": "LIVE-DEGRADED",
+            "vision": "failed",
+            "image_evidence": 0,
+            "coverage": "undetermined",
+            "route": "fraud_review",
+            "matches_label": true
+          },
+          {
+            "claim_id": "CLM-SYN-004",
+            "marker_recorded": "LIVE-DEGRADED",
+            "vision": "skipped",
+            "image_evidence": 0,
+            "coverage": "not_covered",
+            "route": "automatic",
+            "matches_label": true
+          }
+        ],
+        "labelled_correct": {
+          "value": 0.75,
+          "num": 3,
+          "den": 4
+        },
+        "image_evidence_items": 9,
+        "claims_with_live_vision": 1,
+        "notice": "Only CLM-SYN-001 received a genuine image observation; the other image claims were decided without it (HTTP 503). Not comparable arm-to-arm with simulation."
+      }
+    },
+    "notice": "Simulation adds SIMULATED image evidence (scripted responses). Differences show what the pipeline does with image evidence, not genuine vision accuracy."
+  },
+  "l3": {
+    "source_decisions": 49,
+    "original_decisions_accepted_by_l3": 49,
+    "candidates": 163,
+    "rejected_by_l1_l2": {
+      "value": 0.2515,
+      "num": 41,
+      "den": 163
+    },
+    "rejected_by_l1_l2_l3": {
+      "value": 1.0,
+      "num": 163,
+      "den": 163
+    },
+    "per_mutation": {
+      "fabricated_fraud_contribution": {
+        "candidates": 16,
+        "rejected_l1_l2": 0,
+        "rejected_only_by_l3": 16,
+        "rejected_l1_l2_l3": 16
+      },
+      "incorrect_eligible_amount": {
+        "candidates": 15,
+        "rejected_l1_l2": 0,
+        "rejected_only_by_l3": 15,
+        "rejected_l1_l2_l3": 15
+      },
+      "invalid_route": {
+        "candidates": 49,
+        "rejected_l1_l2": 41,
+        "rejected_only_by_l3": 8,
+        "rejected_l1_l2_l3": 49
+      },
+      "irrelevant_existing_citation": {
+        "candidates": 49,
+        "rejected_l1_l2": 0,
+        "rejected_only_by_l3": 49,
+        "rejected_l1_l2_l3": 49
+      },
+      "unsupported_coverage": {
+        "candidates": 34,
+        "rejected_l1_l2": 0,
+        "rejected_only_by_l3": 34,
+        "rejected_l1_l2_l3": 34
+      }
+    },
+    "missed_by_l3": [],
+    "notice": "Isolated evaluation code: L1/L2-only validation is never available to the application, which always publishes through L1/L2/L3."
+  },
+  "advisor_whatif": {
+    "cases": 3,
+    "rows": [
+      {
+        "id": "GS-15",
+        "requested": [
+          "Request a repair estimate stating the total amount and its currency."
+        ],
+        "hypothetical_change": {
+          "kind": "add_repair_estimate",
+          "amount": 2200.0,
+          "currency": "EUR",
+          "amount_basis": null,
+          "estimate_date": "2026-04-02",
+          "parts": []
+        },
+        "original_route": "automatic",
+        "hypothetical_route": "automatic",
+        "original_coverage": "not_covered",
+        "hypothetical_coverage": "not_covered",
+        "changed_findings": [
+          "DOC-001",
+          "FIN-001",
+          "TMP-001"
+        ],
+        "unchanged_findings": [
+          "COV-001",
+          "DOC-002",
+          "TMP-002",
+          "VIS-001",
+          "VIS-002",
+          "VIS-003"
+        ],
+        "remaining_contradictions": [
+          "COV-001"
+        ],
+        "original_snapshot_unchanged": true,
+        "hypothetical": true
+      },
+      {
+        "id": "GS-20",
+        "requested": [
+          "Request a repair estimate stating the total amount and its currency.",
+          "Provide: repair estimate with an amount"
+        ],
+        "hypothetical_change": {
+          "kind": "add_repair_estimate",
+          "amount": 9000.0,
+          "currency": "EUR",
+          "amount_basis": null,
+          "estimate_date": "2026-08-20",
+          "parts": []
+        },
+        "original_route": "automatic",
+        "hypothetical_route": "automatic",
+        "original_coverage": "not_covered",
+        "hypothetical_coverage": "not_covered",
+        "changed_findings": [
+          "DOC-001",
+          "FIN-001",
+          "TMP-001"
+        ],
+        "unchanged_findings": [
+          "COV-001",
+          "DOC-002",
+          "TMP-002",
+          "VIS-001",
+          "VIS-002",
+          "VIS-003"
+        ],
+        "remaining_contradictions": [
+          "COV-001"
+        ],
+        "original_snapshot_unchanged": true,
+        "hypothetical": true
+      },
+      {
+        "id": "GS-24",
+        "requested": [
+          "Request a repair estimate stating the total amount and its currency.",
+          "Provide: repair estimate with an amount"
+        ],
+        "hypothetical_change": {
+          "kind": "add_repair_estimate",
+          "amount": 3100.0,
+          "currency": "EUR",
+          "amount_basis": null,
+          "estimate_date": "2026-04-25",
+          "parts": []
+        },
+        "original_route": "human_review",
+        "hypothetical_route": "automatic",
+        "original_coverage": "undetermined",
+        "hypothetical_coverage": "covered",
+        "changed_findings": [
+          "DOC-001",
+          "FIN-001",
+          "TMP-001"
+        ],
+        "unchanged_findings": [
+          "COV-001",
+          "DOC-002",
+          "TMP-002",
+          "VIS-001",
+          "VIS-002",
+          "VIS-003"
+        ],
+        "remaining_contradictions": [],
+        "original_snapshot_unchanged": true,
+        "hypothetical": true
+      }
+    ],
+    "notice": "Hypothetical evidence only (no date or parts invented beyond what is listed). This shows which blockers the requested evidence can lift; it measures no processing time."
+  }
+}

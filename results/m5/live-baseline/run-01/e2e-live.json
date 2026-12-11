@@ -1,0 +1,517 @@
+{
+  "format": "vericlaim.e2e.v1",
+  "notice": "End-to-end run of the official synthetic claims. Known development labels; not a measure of real-world accuracy.",
+  "mode": "live",
+  "image_evidence_source": "genuine Gemini inference through BudgetedProvider",
+  "external_requests": 6,
+  "attempts_used": 6,
+  "total_tokens": 4603,
+  "summary": {
+    "claims": 5,
+    "labelled": 4,
+    "correct": 3,
+    "mismatches": {
+      "CLM-SYN-001": [
+        "coverage",
+        "route",
+        "citations",
+        "eligible_amount"
+      ]
+    },
+    "published": 5,
+    "l3_validated": 5,
+    "evidence_store_schema_valid": 5,
+    "total_ms_mean": 5868.594,
+    "total_ms_max": 13051.548
+  },
+  "rows": [
+    {
+      "claim_id": "CLM-DEMO-001",
+      "run_status": "decided",
+      "marker": "LIVE-DEGRADED",
+      "requested_mode": "live",
+      "image_evidence_source": "genuine Gemini inference through BudgetedProvider",
+      "simulated": false,
+      "live_inference": false,
+      "live_complete": false,
+      "reevaluated_from_handoff": false,
+      "model": "gemini-4-hydrogen",
+      "external_requests": 3,
+      "attempts_used": 3,
+      "budget_scope": "global",
+      "budget_attempts_used_total": 3,
+      "refused_calls": 0,
+      "provider_calls": [
+        {
+          "task": "damage_observation",
+          "outcome": "provider_unavailable",
+          "attempts": 1,
+          "http_status": 503,
+          "latency_ms": 6627.227,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        {
+          "task": "damage_observation",
+          "outcome": "provider_unavailable",
+          "attempts": 1,
+          "http_status": 503,
+          "latency_ms": 2477.308,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        {
+          "task": "damage_observation",
+          "outcome": "provider_unavailable",
+          "attempts": 1,
+          "http_status": 503,
+          "latency_ms": 3631.124,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        }
+      ],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "failed"
+      },
+      "evidence_counts": {
+        "total": 20,
+        "case": 15,
+        "by_source": {
+          "form": 10,
+          "pdf": 5,
+          "image": 0,
+          "contract": 5
+        },
+        "simulated": 0
+      },
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-02"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 12825.094,
+      "reasoning_ms": 4.926,
+      "total_ms": 12933.789,
+      "errors": [
+        "provider_unavailable: HTTP 503 UNAVAILABLE: service unavailable",
+        "provider_unavailable: HTTP 503 UNAVAILABLE: service unavailable",
+        "provider_unavailable: HTTP 503 UNAVAILABLE: service unavailable"
+      ],
+      "missing_information": [
+        "[not_provided] incident type not provided",
+        "[unresolved_reference] policy POL-SYN-001 not found in data/synthetic-dataset/policies.json",
+        "[not_observed] no visual observation for att-1: provider_unavailable",
+        "[not_observed] no visual observation for att-2: provider_unavailable",
+        "[not_observed] no visual observation for att-3: provider_unavailable",
+        "C-01: missing incident type",
+        "C-02: missing incident type"
+      ]
+    },
+    {
+      "claim_id": "CLM-SYN-001",
+      "run_status": "decided",
+      "marker": "LIVE",
+      "requested_mode": "live",
+      "image_evidence_source": "genuine Gemini inference through BudgetedProvider",
+      "simulated": false,
+      "live_inference": true,
+      "live_complete": true,
+      "reevaluated_from_handoff": false,
+      "model": "gemini-4-hydrogen",
+      "external_requests": 1,
+      "attempts_used": 1,
+      "budget_scope": "global",
+      "budget_attempts_used_total": 4,
+      "refused_calls": 0,
+      "provider_calls": [
+        {
+          "task": "damage_observation",
+          "outcome": "success",
+          "attempts": 1,
+          "http_status": 200,
+          "latency_ms": 12989.407,
+          "prompt_tokens": 2370,
+          "output_tokens": 352,
+          "total_tokens": 4603
+        }
+      ],
+      "total_tokens": 4603,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "success"
+      },
+      "evidence_counts": {
+        "total": 31,
+        "case": 26,
+        "by_source": {
+          "form": 12,
+          "pdf": 5,
+          "image": 9,
+          "contract": 5
+        },
+        "simulated": 0
+      },
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 13010.07,
+      "reasoning_ms": 7.472,
+      "total_ms": 13051.548,
+      "errors": [],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided"
+      ],
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "eligible_amount_eur": 1550.0
+      },
+      "checks": {
+        "coverage": false,
+        "route": false,
+        "fraud_risk": true,
+        "citations": false,
+        "l3_validated": true,
+        "published": true,
+        "eligible_amount": false
+      },
+      "mismatches": [
+        "coverage",
+        "route",
+        "citations",
+        "eligible_amount"
+      ],
+      "correct": false
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "run_status": "decided",
+      "marker": "LIVE-DEGRADED",
+      "requested_mode": "live",
+      "image_evidence_source": "genuine Gemini inference through BudgetedProvider",
+      "simulated": false,
+      "live_inference": false,
+      "live_complete": false,
+      "reevaluated_from_handoff": false,
+      "model": "gemini-4-hydrogen",
+      "external_requests": 1,
+      "attempts_used": 1,
+      "budget_scope": "global",
+      "budget_attempts_used_total": 5,
+      "refused_calls": 0,
+      "provider_calls": [
+        {
+          "task": "damage_observation",
+          "outcome": "provider_unavailable",
+          "attempts": 1,
+          "http_status": 503,
+          "latency_ms": 1755.104,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        }
+      ],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "skipped",
+        "vision-agent": "failed"
+      },
+      "evidence_counts": {
+        "total": 18,
+        "case": 13,
+        "by_source": {
+          "form": 13,
+          "pdf": 0,
+          "image": 0,
+          "contract": 5
+        },
+        "simulated": 0
+      },
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "unknown",
+      "fraud_status": "incomplete",
+      "fraud_score": null,
+      "fraud_concern": "unknown",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-03"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 1775.884,
+      "reasoning_ms": 4.201,
+      "total_ms": 1821.754,
+      "errors": [
+        "provider_unavailable: HTTP 503 UNAVAILABLE: service unavailable"
+      ],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided",
+        "[no_attachment_of_type] the claim provides no document attachment",
+        "[not_observed] no visual observation for att-1: provider_unavailable",
+        "C-03: missing repair estimate with an amount",
+        "Fraud assessment prerequisite missing (FIN-001: documented repair amount)",
+        "Fraud assessment prerequisite missing (TMP-001: related estimate date)"
+      ],
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "run_status": "decided",
+      "marker": "LIVE-DEGRADED",
+      "requested_mode": "live",
+      "image_evidence_source": "genuine Gemini inference through BudgetedProvider",
+      "simulated": false,
+      "live_inference": false,
+      "live_complete": false,
+      "reevaluated_from_handoff": false,
+      "model": "gemini-4-hydrogen",
+      "external_requests": 1,
+      "attempts_used": 1,
+      "budget_scope": "global",
+      "budget_attempts_used_total": 6,
+      "refused_calls": 0,
+      "provider_calls": [
+        {
+          "task": "damage_observation",
+          "outcome": "provider_unavailable",
+          "attempts": 1,
+          "http_status": 503,
+          "latency_ms": 1431.664,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        }
+      ],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "failed"
+      },
+      "evidence_counts": {
+        "total": 23,
+        "case": 18,
+        "by_source": {
+          "form": 13,
+          "pdf": 5,
+          "image": 0,
+          "contract": 5
+        },
+        "simulated": 0
+      },
+      "coverage": "undetermined",
+      "route": "fraud_review",
+      "fraud_risk": "high",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.65,
+      "fraud_concern": "high",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 1486.382,
+      "reasoning_ms": 5.144,
+      "total_ms": 1527.191,
+      "errors": [
+        "provider_unavailable: HTTP 503 UNAVAILABLE: service unavailable"
+      ],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided",
+        "[not_observed] no visual observation for att-1: provider_unavailable"
+      ],
+      "expected": {
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "run_status": "decided",
+      "marker": "LIVE-DEGRADED",
+      "requested_mode": "live",
+      "image_evidence_source": "genuine Gemini inference through BudgetedProvider",
+      "simulated": false,
+      "live_inference": false,
+      "live_complete": false,
+      "reevaluated_from_handoff": false,
+      "model": "gemini-4-hydrogen",
+      "external_requests": 0,
+      "attempts_used": 0,
+      "budget_scope": "global",
+      "budget_attempts_used_total": 6,
+      "refused_calls": 0,
+      "provider_calls": [],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "skipped"
+      },
+      "evidence_counts": {
+        "total": 22,
+        "case": 17,
+        "by_source": {
+          "form": 12,
+          "pdf": 5,
+          "image": 0,
+          "contract": 5
+        },
+        "simulated": 0
+      },
+      "coverage": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.15,
+      "fraud_concern": "low",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-02"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 2.844,
+      "reasoning_ms": 4.093,
+      "total_ms": 8.688,
+      "errors": [],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided",
+        "[no_attachment_of_type] the claim provides no image attachment"
+      ],
+      "expected": {
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "required_citations": [
+          "C-02"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true
+      },
+      "mismatches": [],
+      "correct": true
+    }
+  ],
+  "live_budget": {
+    "scope": "global (whole benchmark, retries included)",
+    "max_attempts": 10,
+    "planned_worst_case": 10,
+    "image_requests": 6,
+    "document_requests_max": 4,
+    "provider_available": true,
+    "unavailable_reason": null,
+    "attempts_used": 6,
+    "refused_calls": 0
+  }
+}

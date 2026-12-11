@@ -77,7 +77,12 @@ issues, so the judge's decision matches the pre-snapshot analysis and replays.
 9. C-03 evidence requirement not met -> `undetermined`.
 10. A blocking cross-modal finding is unresolved (C-01 ambiguous) -> `undetermined`.
 11. Deductible unknown (C-05 not applicable) -> `undetermined`.
-12. Otherwise `covered`, eligible amount per C-05.
+12. Fraud assessment incomplete (e.g. estimate without a date) -> `undetermined` (M5: a
+    payment is never confirmed while the risk is unknown).
+13. Otherwise `covered`, eligible amount per C-05.
+
+Whenever the route is `fraud_review`, the decision also cites C-04, including when
+coverage is refused for a contractual reason (M5 correction).
 
 Routing: high official risk -> `fraud_review`; `automatic` only when the coverage decision
 is determined, nothing blocks, the fraud assessment is `evaluated` and the concern is low;
@@ -110,9 +115,9 @@ error is caught instead of repeated. Check families:
 |---|---|
 | L3-RULE | a reasoning rule absent from the catalog |
 | L3-CITE | a citation that exists but is irrelevant to its rule; a rule missing a required citation |
-| L3-COVERAGE | `covered` without collision, collision cover, in-period incident, repair amount, C-01/C-05, or with high risk or a material contradiction; `not_covered` without a recomputable reason; C-02 cited when its precondition fails; `undetermined` without a blocking reason |
+| L3-COVERAGE | `covered` without collision, collision cover, in-period incident, repair amount, C-01/C-05, or with high risk or a material contradiction; `not_covered` without a recomputable reason; C-02 cited when its precondition fails; `undetermined` without a blocking reason (a covered incident type without a defining clause counts as one since M5) |
 | L3-FRAUD | score not equal to the sum of contributions; a contribution not equal to its configured weight; two signals in one category; risk inconsistent with thresholds; a signal without a material consistency issue of its rule; a DOC-002 signal whose reference-history context does not match the snapshot |
-| L3-ROUTE | high risk not routed to fraud review; automatic without evaluated low concern |
+| L3-ROUTE | high risk not routed to fraud review; automatic without evaluated low concern; automatic C-02 exclusion contested by a document when the policy covers collision (M5) |
 | L3-AMOUNT | eligible amount not equal to the recomputed value |
 | L3-CONF | confidence above the lowest cited case-evidence confidence |
 

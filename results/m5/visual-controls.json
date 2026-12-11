@@ -1,0 +1,570 @@
+{
+  "dataset": "vericlaim-m5-visual-controls",
+  "version": "1.0",
+  "provenance": "Developer-authored controlled cases (The Transformers, M5), written after inspecting the genuine live CLM-SYN-001 evidence and BEFORE any run of this set. Image observations are scripted (not model output) and marked as genuine-provider observations only so that the reasoning treats them like live evidence; they never enter extraction metrics. Labels follow the labeling policy below (docs/M3_RULE_CATALOG.md), not the engine output. Not independent validation.",
+  "sha256_lf": "8a4669df9f35dcf2d6cec22924f3ed83f86a85a54e006d49f1e9a839378ec781",
+  "frozen": {
+    "file": "evaluation/m5/controls/controls.json",
+    "sha256_lf": "8a4669df9f35dcf2d6cec22924f3ed83f86a85a54e006d49f1e9a839378ec781",
+    "controls": 16,
+    "frozen_at": "2026-12-10T18:55:21.081877Z",
+    "note": "Frozen before the first run of the control set. Labels are never edited after a run; mismatches are reported."
+  },
+  "matching": "hierarchical",
+  "controls": 16,
+  "correct": {
+    "value": 0.9375,
+    "num": 15,
+    "den": 16
+  },
+  "legitimate_orientation_auto_decided": {
+    "value": 1.0,
+    "num": 3,
+    "den": 3
+  },
+  "contradictions_not_auto_approved": {
+    "value": 1.0,
+    "num": 3,
+    "den": 3
+  },
+  "orientation_never_fraud_signal": true,
+  "mismatches": {
+    "NC-15": [
+      "route",
+      "risk"
+    ]
+  },
+  "rows": [
+    {
+      "id": "NC-01",
+      "category": "orientation_left_right",
+      "title": "Legitimate collision, left/right ambiguous, one stated location source",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous (blocking)",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-02",
+      "category": "orientation_left_right",
+      "title": "Legitimate collision, left/right ambiguous, form zone and estimate agree",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1550,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-03",
+      "category": "orientation_front_rear",
+      "title": "Legitimate collision, front/rear door uncertain, one stated location source",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous (blocking)",
+        "VIS-002": "consistent",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-04",
+      "category": "orientation_front_rear",
+      "title": "Legitimate collision, front/rear door uncertain, form zone and estimate agree",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous",
+        "VIS-002": "consistent",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1550,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-05",
+      "category": "orientation_live_pattern",
+      "title": "Live SYN-001 pattern: mirrored side and position, estimate is the only location source",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous (blocking)",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-06",
+      "category": "orientation_live_pattern",
+      "title": "Live SYN-001 pattern with a declared left-side zone on the claim form",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1550,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-07",
+      "category": "cross_zone_contradiction",
+      "title": "Real cross-zone contradiction: front bumper damaged, claimed left front visible and intact",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.2,
+      "signals": [
+        "VIS-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "contradictory (blocking)",
+        "VIS-002": "contradictory (blocking)",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-08",
+      "category": "visible_absence",
+      "title": "Clearly observable absence of the declared damage",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.2,
+      "signals": [
+        "VIS-002"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "not_evaluable",
+        "VIS-002": "contradictory (blocking)",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-09",
+      "category": "unobservable_region",
+      "title": "Damaged region not visible (front view), no damage elsewhere",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "not_evaluable",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1550,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-10",
+      "category": "unobservable_region",
+      "title": "Damaged region not visible, damage seen in another zone",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous (blocking)",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-11",
+      "category": "low_quality",
+      "title": "Low-quality image with a mis-oriented damage observation",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "not_evaluable",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1550,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-12",
+      "category": "document_image_contradiction",
+      "title": "Declared minor damage, image shows severe damage on the claimed part",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.2,
+      "signals": [
+        "VIS-003"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "consistent",
+        "VIS-002": "consistent",
+        "VIS-003": "contradictory (blocking)"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-13",
+      "category": "orientation_plus_one_anomaly",
+      "title": "Orientation ambiguity plus one material amount mismatch (orientation must not count as a second anomaly)",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.35,
+      "signals": [
+        "FIN-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous (blocking)",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-14",
+      "category": "multiple_anomalies",
+      "title": "Orientation ambiguity plus amount mismatch plus estimate dated before the incident",
+      "coverage": "undetermined",
+      "route": "fraud_review",
+      "fraud_risk": "high",
+      "fraud_score": 0.65,
+      "signals": [
+        "FIN-001",
+        "TMP-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous (blocking)",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-04"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-15",
+      "category": "multiple_anomalies",
+      "title": "Cross-zone visual contradiction plus amount mismatch",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.55,
+      "signals": [
+        "FIN-001",
+        "VIS-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "contradictory (blocking)",
+        "VIS-002": "contradictory (blocking)",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-04"
+        ]
+      },
+      "mismatches": [
+        "route",
+        "risk"
+      ],
+      "correct": false
+    },
+    {
+      "id": "NC-16",
+      "category": "positive_control",
+      "title": "Exact visual agreement on the claimed part",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "consistent",
+        "VIS-002": "consistent",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1550,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    }
+  ]
+}

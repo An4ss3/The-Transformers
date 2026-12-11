@@ -38,6 +38,9 @@ testpaths = ["tests"]
 addopts = "-ra --strict-markers --strict-config"
 xfail_strict = true
 filterwarnings = ["error"]
+markers = [
+    "acceptance: M5 functional acceptance tests AT-01..AT-17 (offline; run with -m acceptance)",
+]
 
 [tool.coverage.run]
 source = ["vericlaim"]
@@ -63,3 +66,9 @@ select = ["E", "W", "F", "I", "B", "UP", "N", "SIM", "RUF", "PT", "S", "C4"]
 [tool.ruff.lint.per-file-ignores]
 # Tests: assert is the point; git is invoked with fixed, trusted arguments.
 "tests/**" = ["S101", "S603", "S607"]
+# M5 evaluation runners call git/uv/pytest with fixed, trusted arguments.
+"scripts/m5_*.py" = ["S603", "S607"]
+"evaluation/m5/*.py" = ["S603", "S607"]
+# Requirement and threat tables: one row per line is easier to review than wrapped rows.
+"evaluation/m5/security.py" = ["E501"]
+"evaluation/m5/compliance.py" = ["E501"]

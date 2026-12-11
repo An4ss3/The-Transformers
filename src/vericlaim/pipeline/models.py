@@ -19,6 +19,7 @@ from vericlaim.core.evidence import MissingEvidence
 from vericlaim.reasoning.service import ReasoningResult
 
 RUN_ID_PATTERN = r"^run-[0-9a-f]{12}$"
+LiveStatus = Literal["live_complete", "live_partial", "live_failed", "not_required"]
 
 
 class RunMode(StrEnum):
@@ -106,6 +107,18 @@ class ExecutionInfo(ContractModel):
     external_requests: int = 0
     live_complete: bool = False
     """Live only: every provider call succeeded and every image was analysed."""
+    live_status: LiveStatus | None = None
+    """Live only: what actually happened to the modalities that need a model.
+
+    * ``live_complete``: every required inference succeeded;
+    * ``live_partial``: at least one genuine call succeeded, another required one did not;
+    * ``live_failed``: inference was required (image to analyse or provider call made) and
+      none succeeded;
+    * ``not_required``: nothing needed a model (no image, documents parsed
+      deterministically), so no request was sent and no modality is missing.
+
+    ``requested_mode`` keeps what was asked; this field records what was executed.
+    ``None`` outside live mode."""
     reevaluated_from_handoff: bool = False
     """M3 re-run on a saved handoff; no provider call happened in this run."""
 
@@ -201,6 +214,8 @@ class AnalysisRun(ContractModel):
         if self.execution.live_inference:
             return "LIVE" if self.execution.live_complete else "LIVE-PARTIAL"
         if self.execution.requested_mode is RunMode.LIVE:
+            if self.execution.live_status == "not_required":
+                return "LIVE-NOT-REQUIRED"
             return "LIVE-DEGRADED"
         return "DETERMINISTIC"
 

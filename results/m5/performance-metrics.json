@@ -1,0 +1,126 @@
+{
+  "repeats": 10,
+  "warmup_runs_per_claim": 1,
+  "modes": {
+    "deterministic": {
+      "runs": 50,
+      "published": 50,
+      "failures": 0,
+      "external_requests": 0,
+      "extraction_ms": {
+        "n": 50,
+        "mean": 18.393,
+        "median": 15.855,
+        "p95": 42.142,
+        "min": 2.695,
+        "max": 46.686
+      },
+      "reasoning_ms": {
+        "n": 50,
+        "mean": 4.479,
+        "median": 4.476,
+        "p95": 5.17,
+        "min": 3.719,
+        "max": 5.259
+      },
+      "end_to_end_ms": {
+        "n": 50,
+        "mean": 60.491,
+        "median": 52.109,
+        "p95": 137.737,
+        "min": 8.28,
+        "max": 144.637
+      }
+    },
+    "simulation": {
+      "runs": 50,
+      "published": 50,
+      "failures": 0,
+      "external_requests": 0,
+      "extraction_ms": {
+        "n": 50,
+        "mean": 19.647,
+        "median": 17.064,
+        "p95": 45.264,
+        "min": 2.746,
+        "max": 45.575
+      },
+      "reasoning_ms": {
+        "n": 50,
+        "mean": 5.684,
+        "median": 5.81,
+        "p95": 7.028,
+        "min": 3.79,
+        "max": 9.992
+      },
+      "end_to_end_ms": {
+        "n": 50,
+        "mean": 63.644,
+        "median": 54.853,
+        "p95": 143.802,
+        "min": 8.669,
+        "max": 154.337
+      }
+    }
+  },
+  "live": {
+    "available": true,
+    "recorded_m2_smoke_latency_ms": {
+      "document_success": 6108.766,
+      "vision_success": 13476.695,
+      "vision_schema_rejected": 15680.346,
+      "vision_503": 6482.831
+    },
+    "source": "results/m5/live-baseline/run-01/e2e-live.json",
+    "provider_calls": 6,
+    "provider_call_failure_rate": {
+      "value": 0.8333,
+      "num": 5,
+      "den": 6
+    },
+    "successful_call_ms": {
+      "n": 1,
+      "mean": 12989.407,
+      "median": 12989.407,
+      "p95": 12989.407,
+      "min": 12989.407,
+      "max": 12989.407
+    },
+    "failed_call_ms": {
+      "n": 5,
+      "mean": 3184.485,
+      "median": 2477.308,
+      "p95": 6627.227,
+      "min": 1431.664,
+      "max": 6627.227
+    },
+    "extraction_ms": {
+      "n": 5,
+      "mean": 5820.055,
+      "median": 1775.884,
+      "p95": 13010.07,
+      "min": 2.844,
+      "max": 13010.07
+    },
+    "reasoning_ms": {
+      "n": 5,
+      "mean": 5.167,
+      "median": 4.926,
+      "p95": 7.472,
+      "min": 4.093,
+      "max": 7.472
+    },
+    "end_to_end_ms": {
+      "n": 5,
+      "mean": 5868.594,
+      "median": 1821.754,
+      "p95": 13051.548,
+      "min": 8.688,
+      "max": 13051.548
+    },
+    "total_tokens": 4603,
+    "notice": "One live benchmark, 5 claims, 6 provider calls of which 1 succeeded: these are single observations, not latency distributions. The successful vision call took about 13 s; failed calls returned HTTP 503 in 1.4-6.6 s."
+  },
+  "billing": "Local runs cost nothing. Live runs use the Gemini Developer API free tier as confirmed by the user in M2; no invoice exists and no cost is estimated.",
+  "environment_note": "Wall-clock on the developer laptop; values vary between runs."
+}

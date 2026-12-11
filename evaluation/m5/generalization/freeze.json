@@ -1,0 +1,32 @@
+{
+  "dataset": "vericlaim-m5-generalization",
+  "version": 1,
+  "file": "evaluation/m5/generalization/scenarios.json",
+  "sha256_lf": "3edc6043931d161c6f32f9554027cfe5892b9763f16d4f8618e28553dec3167f",
+  "frozen_at_utc": "2026-12-10T16:32:35+00:00",
+  "frozen_before_first_engine_run": true,
+  "scenario_count": 44,
+  "splits": {
+    "holdout": 37,
+    "dev": 7
+  },
+  "categories": {
+    "covered": 14,
+    "exclusion": 9,
+    "incomplete": 4,
+    "ambiguous": 6,
+    "fraud": 7,
+    "single_anomaly": 4
+  },
+  "expected_routes": {
+    "automatic": 22,
+    "human_review": 15,
+    "fraud_review": 7
+  },
+  "expected_coverage": {
+    "covered": 14,
+    "not_covered": 10,
+    "undetermined": 20
+  },
+  "fraud_positives": 7
+}

@@ -1,0 +1,3566 @@
+{
+  "official_deterministic": [
+    {
+      "claim_id": "CLM-DEMO-001",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "requested_mode": "deterministic",
+      "image_evidence_source": "deterministic raw extraction; no image observation",
+      "simulated": false,
+      "live_inference": false,
+      "live_complete": false,
+      "live_status": null,
+      "reevaluated_from_handoff": false,
+      "model": null,
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "failed"
+      },
+      "evidence_counts": {
+        "total": 20,
+        "case": 15,
+        "by_source": {
+          "form": 10,
+          "pdf": 5,
+          "image": 0,
+          "contract": 5
+        },
+        "simulated": 0
+      },
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-02"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 41.903,
+      "reasoning_ms": 4.243,
+      "errors": [
+        "provider_unavailable: att-1: deterministic mode has no AI provider; image not analysed",
+        "provider_unavailable: att-2: deterministic mode has no AI provider; image not analysed",
+        "provider_unavailable: att-3: deterministic mode has no AI provider; image not analysed"
+      ],
+      "missing_information": [
+        "[not_provided] incident type not provided",
+        "[unresolved_reference] policy POL-SYN-001 not found in data/synthetic-dataset/policies.json",
+        "[not_observed] no visual observation for att-1: deterministic mode has no AI provider",
+        "[not_observed] no visual observation for att-2: deterministic mode has no AI provider",
+        "[not_observed] no visual observation for att-3: deterministic mode has no AI provider",
+        "C-01: missing incident type",
+        "C-02: missing incident type"
+      ]
+    },
+    {
+      "claim_id": "CLM-SYN-001",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "requested_mode": "deterministic",
+      "image_evidence_source": "deterministic raw extraction; no image observation",
+      "simulated": false,
+      "live_inference": false,
+      "live_complete": false,
+      "live_status": null,
+      "reevaluated_from_handoff": false,
+      "model": null,
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "failed"
+      },
+      "evidence_counts": {
+        "total": 22,
+        "case": 17,
+        "by_source": {
+          "form": 12,
+          "pdf": 5,
+          "image": 0,
+          "contract": 5
+        },
+        "simulated": 0
+      },
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 16.892,
+      "reasoning_ms": 4.545,
+      "errors": [
+        "provider_unavailable: att-1: deterministic mode has no AI provider; image not analysed"
+      ],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided",
+        "[not_observed] no visual observation for att-1: deterministic mode has no AI provider"
+      ],
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "eligible_amount_eur": 1550.0
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "requested_mode": "deterministic",
+      "image_evidence_source": "deterministic raw extraction; no image observation",
+      "simulated": false,
+      "live_inference": false,
+      "live_complete": false,
+      "live_status": null,
+      "reevaluated_from_handoff": false,
+      "model": null,
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "skipped",
+        "vision-agent": "failed"
+      },
+      "evidence_counts": {
+        "total": 18,
+        "case": 13,
+        "by_source": {
+          "form": 13,
+          "pdf": 0,
+          "image": 0,
+          "contract": 5
+        },
+        "simulated": 0
+      },
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "unknown",
+      "fraud_status": "incomplete",
+      "fraud_score": null,
+      "fraud_concern": "unknown",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-03"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 14.754,
+      "reasoning_ms": 4.054,
+      "errors": [
+        "provider_unavailable: att-1: deterministic mode has no AI provider; image not analysed"
+      ],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided",
+        "[no_attachment_of_type] the claim provides no document attachment",
+        "[not_observed] no visual observation for att-1: deterministic mode has no AI provider",
+        "C-03: missing repair estimate with an amount",
+        "Fraud assessment prerequisite missing (FIN-001: documented repair amount)",
+        "Fraud assessment prerequisite missing (TMP-001: related estimate date)"
+      ],
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "requested_mode": "deterministic",
+      "image_evidence_source": "deterministic raw extraction; no image observation",
+      "simulated": false,
+      "live_inference": false,
+      "live_complete": false,
+      "live_status": null,
+      "reevaluated_from_handoff": false,
+      "model": null,
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "failed"
+      },
+      "evidence_counts": {
+        "total": 23,
+        "case": 18,
+        "by_source": {
+          "form": 13,
+          "pdf": 5,
+          "image": 0,
+          "contract": 5
+        },
+        "simulated": 0
+      },
+      "coverage": "undetermined",
+      "route": "fraud_review",
+      "fraud_risk": "high",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.65,
+      "fraud_concern": "high",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 16.892,
+      "reasoning_ms": 4.892,
+      "errors": [
+        "provider_unavailable: att-1: deterministic mode has no AI provider; image not analysed"
+      ],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided",
+        "[not_observed] no visual observation for att-1: deterministic mode has no AI provider"
+      ],
+      "expected": {
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "requested_mode": "deterministic",
+      "image_evidence_source": "deterministic raw extraction; no image observation",
+      "simulated": false,
+      "live_inference": false,
+      "live_complete": false,
+      "live_status": null,
+      "reevaluated_from_handoff": false,
+      "model": null,
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "skipped"
+      },
+      "evidence_counts": {
+        "total": 22,
+        "case": 17,
+        "by_source": {
+          "form": 12,
+          "pdf": 5,
+          "image": 0,
+          "contract": 5
+        },
+        "simulated": 0
+      },
+      "coverage": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.15,
+      "fraud_concern": "low",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-02"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 2.989,
+      "reasoning_ms": 4.348,
+      "errors": [],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided",
+        "[no_attachment_of_type] the claim provides no image attachment"
+      ],
+      "expected": {
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "required_citations": [
+          "C-02"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true
+      },
+      "mismatches": [],
+      "correct": true
+    }
+  ],
+  "official_simulation": [
+    {
+      "claim_id": "CLM-DEMO-001",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "requested_mode": "simulation",
+      "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+      "simulated": true,
+      "live_inference": false,
+      "live_complete": false,
+      "live_status": null,
+      "reevaluated_from_handoff": false,
+      "model": "mock-deterministic",
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [
+        {
+          "task": "damage_observation",
+          "outcome": "success",
+          "attempts": 1,
+          "http_status": null,
+          "latency_ms": 0.376,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        {
+          "task": "damage_observation",
+          "outcome": "success",
+          "attempts": 1,
+          "http_status": null,
+          "latency_ms": 0.462,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        {
+          "task": "damage_observation",
+          "outcome": "success",
+          "attempts": 1,
+          "http_status": null,
+          "latency_ms": 0.291,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        }
+      ],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "success"
+      },
+      "evidence_counts": {
+        "total": 35,
+        "case": 30,
+        "by_source": {
+          "form": 10,
+          "pdf": 5,
+          "image": 15,
+          "contract": 5
+        },
+        "simulated": 15
+      },
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-02"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 50.111,
+      "reasoning_ms": 7.57,
+      "errors": [],
+      "missing_information": [
+        "[not_provided] incident type not provided",
+        "[unresolved_reference] policy POL-SYN-001 not found in data/synthetic-dataset/policies.json",
+        "C-01: missing incident type",
+        "C-02: missing incident type"
+      ]
+    },
+    {
+      "claim_id": "CLM-SYN-001",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "requested_mode": "simulation",
+      "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+      "simulated": true,
+      "live_inference": false,
+      "live_complete": false,
+      "live_status": null,
+      "reevaluated_from_handoff": false,
+      "model": "mock-deterministic",
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [
+        {
+          "task": "damage_observation",
+          "outcome": "success",
+          "attempts": 1,
+          "http_status": null,
+          "latency_ms": 0.376,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        }
+      ],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "success"
+      },
+      "evidence_counts": {
+        "total": 28,
+        "case": 23,
+        "by_source": {
+          "form": 12,
+          "pdf": 5,
+          "image": 6,
+          "contract": 5
+        },
+        "simulated": 6
+      },
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 17.272,
+      "reasoning_ms": 6.02,
+      "errors": [],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided"
+      ],
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "eligible_amount_eur": 1550.0
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "requested_mode": "simulation",
+      "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+      "simulated": true,
+      "live_inference": false,
+      "live_complete": false,
+      "live_status": null,
+      "reevaluated_from_handoff": false,
+      "model": "mock-deterministic",
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [
+        {
+          "task": "damage_observation",
+          "outcome": "success",
+          "attempts": 1,
+          "http_status": null,
+          "latency_ms": 0.31,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        }
+      ],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "skipped",
+        "vision-agent": "success"
+      },
+      "evidence_counts": {
+        "total": 23,
+        "case": 18,
+        "by_source": {
+          "form": 13,
+          "pdf": 0,
+          "image": 5,
+          "contract": 5
+        },
+        "simulated": 5
+      },
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "unknown",
+      "fraud_status": "incomplete",
+      "fraud_score": null,
+      "fraud_concern": "unknown",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-03"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 16.767,
+      "reasoning_ms": 5.091,
+      "errors": [],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided",
+        "[no_attachment_of_type] the claim provides no document attachment",
+        "C-03: missing repair estimate with an amount",
+        "Fraud assessment prerequisite missing (FIN-001: documented repair amount)",
+        "Fraud assessment prerequisite missing (TMP-001: related estimate date)"
+      ],
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "requested_mode": "simulation",
+      "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+      "simulated": true,
+      "live_inference": false,
+      "live_complete": false,
+      "live_status": null,
+      "reevaluated_from_handoff": false,
+      "model": "mock-deterministic",
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [
+        {
+          "task": "damage_observation",
+          "outcome": "success",
+          "attempts": 1,
+          "http_status": null,
+          "latency_ms": 0.38,
+          "prompt_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        }
+      ],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "success"
+      },
+      "evidence_counts": {
+        "total": 29,
+        "case": 24,
+        "by_source": {
+          "form": 13,
+          "pdf": 5,
+          "image": 6,
+          "contract": 5
+        },
+        "simulated": 6
+      },
+      "coverage": "undetermined",
+      "route": "fraud_review",
+      "fraud_risk": "high",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.65,
+      "fraud_concern": "high",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 16.864,
+      "reasoning_ms": 6.0,
+      "errors": [],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided"
+      ],
+      "expected": {
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "requested_mode": "simulation",
+      "image_evidence_source": "runtime M2 extraction + runtime MockProvider (SIMULATED vision)",
+      "simulated": true,
+      "live_inference": false,
+      "live_complete": false,
+      "live_status": null,
+      "reevaluated_from_handoff": false,
+      "model": "mock-deterministic",
+      "external_requests": 0,
+      "attempts_used": null,
+      "budget_scope": null,
+      "budget_attempts_used_total": null,
+      "refused_calls": null,
+      "provider_calls": [],
+      "total_tokens": 0,
+      "agents": {
+        "form-agent": "success",
+        "document-agent": "success",
+        "vision-agent": "skipped"
+      },
+      "evidence_counts": {
+        "total": 22,
+        "case": 17,
+        "by_source": {
+          "form": 12,
+          "pdf": 5,
+          "image": 0,
+          "contract": 5
+        },
+        "simulated": 0
+      },
+      "coverage": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_status": "evaluated",
+      "fraud_score": 0.15,
+      "fraud_concern": "low",
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-02"
+      ],
+      "validation_status": "l3_validated",
+      "levels_checked": [
+        "L1_structural",
+        "L2_referential",
+        "L3_semantic"
+      ],
+      "official_output_published": true,
+      "official_output_keys_ok": true,
+      "evidence_store_schema_valid": true,
+      "extraction_ms": 2.821,
+      "reasoning_ms": 4.534,
+      "errors": [],
+      "missing_information": [
+        "[not_provided] declaration timestamp not provided",
+        "[not_provided] incident location not provided",
+        "[no_attachment_of_type] the claim provides no image attachment"
+      ],
+      "expected": {
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "required_citations": [
+          "C-02"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "published": true
+      },
+      "mismatches": [],
+      "correct": true
+    }
+  ],
+  "generalization": [
+    {
+      "id": "GS-01",
+      "split": "holdout",
+      "category": "covered",
+      "mode": "deterministic",
+      "title": "Covered lateral collision, consistent estimate",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": 2100.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": 2100,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-02",
+      "split": "holdout",
+      "category": "covered",
+      "mode": "deterministic",
+      "title": "Legitimate expensive claim",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": 13750.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": 13750,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-03",
+      "split": "holdout",
+      "category": "covered",
+      "mode": "deterministic",
+      "title": "Zero deductible",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": 980.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": 980,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-04",
+      "split": "holdout",
+      "category": "covered",
+      "mode": "deterministic",
+      "title": "Deductible larger than the repair amount",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": 0.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": 0,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-05",
+      "split": "holdout",
+      "category": "covered",
+      "mode": "deterministic",
+      "title": "Incident on the policy end date, estimate in the following year",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": 1200.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1200,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-06",
+      "split": "holdout",
+      "category": "covered",
+      "mode": "deterministic",
+      "title": "Incident on the policy start date, same-day estimate",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": 2450.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": 2450,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-07",
+      "split": "dev",
+      "category": "covered",
+      "mode": "deterministic",
+      "title": "Moderate, non-material amount difference (8%, 200 EUR)",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": 2100.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": 2100,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-08",
+      "split": "holdout",
+      "category": "covered",
+      "mode": "deterministic",
+      "title": "Estimate dated one day before the incident (administrative)",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": 800.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": 800,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-09",
+      "split": "holdout",
+      "category": "covered",
+      "mode": "deterministic",
+      "title": "Estimate and invoice with the same amount",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": 1450.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1450,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-10",
+      "split": "holdout",
+      "category": "covered",
+      "mode": "simulation",
+      "title": "Covered lateral collision with a consistent (simulated) image observation",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "validation_status": "l3_validated",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1550,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-11",
+      "split": "holdout",
+      "category": "covered",
+      "mode": "simulation",
+      "title": "Covered collision, two images (damaged side and undamaged front)",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "validation_status": "l3_validated",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": 1800.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1800,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-12",
+      "split": "holdout",
+      "category": "covered",
+      "mode": "deterministic",
+      "title": "Same estimate uploaded twice (duplicate upload, not reuse)",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": 1000.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1000,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-13",
+      "split": "dev",
+      "category": "covered",
+      "mode": "deterministic",
+      "title": "Tax-excluded (HT) estimate within the VAT allowance",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": 900.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": 900,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-14",
+      "split": "holdout",
+      "category": "covered",
+      "mode": "simulation",
+      "title": "Declared severe damage, observed moderate (adjacent severity)",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "validation_status": "l3_validated",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": 3100.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": 3100,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true,
+        "eligible_amount": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-15",
+      "split": "holdout",
+      "category": "exclusion",
+      "mode": "deterministic",
+      "title": "Mechanical failure, no document",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-02"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-02"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-16",
+      "split": "holdout",
+      "category": "exclusion",
+      "mode": "deterministic",
+      "title": "Mechanical failure with a diagnostic estimate",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-02"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-02"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-17",
+      "split": "holdout",
+      "category": "exclusion",
+      "mode": "deterministic",
+      "title": "Incident before the policy start date",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-18",
+      "split": "holdout",
+      "category": "exclusion",
+      "mode": "deterministic",
+      "title": "Incident after the policy end date",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-19",
+      "split": "holdout",
+      "category": "exclusion",
+      "mode": "deterministic",
+      "title": "Collision under a third-party-liability-only policy",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-20",
+      "split": "dev",
+      "category": "exclusion",
+      "mode": "deterministic",
+      "title": "Theft under a policy without theft cover, no document",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [],
+      "published": true,
+      "expected": {
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "unknown",
+        "eligible_amount_eur": null,
+        "required_clauses": []
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": false,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [
+        "fraud_risk"
+      ],
+      "correct": false
+    },
+    {
+      "id": "GS-21",
+      "split": "holdout",
+      "category": "exclusion",
+      "mode": "deterministic",
+      "title": "Mechanical failure with an unrelated bodywork estimate, no collision cover",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.15,
+      "fraud_concern": "low",
+      "signals": [
+        "DOC-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-02"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-02"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-22",
+      "split": "holdout",
+      "category": "exclusion",
+      "mode": "deterministic",
+      "title": "Mechanical failure with a bodywork estimate under a policy WITH collision cover (contested exclusion)",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "not_covered",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.15,
+      "fraud_concern": "low",
+      "signals": [
+        "DOC-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-02"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "not_covered",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-02"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-23",
+      "split": "holdout",
+      "category": "exclusion",
+      "mode": "deterministic",
+      "title": "Glass damage under a policy without glass cover",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [],
+      "published": true,
+      "expected": {
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": []
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-24",
+      "split": "holdout",
+      "category": "incomplete",
+      "mode": "deterministic",
+      "title": "No repair estimate, image only",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "unknown",
+      "fraud_score": null,
+      "fraud_concern": "unknown",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-03"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "unknown",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-03"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-25",
+      "split": "holdout",
+      "category": "incomplete",
+      "mode": "deterministic",
+      "title": "Estimate without a total amount",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "unknown",
+      "fraud_score": null,
+      "fraud_concern": "unknown",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-03"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "unknown",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-03"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-26",
+      "split": "dev",
+      "category": "incomplete",
+      "mode": "deterministic",
+      "title": "Estimate without a date",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "unknown",
+      "fraud_score": null,
+      "fraud_concern": "unknown",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "unknown",
+        "eligible_amount_eur": null,
+        "required_clauses": []
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-27",
+      "split": "holdout",
+      "category": "incomplete",
+      "mode": "deterministic",
+      "title": "Estimate in another currency (USD)",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "unknown",
+      "fraud_score": null,
+      "fraud_concern": "unknown",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "unknown",
+        "eligible_amount_eur": null,
+        "required_clauses": []
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-28",
+      "split": "holdout",
+      "category": "ambiguous",
+      "mode": "deterministic",
+      "title": "Two estimates with different totals",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": []
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-29",
+      "split": "holdout",
+      "category": "ambiguous",
+      "mode": "deterministic",
+      "title": "Policy not found in the register",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": []
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-30",
+      "split": "holdout",
+      "category": "ambiguous",
+      "mode": "deterministic",
+      "title": "Glass damage under glass cover: the contract defines no glass clause",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": []
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-31",
+      "split": "holdout",
+      "category": "ambiguous",
+      "mode": "simulation",
+      "title": "Orientation mismatch only (right door on estimate, left door damaged in image)",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": []
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-32",
+      "split": "holdout",
+      "category": "ambiguous",
+      "mode": "deterministic",
+      "title": "Estimate repairs a zone other than the declared one",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.15,
+      "fraud_concern": "low",
+      "signals": [
+        "DOC-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": []
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-33",
+      "split": "holdout",
+      "category": "ambiguous",
+      "mode": "simulation",
+      "title": "Claimed zone visible in the image without damage",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "fraud_concern": "low",
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": []
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-34",
+      "split": "holdout",
+      "category": "fraud",
+      "mode": "deterministic",
+      "title": "Inflated amount and estimate six days before the incident",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "fraud_review",
+      "fraud_risk": "high",
+      "fraud_score": 0.65,
+      "fraud_concern": "high",
+      "signals": [
+        "FIN-001",
+        "TMP-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_investigation": true,
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-04"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-35",
+      "split": "holdout",
+      "category": "fraud",
+      "mode": "deterministic",
+      "title": "Inflated amount and estimate one month before the incident",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "fraud_review",
+      "fraud_risk": "high",
+      "fraud_score": 0.65,
+      "fraud_concern": "high",
+      "signals": [
+        "FIN-001",
+        "TMP-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_investigation": true,
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-04"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-36",
+      "split": "holdout",
+      "category": "fraud",
+      "mode": "deterministic",
+      "title": "Expensive inflated claim with an early estimate",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "fraud_review",
+      "fraud_risk": "high",
+      "fraud_score": 0.65,
+      "fraud_concern": "high",
+      "signals": [
+        "FIN-001",
+        "TMP-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_investigation": true,
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-04"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-37",
+      "split": "holdout",
+      "category": "fraud",
+      "mode": "deterministic",
+      "title": "Amount difference exactly at the materiality boundary (25%, 250 EUR) plus early estimate",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "fraud_review",
+      "fraud_risk": "high",
+      "fraud_score": 0.65,
+      "fraud_concern": "high",
+      "signals": [
+        "FIN-001",
+        "TMP-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_investigation": true,
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-04"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-38",
+      "split": "dev",
+      "category": "single_anomaly",
+      "mode": "deterministic",
+      "title": "Amount difference just below materiality (24%, 240 EUR) plus early estimate",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.3,
+      "fraud_concern": "intermediate",
+      "signals": [
+        "TMP-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": []
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-39",
+      "split": "dev",
+      "category": "fraud",
+      "mode": "simulation",
+      "title": "Inflated amount and claimed zone visible without damage",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.35,
+      "fraud_concern": "intermediate",
+      "signals": [
+        "FIN-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_investigation": true,
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-04"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": false,
+        "fraud_risk": false,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [
+        "route",
+        "fraud_risk"
+      ],
+      "correct": false
+    },
+    {
+      "id": "GS-40",
+      "split": "holdout",
+      "category": "single_anomaly",
+      "mode": "simulation",
+      "title": "Chronological anomaly only, consistent image and amount",
+      "run_status": "decided",
+      "marker": "SIMULATED",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.3,
+      "fraud_concern": "intermediate",
+      "signals": [
+        "TMP-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": []
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-41",
+      "split": "holdout",
+      "category": "single_anomaly",
+      "mode": "deterministic",
+      "title": "Large financial discrepancy only, otherwise coherent",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.35,
+      "fraud_concern": "intermediate",
+      "signals": [
+        "FIN-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": []
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-42",
+      "split": "holdout",
+      "category": "fraud",
+      "mode": "deterministic",
+      "title": "Three anomalies: amount, chronology and repaired zone",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "fraud_review",
+      "fraud_risk": "high",
+      "fraud_score": 0.8,
+      "fraud_concern": "high",
+      "signals": [
+        "DOC-001",
+        "FIN-001",
+        "TMP-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_investigation": true,
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-04"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-43",
+      "split": "dev",
+      "category": "single_anomaly",
+      "mode": "deterministic",
+      "title": "Inflated amount with an estimate one day early (grace period)",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.35,
+      "fraud_concern": "intermediate",
+      "signals": [
+        "FIN-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_investigation": false,
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": []
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "GS-44",
+      "split": "holdout",
+      "category": "fraud",
+      "mode": "deterministic",
+      "title": "Outside the policy period AND inflated amount with an early estimate",
+      "run_status": "decided",
+      "marker": "DETERMINISTIC",
+      "validation_status": "l3_validated",
+      "coverage": "not_covered",
+      "route": "fraud_review",
+      "fraud_risk": "high",
+      "fraud_score": 0.65,
+      "fraud_concern": "high",
+      "signals": [
+        "FIN-001",
+        "TMP-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "published": true,
+      "expected": {
+        "coverage": "not_covered",
+        "route": "fraud_review",
+        "fraud_investigation": true,
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-04"
+        ]
+      },
+      "checks": {
+        "coverage": true,
+        "route": true,
+        "fraud_risk": true,
+        "citations": true,
+        "l3_validated": true
+      },
+      "mismatches": [],
+      "correct": true
+    }
+  ],
+  "generalization_before_after": {
+    "first_run_file": "results/m5/generalization-first-run.json",
+    "first_run": {
+      "all": {
+        "value": 0.8864,
+        "num": 39,
+        "den": 44
+      },
+      "holdout": {
+        "value": 0.9459,
+        "num": 35,
+        "den": 37
+      },
+      "dev": {
+        "value": 0.5714,
+        "num": 4,
+        "den": 7
+      }
+    },
+    "after": {
+      "all": {
+        "value": 0.9545,
+        "num": 42,
+        "den": 44
+      },
+      "holdout": {
+        "value": 1.0,
+        "num": 37,
+        "den": 37
+      },
+      "dev": {
+        "value": 0.7143,
+        "num": 5,
+        "den": 7
+      }
+    },
+    "changed_cases": [
+      {
+        "id": "GS-20",
+        "split": "dev",
+        "before": {
+          "run_status": "decided",
+          "coverage": "not_covered",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "cited_clauses": [],
+          "mismatches": [
+            "route"
+          ]
+        },
+        "after": {
+          "run_status": "decided",
+          "coverage": "not_covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "cited_clauses": [],
+          "mismatches": [
+            "fraud_risk"
+          ]
+        }
+      },
+      {
+        "id": "GS-26",
+        "split": "dev",
+        "before": {
+          "run_status": "decided",
+          "coverage": "covered",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "cited_clauses": [
+            "C-01",
+            "C-05"
+          ],
+          "mismatches": [
+            "coverage"
+          ]
+        },
+        "after": {
+          "run_status": "decided",
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "cited_clauses": [
+            "C-01"
+          ],
+          "mismatches": []
+        }
+      },
+      {
+        "id": "GS-30",
+        "split": "holdout",
+        "before": {
+          "run_status": "decision_rejected",
+          "coverage": null,
+          "route": null,
+          "fraud_risk": null,
+          "cited_clauses": [],
+          "mismatches": [
+            "coverage",
+            "route",
+            "fraud_risk",
+            "l3_validated"
+          ]
+        },
+        "after": {
+          "run_status": "decided",
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "cited_clauses": [],
+          "mismatches": []
+        }
+      },
+      {
+        "id": "GS-44",
+        "split": "holdout",
+        "before": {
+          "run_status": "decided",
+          "coverage": "not_covered",
+          "route": "fraud_review",
+          "fraud_risk": "high",
+          "cited_clauses": [
+            "C-01"
+          ],
+          "mismatches": [
+            "citations"
+          ]
+        },
+        "after": {
+          "run_status": "decided",
+          "coverage": "not_covered",
+          "route": "fraud_review",
+          "fraud_risk": "high",
+          "cited_clauses": [
+            "C-01",
+            "C-04"
+          ],
+          "mismatches": []
+        }
+      }
+    ]
+  },
+  "live_baseline_vs_replay": [
+    {
+      "claim_id": "CLM-DEMO-001",
+      "original": {
+        "marker": "LIVE-DEGRADED",
+        "live_status": null,
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01",
+          "C-02"
+        ],
+        "validation_status": "l3_validated",
+        "correct": null,
+        "mismatches": null
+      },
+      "replay_current_code": {
+        "marker": "LIVE-DEGRADED",
+        "live_status": "live_failed",
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01",
+          "C-02"
+        ],
+        "validation_status": "l3_validated",
+        "correct": null,
+        "mismatches": null
+      },
+      "changed": [],
+      "classification_changed": false
+    },
+    {
+      "claim_id": "CLM-SYN-001",
+      "original": {
+        "marker": "LIVE",
+        "live_status": null,
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01"
+        ],
+        "validation_status": "l3_validated",
+        "correct": false,
+        "mismatches": [
+          "coverage",
+          "route",
+          "citations",
+          "eligible_amount"
+        ]
+      },
+      "replay_current_code": {
+        "marker": "LIVE",
+        "live_status": "live_complete",
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01"
+        ],
+        "validation_status": "l3_validated",
+        "correct": false,
+        "mismatches": [
+          "coverage",
+          "route",
+          "citations",
+          "eligible_amount"
+        ]
+      },
+      "changed": [],
+      "classification_changed": false
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "original": {
+        "marker": "LIVE-DEGRADED",
+        "live_status": null,
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "fraud_score": null,
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-03"
+        ],
+        "validation_status": "l3_validated",
+        "correct": true,
+        "mismatches": []
+      },
+      "replay_current_code": {
+        "marker": "LIVE-DEGRADED",
+        "live_status": "live_failed",
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "fraud_score": null,
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-03"
+        ],
+        "validation_status": "l3_validated",
+        "correct": true,
+        "mismatches": []
+      },
+      "changed": [],
+      "classification_changed": false
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "original": {
+        "marker": "LIVE-DEGRADED",
+        "live_status": null,
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "fraud_score": 0.65,
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "validation_status": "l3_validated",
+        "correct": true,
+        "mismatches": []
+      },
+      "replay_current_code": {
+        "marker": "LIVE-DEGRADED",
+        "live_status": "live_failed",
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "fraud_score": 0.65,
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01",
+          "C-04"
+        ],
+        "validation_status": "l3_validated",
+        "correct": true,
+        "mismatches": []
+      },
+      "changed": [],
+      "classification_changed": false
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "original": {
+        "marker": "LIVE-DEGRADED",
+        "live_status": null,
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_score": 0.15,
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-02"
+        ],
+        "validation_status": "l3_validated",
+        "correct": true,
+        "mismatches": []
+      },
+      "replay_current_code": {
+        "marker": "LIVE-NOT-REQUIRED",
+        "live_status": "not_required",
+        "coverage": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_score": 0.15,
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-02"
+        ],
+        "validation_status": "l3_validated",
+        "correct": true,
+        "mismatches": []
+      },
+      "changed": [],
+      "classification_changed": true
+    }
+  ],
+  "visual_controls": [
+    {
+      "id": "NC-01",
+      "category": "orientation_left_right",
+      "title": "Legitimate collision, left/right ambiguous, one stated location source",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous (blocking)",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-02",
+      "category": "orientation_left_right",
+      "title": "Legitimate collision, left/right ambiguous, form zone and estimate agree",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1550,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-03",
+      "category": "orientation_front_rear",
+      "title": "Legitimate collision, front/rear door uncertain, one stated location source",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous (blocking)",
+        "VIS-002": "consistent",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-04",
+      "category": "orientation_front_rear",
+      "title": "Legitimate collision, front/rear door uncertain, form zone and estimate agree",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous",
+        "VIS-002": "consistent",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1550,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-05",
+      "category": "orientation_live_pattern",
+      "title": "Live SYN-001 pattern: mirrored side and position, estimate is the only location source",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous (blocking)",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-06",
+      "category": "orientation_live_pattern",
+      "title": "Live SYN-001 pattern with a declared left-side zone on the claim form",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1550,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-07",
+      "category": "cross_zone_contradiction",
+      "title": "Real cross-zone contradiction: front bumper damaged, claimed left front visible and intact",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.2,
+      "signals": [
+        "VIS-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "contradictory (blocking)",
+        "VIS-002": "contradictory (blocking)",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-08",
+      "category": "visible_absence",
+      "title": "Clearly observable absence of the declared damage",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.2,
+      "signals": [
+        "VIS-002"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "not_evaluable",
+        "VIS-002": "contradictory (blocking)",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-09",
+      "category": "unobservable_region",
+      "title": "Damaged region not visible (front view), no damage elsewhere",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "not_evaluable",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1550,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-10",
+      "category": "unobservable_region",
+      "title": "Damaged region not visible, damage seen in another zone",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous (blocking)",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-11",
+      "category": "low_quality",
+      "title": "Low-quality image with a mis-oriented damage observation",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "not_evaluable",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1550,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-12",
+      "category": "document_image_contradiction",
+      "title": "Declared minor damage, image shows severe damage on the claimed part",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.2,
+      "signals": [
+        "VIS-003"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "consistent",
+        "VIS-002": "consistent",
+        "VIS-003": "contradictory (blocking)"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-13",
+      "category": "orientation_plus_one_anomaly",
+      "title": "Orientation ambiguity plus one material amount mismatch (orientation must not count as a second anomaly)",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.35,
+      "signals": [
+        "FIN-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous (blocking)",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-01"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-14",
+      "category": "multiple_anomalies",
+      "title": "Orientation ambiguity plus amount mismatch plus estimate dated before the incident",
+      "coverage": "undetermined",
+      "route": "fraud_review",
+      "fraud_risk": "high",
+      "fraud_score": 0.65,
+      "signals": [
+        "FIN-001",
+        "TMP-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "ambiguous (blocking)",
+        "VIS-002": "not_evaluable",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-04"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    },
+    {
+      "id": "NC-15",
+      "category": "multiple_anomalies",
+      "title": "Cross-zone visual contradiction plus amount mismatch",
+      "coverage": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "low",
+      "fraud_score": 0.55,
+      "signals": [
+        "FIN-001",
+        "VIS-001"
+      ],
+      "eligible_amount_eur": null,
+      "cited_clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "contradictory (blocking)",
+        "VIS-002": "contradictory (blocking)",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "eligible_amount_eur": null,
+        "required_clauses": [
+          "C-04"
+        ]
+      },
+      "mismatches": [
+        "route",
+        "risk"
+      ],
+      "correct": false
+    },
+    {
+      "id": "NC-16",
+      "category": "positive_control",
+      "title": "Exact visual agreement on the claimed part",
+      "coverage": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "fraud_score": 0.0,
+      "signals": [],
+      "eligible_amount_eur": 1550.0,
+      "cited_clauses": [
+        "C-01",
+        "C-05"
+      ],
+      "validation_status": "l3_validated",
+      "visual_findings": {
+        "VIS-001": "consistent",
+        "VIS-002": "consistent",
+        "VIS-003": "not_evaluable"
+      },
+      "expected": {
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "eligible_amount_eur": 1550,
+        "required_clauses": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "mismatches": [],
+      "correct": true
+    }
+  ]
+}

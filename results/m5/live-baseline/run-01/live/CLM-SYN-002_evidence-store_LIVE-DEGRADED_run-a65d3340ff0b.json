@@ -1,0 +1,490 @@
+{
+  "claim_id": "CLM-SYN-002",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-claim-id",
+      "source_type": "form",
+      "claim": "The claim form identifies the claim as CLM-SYN-002.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/claims.json#/1/claim_id",
+      "attributes": {
+        "vocabulary_version": "m2.v1",
+        "field": "claim_id",
+        "value": "CLM-SYN-002",
+        "value_type": "identifier",
+        "value_status": "stated",
+        "quality": "sufficient",
+        "quality_reasons": [],
+        "confidence_basis": "fixed_rule:form_field",
+        "source_category": "claim_form",
+        "provenance": {
+          "extraction_method": "form_field",
+          "source_format": "claim_json",
+          "field_name": "claim_id",
+          "extracted_value": "CLM-SYN-002",
+          "source_location": "/1/claim_id",
+          "simulated": false,
+          "derived_from": []
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "claim": "The claim form states the incident date 2026-11-20.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/claims.json#/1/incident/date",
+      "attributes": {
+        "vocabulary_version": "m2.v1",
+        "field": "incident_date",
+        "value": "2026-11-20",
+        "value_type": "date",
+        "value_status": "stated",
+        "quality": "sufficient",
+        "quality_reasons": [],
+        "confidence_basis": "fixed_rule:form_field",
+        "source_category": "claim_form",
+        "provenance": {
+          "extraction_method": "form_field",
+          "source_format": "claim_json",
+          "field_name": "incident.date",
+          "extracted_value": "2026-11-20",
+          "source_location": "/1/incident/date",
+          "simulated": false,
+          "derived_from": []
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "claim": "The claim form declares the incident type 'collision'.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/claims.json#/1/incident/type",
+      "attributes": {
+        "vocabulary_version": "m2.v1",
+        "field": "incident_type",
+        "value": "collision",
+        "value_type": "enum",
+        "value_status": "stated",
+        "quality": "sufficient",
+        "quality_reasons": [],
+        "confidence_basis": "fixed_rule:form_field",
+        "source_category": "claim_form",
+        "provenance": {
+          "extraction_method": "form_field",
+          "source_format": "claim_json",
+          "field_name": "incident.incident_type",
+          "extracted_value": "collision",
+          "source_location": "/1/incident/type",
+          "simulated": false,
+          "derived_from": []
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "claim": "The claim form describes the incident as: \"Front impact at low speed.\"",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/claims.json#/1/incident/description",
+      "attributes": {
+        "vocabulary_version": "m2.v1",
+        "field": "incident_description",
+        "value": "Front impact at low speed.",
+        "value_type": "text",
+        "value_status": "stated",
+        "quality": "sufficient",
+        "quality_reasons": [],
+        "confidence_basis": "fixed_rule:form_field",
+        "source_category": "claim_form",
+        "provenance": {
+          "extraction_method": "form_field",
+          "source_format": "claim_json",
+          "field_name": "incident.description",
+          "extracted_value": "Front impact at low speed.",
+          "source_location": "/1/incident/description",
+          "simulated": false,
+          "derived_from": []
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-damage-zones",
+      "source_type": "form",
+      "claim": "The incident description explicitly mentions damage zone(s): front.",
+      "confidence": 0.8,
+      "source_ref": "data/synthetic-dataset/claims.json#/1/incident/description",
+      "attributes": {
+        "vocabulary_version": "m2.v1",
+        "field": "declared_damage_zones",
+        "value": [
+          "front"
+        ],
+        "value_type": "list",
+        "value_status": "stated",
+        "quality": "sufficient",
+        "quality_reasons": [],
+        "confidence_basis": "fixed_rule:form_keyword",
+        "source_category": "claim_form",
+        "matched_text": [
+          "front impact"
+        ],
+        "provenance": {
+          "extraction_method": "deterministic_parser",
+          "source_format": "claim_json",
+          "field_name": "incident.description",
+          "extracted_value": "Front impact at low speed.",
+          "source_location": "/1/incident/description",
+          "simulated": false,
+          "derived_from": []
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "claim": "The claim form declares an estimated amount of 4200 EUR.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/claims.json#/1/estimated_amount_eur",
+      "attributes": {
+        "vocabulary_version": "m2.v1",
+        "field": "declared_amount",
+        "value": 4200.0,
+        "value_type": "money",
+        "value_status": "stated",
+        "quality": "sufficient",
+        "quality_reasons": [],
+        "confidence_basis": "fixed_rule:form_field",
+        "source_category": "claim_form",
+        "currency": "EUR",
+        "currency_basis": "source field name suffix _eur",
+        "provenance": {
+          "extraction_method": "form_field",
+          "source_format": "claim_json",
+          "field_name": "financials.declared_amount",
+          "extracted_value": 4200,
+          "source_location": "/1/estimated_amount_eur",
+          "simulated": false,
+          "derived_from": []
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-form-reported-by",
+      "source_type": "form",
+      "claim": "The claim form states it was reported by policyholder.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/claims.json#/1/reported_by",
+      "attributes": {
+        "vocabulary_version": "m2.v1",
+        "field": "reported_by",
+        "value": "policyholder",
+        "value_type": "text",
+        "value_status": "stated",
+        "quality": "sufficient",
+        "quality_reasons": [],
+        "confidence_basis": "fixed_rule:form_field",
+        "source_category": "claim_form",
+        "provenance": {
+          "extraction_method": "form_field",
+          "source_format": "claim_json",
+          "field_name": "reported_by",
+          "extracted_value": "policyholder",
+          "source_location": "/1/reported_by",
+          "simulated": false,
+          "derived_from": []
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy-id",
+      "source_type": "form",
+      "claim": "The claim references policy POL-SYN-AUTO-002.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/claims.json#/1/policy_id",
+      "attributes": {
+        "vocabulary_version": "m2.v1",
+        "field": "policy_id",
+        "value": "POL-SYN-AUTO-002",
+        "value_type": "identifier",
+        "value_status": "stated",
+        "quality": "sufficient",
+        "quality_reasons": [],
+        "confidence_basis": "fixed_rule:form_field",
+        "source_category": "claim_form",
+        "policy_resolution": "resolved",
+        "provenance": {
+          "extraction_method": "form_field",
+          "source_format": "claim_json",
+          "field_name": "policy.policy_id",
+          "extracted_value": "POL-SYN-AUTO-002",
+          "source_location": "/1/policy_id",
+          "simulated": false,
+          "derived_from": []
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-policy-record-product",
+      "source_type": "form",
+      "claim": "Policy POL-SYN-AUTO-002 is product 'auto-premium'.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/policies.json#/1/product",
+      "attributes": {
+        "vocabulary_version": "m2.v1",
+        "field": "policy_product",
+        "value": "auto-premium",
+        "value_type": "text",
+        "value_status": "stated",
+        "quality": "sufficient",
+        "quality_reasons": [],
+        "confidence_basis": "fixed_rule:policy_register_field",
+        "source_category": "policy_record",
+        "policy_id": "POL-SYN-AUTO-002",
+        "provenance": {
+          "extraction_method": "form_field",
+          "source_format": "policy_register_json",
+          "field_name": "product",
+          "extracted_value": "auto-premium",
+          "source_location": "/1/product",
+          "simulated": false,
+          "derived_from": []
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-policy-record-start-date",
+      "source_type": "form",
+      "claim": "Policy POL-SYN-AUTO-002 is effective from 2026-01-01.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/policies.json#/1/effective_from",
+      "attributes": {
+        "vocabulary_version": "m2.v1",
+        "field": "policy_start_date",
+        "value": "2026-01-01",
+        "value_type": "date",
+        "value_status": "stated",
+        "quality": "sufficient",
+        "quality_reasons": [],
+        "confidence_basis": "fixed_rule:policy_register_field",
+        "source_category": "policy_record",
+        "policy_id": "POL-SYN-AUTO-002",
+        "provenance": {
+          "extraction_method": "form_field",
+          "source_format": "policy_register_json",
+          "field_name": "effective_from",
+          "extracted_value": "2026-01-01",
+          "source_location": "/1/effective_from",
+          "simulated": false,
+          "derived_from": []
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-policy-record-end-date",
+      "source_type": "form",
+      "claim": "Policy POL-SYN-AUTO-002 is effective until 2026-12-31.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/policies.json#/1/effective_to",
+      "attributes": {
+        "vocabulary_version": "m2.v1",
+        "field": "policy_end_date",
+        "value": "2026-12-31",
+        "value_type": "date",
+        "value_status": "stated",
+        "quality": "sufficient",
+        "quality_reasons": [],
+        "confidence_basis": "fixed_rule:policy_register_field",
+        "source_category": "policy_record",
+        "policy_id": "POL-SYN-AUTO-002",
+        "provenance": {
+          "extraction_method": "form_field",
+          "source_format": "policy_register_json",
+          "field_name": "effective_to",
+          "extracted_value": "2026-12-31",
+          "source_location": "/1/effective_to",
+          "simulated": false,
+          "derived_from": []
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-policy-record-coverages",
+      "source_type": "form",
+      "claim": "Policy POL-SYN-AUTO-002 lists the coverages: collision_damage, theft, glass.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/policies.json#/1/coverage",
+      "attributes": {
+        "vocabulary_version": "m2.v1",
+        "field": "policy_coverages",
+        "value": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ],
+        "value_type": "list",
+        "value_status": "stated",
+        "quality": "sufficient",
+        "quality_reasons": [],
+        "confidence_basis": "fixed_rule:policy_register_field",
+        "source_category": "policy_record",
+        "policy_id": "POL-SYN-AUTO-002",
+        "raw_values": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ],
+        "unrecognized_values": [],
+        "provenance": {
+          "extraction_method": "form_field",
+          "source_format": "policy_register_json",
+          "field_name": "coverage",
+          "extracted_value": [
+            "collision_damage",
+            "theft",
+            "glass"
+          ],
+          "source_location": "/1/coverage",
+          "simulated": false,
+          "derived_from": []
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-policy-record-deductible",
+      "source_type": "form",
+      "claim": "Policy POL-SYN-AUTO-002 states a deductible of 500 EUR.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/policies.json#/1/deductible_eur",
+      "attributes": {
+        "vocabulary_version": "m2.v1",
+        "field": "policy_deductible",
+        "value": 500.0,
+        "value_type": "money",
+        "value_status": "stated",
+        "quality": "sufficient",
+        "quality_reasons": [],
+        "confidence_basis": "fixed_rule:policy_register_field",
+        "source_category": "policy_record",
+        "policy_id": "POL-SYN-AUTO-002",
+        "currency": "EUR",
+        "provenance": {
+          "extraction_method": "form_field",
+          "source_format": "policy_register_json",
+          "field_name": "deductible_eur",
+          "extracted_value": 500.0,
+          "source_location": "/1/deductible_eur",
+          "simulated": false,
+          "derived_from": []
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "claim": "Contract clause C-01 (Collision damage): Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/contracts/auto-policy-synthetic.md#clause=C-01&line=3",
+      "attributes": {
+        "clause_id": "C-01",
+        "clause_text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "provenance": {
+          "extraction_method": "contract_parser",
+          "source_format": "contract_markdown",
+          "source_location": "data/synthetic-dataset/contracts/auto-policy-synthetic.md#clause=C-01&line=3",
+          "simulated": false,
+          "derived_from": []
+        },
+        "clause_title": "Collision damage"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-02",
+      "source_type": "contract",
+      "claim": "Contract clause C-02 (Mechanical failure): Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/contracts/auto-policy-synthetic.md#clause=C-02&line=7",
+      "attributes": {
+        "clause_id": "C-02",
+        "clause_text": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+        "provenance": {
+          "extraction_method": "contract_parser",
+          "source_format": "contract_markdown",
+          "source_location": "data/synthetic-dataset/contracts/auto-policy-synthetic.md#clause=C-02&line=7",
+          "simulated": false,
+          "derived_from": []
+        },
+        "clause_title": "Mechanical failure"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-03",
+      "source_type": "contract",
+      "claim": "Contract clause C-03 (Evidence requirement): The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/contracts/auto-policy-synthetic.md#clause=C-03&line=11",
+      "attributes": {
+        "clause_id": "C-03",
+        "clause_text": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "provenance": {
+          "extraction_method": "contract_parser",
+          "source_format": "contract_markdown",
+          "source_location": "data/synthetic-dataset/contracts/auto-policy-synthetic.md#clause=C-03&line=11",
+          "simulated": false,
+          "derived_from": []
+        },
+        "clause_title": "Evidence requirement"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-04",
+      "source_type": "contract",
+      "claim": "Contract clause C-04 (Fraud review): Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/contracts/auto-policy-synthetic.md#clause=C-04&line=15",
+      "attributes": {
+        "clause_id": "C-04",
+        "clause_text": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "provenance": {
+          "extraction_method": "contract_parser",
+          "source_format": "contract_markdown",
+          "source_location": "data/synthetic-dataset/contracts/auto-policy-synthetic.md#clause=C-04&line=15",
+          "simulated": false,
+          "derived_from": []
+        },
+        "clause_title": "Fraud review"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "claim": "Contract clause C-05 (Deductible): When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "source_ref": "data/synthetic-dataset/contracts/auto-policy-synthetic.md#clause=C-05&line=19",
+      "attributes": {
+        "clause_id": "C-05",
+        "clause_text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "provenance": {
+          "extraction_method": "contract_parser",
+          "source_format": "contract_markdown",
+          "source_location": "data/synthetic-dataset/contracts/auto-policy-synthetic.md#clause=C-05&line=19",
+          "simulated": false,
+          "derived_from": []
+        },
+        "clause_title": "Deductible"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": [
+      "FRAUD_RISK_NOT_EVALUATED: assessment status is 'incomplete' and risk is 'unknown'; score 0.0 is a schema placeholder, not a measured low risk. Missing inputs: FIN-001: documented repair amount, TMP-001: related estimate date."
+    ]
+  },
+  "consistency": {
+    "status": "ambiguous",
+    "issues": []
+  }
+}

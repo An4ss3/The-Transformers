@@ -1,0 +1,669 @@
+{
+  "positive_class": "scenario requires a fraud investigation (not proof of fraud)",
+  "official_deterministic": {
+    "cases": 4,
+    "positives": 1,
+    "negatives": 3,
+    "abstentions": {
+      "count": 1,
+      "on_positive_cases": 0,
+      "on_negative_cases": 1
+    },
+    "assessment_coverage": {
+      "value": 0.75,
+      "num": 3,
+      "den": 4
+    },
+    "three_way": {
+      "positive": {
+        "high": 1,
+        "low": 0,
+        "abstained": 0
+      },
+      "negative": {
+        "high": 0,
+        "low": 2,
+        "abstained": 1
+      }
+    },
+    "strict": {
+      "confusion": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "abstained_negatives": 1
+      },
+      "precision": {
+        "value": 1.0,
+        "num": 1,
+        "den": 1
+      },
+      "recall": {
+        "value": 1.0,
+        "num": 1,
+        "den": 1
+      },
+      "f1": 1.0,
+      "false_positive_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 2
+      },
+      "false_negative_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 1
+      },
+      "specificity_all_negatives": {
+        "value": 0.6667,
+        "num": 2,
+        "den": 3
+      }
+    },
+    "excluding_abstentions": {
+      "confusion": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "abstained_negatives": 0
+      },
+      "precision": {
+        "value": 1.0,
+        "num": 1,
+        "den": 1
+      },
+      "recall": {
+        "value": 1.0,
+        "num": 1,
+        "den": 1
+      },
+      "f1": 1.0,
+      "false_positive_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 2
+      },
+      "false_negative_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 1
+      },
+      "specificity_all_negatives": {
+        "value": 1.0,
+        "num": 2,
+        "den": 2
+      }
+    }
+  },
+  "official_simulation": {
+    "cases": 4,
+    "positives": 1,
+    "negatives": 3,
+    "abstentions": {
+      "count": 1,
+      "on_positive_cases": 0,
+      "on_negative_cases": 1
+    },
+    "assessment_coverage": {
+      "value": 0.75,
+      "num": 3,
+      "den": 4
+    },
+    "three_way": {
+      "positive": {
+        "high": 1,
+        "low": 0,
+        "abstained": 0
+      },
+      "negative": {
+        "high": 0,
+        "low": 2,
+        "abstained": 1
+      }
+    },
+    "strict": {
+      "confusion": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "abstained_negatives": 1
+      },
+      "precision": {
+        "value": 1.0,
+        "num": 1,
+        "den": 1
+      },
+      "recall": {
+        "value": 1.0,
+        "num": 1,
+        "den": 1
+      },
+      "f1": 1.0,
+      "false_positive_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 2
+      },
+      "false_negative_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 1
+      },
+      "specificity_all_negatives": {
+        "value": 0.6667,
+        "num": 2,
+        "den": 3
+      }
+    },
+    "excluding_abstentions": {
+      "confusion": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "abstained_negatives": 0
+      },
+      "precision": {
+        "value": 1.0,
+        "num": 1,
+        "den": 1
+      },
+      "recall": {
+        "value": 1.0,
+        "num": 1,
+        "den": 1
+      },
+      "f1": 1.0,
+      "false_positive_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 2
+      },
+      "false_negative_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 1
+      },
+      "specificity_all_negatives": {
+        "value": 1.0,
+        "num": 2,
+        "den": 2
+      }
+    }
+  },
+  "robustness_m3": {
+    "confusion": {
+      "fn": 0,
+      "fp": 0,
+      "tn": 25,
+      "tp": 1
+    },
+    "f1": 1.0,
+    "false_negative_cases": [],
+    "false_positive_cases": [],
+    "label_counts": {
+      "high": 1,
+      "low": 25,
+      "unknown_excluded": 2
+    },
+    "positive_class": "high (fraud review expected)",
+    "precision": 1.0,
+    "recall": 1.0,
+    "scored_cases": 26
+  },
+  "generalization_all": {
+    "cases": 44,
+    "positives": 7,
+    "negatives": 37,
+    "abstentions": {
+      "count": 4,
+      "on_positive_cases": 0,
+      "on_negative_cases": 4
+    },
+    "assessment_coverage": {
+      "value": 0.9091,
+      "num": 40,
+      "den": 44
+    },
+    "three_way": {
+      "positive": {
+        "high": 6,
+        "low": 1,
+        "abstained": 0
+      },
+      "negative": {
+        "high": 0,
+        "low": 33,
+        "abstained": 4
+      }
+    },
+    "strict": {
+      "confusion": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "tn": 33,
+        "abstained_negatives": 4
+      },
+      "precision": {
+        "value": 1.0,
+        "num": 6,
+        "den": 6
+      },
+      "recall": {
+        "value": 0.8571,
+        "num": 6,
+        "den": 7
+      },
+      "f1": 0.9231,
+      "false_positive_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 33
+      },
+      "false_negative_rate": {
+        "value": 0.1429,
+        "num": 1,
+        "den": 7
+      },
+      "specificity_all_negatives": {
+        "value": 0.8919,
+        "num": 33,
+        "den": 37
+      }
+    },
+    "excluding_abstentions": {
+      "confusion": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "tn": 33,
+        "abstained_negatives": 0
+      },
+      "precision": {
+        "value": 1.0,
+        "num": 6,
+        "den": 6
+      },
+      "recall": {
+        "value": 0.8571,
+        "num": 6,
+        "den": 7
+      },
+      "f1": 0.9231,
+      "false_positive_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 33
+      },
+      "false_negative_rate": {
+        "value": 0.1429,
+        "num": 1,
+        "den": 7
+      },
+      "specificity_all_negatives": {
+        "value": 1.0,
+        "num": 33,
+        "den": 33
+      }
+    }
+  },
+  "generalization_holdout": {
+    "cases": 37,
+    "positives": 6,
+    "negatives": 31,
+    "abstentions": {
+      "count": 3,
+      "on_positive_cases": 0,
+      "on_negative_cases": 3
+    },
+    "assessment_coverage": {
+      "value": 0.9189,
+      "num": 34,
+      "den": 37
+    },
+    "three_way": {
+      "positive": {
+        "high": 6,
+        "low": 0,
+        "abstained": 0
+      },
+      "negative": {
+        "high": 0,
+        "low": 28,
+        "abstained": 3
+      }
+    },
+    "strict": {
+      "confusion": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 28,
+        "abstained_negatives": 3
+      },
+      "precision": {
+        "value": 1.0,
+        "num": 6,
+        "den": 6
+      },
+      "recall": {
+        "value": 1.0,
+        "num": 6,
+        "den": 6
+      },
+      "f1": 1.0,
+      "false_positive_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 28
+      },
+      "false_negative_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 6
+      },
+      "specificity_all_negatives": {
+        "value": 0.9032,
+        "num": 28,
+        "den": 31
+      }
+    },
+    "excluding_abstentions": {
+      "confusion": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 28,
+        "abstained_negatives": 0
+      },
+      "precision": {
+        "value": 1.0,
+        "num": 6,
+        "den": 6
+      },
+      "recall": {
+        "value": 1.0,
+        "num": 6,
+        "den": 6
+      },
+      "f1": 1.0,
+      "false_positive_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 28
+      },
+      "false_negative_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 6
+      },
+      "specificity_all_negatives": {
+        "value": 1.0,
+        "num": 28,
+        "den": 28
+      }
+    }
+  },
+  "generalization_dev": {
+    "cases": 7,
+    "positives": 1,
+    "negatives": 6,
+    "abstentions": {
+      "count": 1,
+      "on_positive_cases": 0,
+      "on_negative_cases": 1
+    },
+    "assessment_coverage": {
+      "value": 0.8571,
+      "num": 6,
+      "den": 7
+    },
+    "three_way": {
+      "positive": {
+        "high": 0,
+        "low": 1,
+        "abstained": 0
+      },
+      "negative": {
+        "high": 0,
+        "low": 5,
+        "abstained": 1
+      }
+    },
+    "strict": {
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 5,
+        "abstained_negatives": 1
+      },
+      "precision": {
+        "value": null,
+        "num": 0,
+        "den": 0
+      },
+      "recall": {
+        "value": 0.0,
+        "num": 0,
+        "den": 1
+      },
+      "f1": null,
+      "false_positive_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 5
+      },
+      "false_negative_rate": {
+        "value": 1.0,
+        "num": 1,
+        "den": 1
+      },
+      "specificity_all_negatives": {
+        "value": 0.8333,
+        "num": 5,
+        "den": 6
+      }
+    },
+    "excluding_abstentions": {
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 5,
+        "abstained_negatives": 0
+      },
+      "precision": {
+        "value": null,
+        "num": 0,
+        "den": 0
+      },
+      "recall": {
+        "value": 0.0,
+        "num": 0,
+        "den": 1
+      },
+      "f1": null,
+      "false_positive_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 5
+      },
+      "false_negative_rate": {
+        "value": 1.0,
+        "num": 1,
+        "den": 1
+      },
+      "specificity_all_negatives": {
+        "value": 1.0,
+        "num": 5,
+        "den": 5
+      }
+    }
+  },
+  "official_live_baseline": {
+    "cases": 4,
+    "positives": 1,
+    "negatives": 3,
+    "abstentions": {
+      "count": 1,
+      "on_positive_cases": 0,
+      "on_negative_cases": 1
+    },
+    "assessment_coverage": {
+      "value": 0.75,
+      "num": 3,
+      "den": 4
+    },
+    "three_way": {
+      "positive": {
+        "high": 1,
+        "low": 0,
+        "abstained": 0
+      },
+      "negative": {
+        "high": 0,
+        "low": 2,
+        "abstained": 1
+      }
+    },
+    "strict": {
+      "confusion": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "abstained_negatives": 1
+      },
+      "precision": {
+        "value": 1.0,
+        "num": 1,
+        "den": 1
+      },
+      "recall": {
+        "value": 1.0,
+        "num": 1,
+        "den": 1
+      },
+      "f1": 1.0,
+      "false_positive_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 2
+      },
+      "false_negative_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 1
+      },
+      "specificity_all_negatives": {
+        "value": 0.6667,
+        "num": 2,
+        "den": 3
+      }
+    },
+    "excluding_abstentions": {
+      "confusion": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "abstained_negatives": 0
+      },
+      "precision": {
+        "value": 1.0,
+        "num": 1,
+        "den": 1
+      },
+      "recall": {
+        "value": 1.0,
+        "num": 1,
+        "den": 1
+      },
+      "f1": 1.0,
+      "false_positive_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 2
+      },
+      "false_negative_rate": {
+        "value": 0.0,
+        "num": 0,
+        "den": 1
+      },
+      "specificity_all_negatives": {
+        "value": 1.0,
+        "num": 2,
+        "den": 2
+      }
+    }
+  },
+  "abstention_accounting": "An abstention (fraud_risk unknown) is never a true negative: on a positive case it is a false negative, on a negative case it is reported as abstained_negatives and lowers specificity_all_negatives. The M3 robustness figures come from the M3 runner, which excludes unknown-labelled cases; no label-low M3 case abstained, so its TN count is unaffected.",
+  "live": {
+    "available": true,
+    "status": "executed once (genuine); see results/m5/live-benchmark.json",
+    "baseline": "results/m5/live-baseline/run-01",
+    "model": "gemini-4-hydrogen",
+    "official_decision_conformity": {
+      "value": 0.75,
+      "num": 3,
+      "den": 4
+    },
+    "published": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "l3_validated": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "evidence_store_schema_valid": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "live_execution": {
+      "live_complete": [
+        "CLM-SYN-001"
+      ],
+      "live_partial": [],
+      "live_failed": [
+        "CLM-DEMO-001",
+        "CLM-SYN-002",
+        "CLM-SYN-003"
+      ],
+      "not_required": [
+        "CLM-SYN-004"
+      ]
+    },
+    "fully_live": 0.25,
+    "fully_live_text": "1/4",
+    "provider_call_success": {
+      "value": 0.1667,
+      "num": 1,
+      "den": 6
+    },
+    "tokens": {
+      "prompt_tokens": 2370,
+      "output_tokens": 352,
+      "thoughts_tokens": 1881,
+      "total_tokens": 4603,
+      "note": "Only the one successful call reports usage. total = prompt + output + thoughts (2370 + 352 + 1881 = 4603)."
+    },
+    "failure_categories": {
+      "provider_unavailable_503": 5,
+      "success": 1
+    },
+    "replay_decision_changes": 0,
+    "replay_classification_changes": [
+      "CLM-SYN-004"
+    ],
+    "notice": "Genuine live benchmark executed once by the project owner (gemini-4-hydrogen, free tier, timeout 30 s, retries 0, global cap 10). Preserved verbatim in results/m5/live-baseline/run-01. The replay re-reasons the SAME saved live evidence with the current code: it evaluates reasoning, it is not a new live extraction and sends no request."
+  }
+}

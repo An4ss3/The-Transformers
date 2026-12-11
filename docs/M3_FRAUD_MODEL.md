@@ -74,7 +74,11 @@ document. If either is missing, the assessment is `incomplete`:
 - the partial index is kept in the breakdown; if it already reaches 0.65 the risk is `high`;
 - the missing inputs are listed (for SYN-002: FIN-001 and TMP-001 need a repair document).
 
-A mechanical-failure exclusion needs no image or estimate to be assessed.
+A mechanical-failure exclusion needs no image or estimate to be assessed. Since M5, the
+same holds for a payable type that the policy does not cover (e.g. theft without theft
+cover): no payment is possible, so repair evidence cannot change the outcome. The
+prerequisite stays in force whenever the policy covers the type or the coverages are
+unknown.
 
 ## What never counts
 

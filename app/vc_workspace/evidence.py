@@ -98,14 +98,14 @@ def render_explorer(run: AnalysisRun) -> None:
 
 
 def _detail(row: dict[str, Any]) -> None:
-    st.markdown(f"**{row['evidence_id']}** ({row['source_type']}, {_provenance(row)})")
-    st.write(row["claim"])
+    st.markdown(f"**{style.md(row['evidence_id'])}** ({row['source_type']}, {_provenance(row)})")
+    st.markdown(style.md(row["claim"]))
     cols = st.columns(3)
-    cols[0].markdown(f"**Value**: `{style.text(row['value'])}`")
+    cols[0].markdown(f"**Value**: {style.md(row['value'])}")
     cols[1].markdown(
-        f"**Confidence**: {row['confidence']:.2f} ({style.text(row['confidence_basis'])})"
+        f"**Confidence**: {row['confidence']:.2f} ({style.md(row['confidence_basis'])})"
     )
-    cols[2].markdown(f"**Source**: `{row['source_ref'] or 'n/a'}`")
+    cols[2].markdown(f"**Source**: {style.md(row['source_ref'] or 'n/a')}")
     if row["findings"]:
         st.markdown(
             "**Findings citing it**: "
@@ -137,7 +137,8 @@ def _grounding(run: AnalysisRun, rows: list[dict[str, Any]]) -> None:
             if r["attachment_id"] == preview.attachment_id and r["field"] == "damage_observation"
         ]
         st.markdown(
-            f"**{preview.attachment_id}** - {preview.file_name} ({preview.width}x{preview.height})"
+            f"**{style.md(preview.attachment_id)}** - {style.md(preview.file_name)} "
+            f"({preview.width}x{preview.height})"
         )
         cols = st.columns(2)
         with cols[0]:
@@ -160,7 +161,8 @@ def _grounding(run: AnalysisRun, rows: list[dict[str, Any]]) -> None:
                 else "no box returned"
             )
             st.caption(
-                f"`{r['evidence_id']}`: {r['observation_status']} - {where} ({_provenance(r)})"
+                style.md(f"{r['evidence_id']}: {r['observation_status']} - {where}")
+                + f" ({_provenance(r)})"
             )
 
 

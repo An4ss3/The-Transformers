@@ -1,0 +1,2486 @@
+{
+  "official": {
+    "reference_sha256": "f554bfe96bae2c1d6d396524c5df5c3a9a8f7d2e261e70e7ef63de5d3260717b",
+    "cases": 5,
+    "schema": {
+      "handoffs": 5,
+      "invalid": 0
+    },
+    "summary": {
+      "overall": {
+        "counts": {
+          "correct": 75,
+          "absent_ok": 7
+        },
+        "stated_references": 75,
+        "exact_match_accuracy": {
+          "value": 1.0,
+          "num": 75,
+          "den": 75
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 75,
+          "den": 75
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 75,
+          "den": 75
+        },
+        "missing_value_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 75
+        },
+        "unsupported_value_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 7
+        },
+        "citation_support_rate": {
+          "value": 1.0,
+          "num": 20,
+          "den": 20
+        },
+        "f1": 1.0
+      },
+      "form": {
+        "counts": {
+          "correct": 47,
+          "absent_ok": 3
+        },
+        "stated_references": 47,
+        "exact_match_accuracy": {
+          "value": 1.0,
+          "num": 47,
+          "den": 47
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 47,
+          "den": 47
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 47,
+          "den": 47
+        },
+        "missing_value_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 47
+        },
+        "unsupported_value_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 3
+        },
+        "citation_support_rate": {
+          "value": null,
+          "num": 0,
+          "den": 0
+        },
+        "f1": 1.0
+      },
+      "document": {
+        "counts": {
+          "correct": 28,
+          "absent_ok": 4
+        },
+        "stated_references": 28,
+        "exact_match_accuracy": {
+          "value": 1.0,
+          "num": 28,
+          "den": 28
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 28,
+          "den": 28
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 28,
+          "den": 28
+        },
+        "missing_value_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 28
+        },
+        "unsupported_value_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 4
+        },
+        "citation_support_rate": {
+          "value": 1.0,
+          "num": 20,
+          "den": 20
+        },
+        "f1": 1.0
+      },
+      "per_field": {
+        "document.amount_basis": {
+          "counts": {
+            "correct": 4
+          },
+          "stated_references": 4,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 4
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "document.currency": {
+          "counts": {
+            "correct": 4
+          },
+          "stated_references": 4,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 4
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "document.document_type": {
+          "counts": {
+            "correct": 4
+          },
+          "stated_references": 4,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 4
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          }
+        },
+        "document.estimate_date": {
+          "counts": {
+            "correct": 4
+          },
+          "stated_references": 4,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 4
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          }
+        },
+        "document.estimate_reference": {
+          "counts": {
+            "correct": 4
+          },
+          "stated_references": 4,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 4
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          }
+        },
+        "document.repair_amount": {
+          "counts": {
+            "correct": 4
+          },
+          "stated_references": 4,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 4
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          }
+        },
+        "document.repair_operations": {
+          "counts": {
+            "absent_ok": 4
+          },
+          "stated_references": 0,
+          "exact_match_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "precision": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "recall": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "missing_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "unsupported_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 4
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "document.repair_parts": {
+          "counts": {
+            "correct": 4
+          },
+          "stated_references": 4,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 4
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          }
+        },
+        "form.claim_id": {
+          "counts": {
+            "correct": 5
+          },
+          "stated_references": 5,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 5
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.currency": {
+          "counts": {
+            "correct": 5
+          },
+          "stated_references": 5,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 5
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.declared_amount": {
+          "counts": {
+            "correct": 5
+          },
+          "stated_references": 5,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 5
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.incident_date": {
+          "counts": {
+            "correct": 5
+          },
+          "stated_references": 5,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 5
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.incident_type": {
+          "counts": {
+            "absent_ok": 1,
+            "correct": 4
+          },
+          "stated_references": 4,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 4
+          },
+          "unsupported_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 1
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.policy_coverages": {
+          "counts": {
+            "correct": 5
+          },
+          "stated_references": 5,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 5
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.policy_deductible": {
+          "counts": {
+            "correct": 5
+          },
+          "stated_references": 5,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 5
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.policy_end_date": {
+          "counts": {
+            "absent_ok": 1,
+            "correct": 4
+          },
+          "stated_references": 4,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 4
+          },
+          "unsupported_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 1
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.policy_id": {
+          "counts": {
+            "correct": 5
+          },
+          "stated_references": 5,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 5,
+            "den": 5
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 5
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.policy_start_date": {
+          "counts": {
+            "absent_ok": 1,
+            "correct": 4
+          },
+          "stated_references": 4,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 4,
+            "den": 4
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 4
+          },
+          "unsupported_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 1
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        }
+      }
+    },
+    "rows": [
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "form",
+        "field": "claim_id",
+        "expected": "CLM-DEMO-001",
+        "actual": "CLM-DEMO-001",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "form",
+        "field": "incident_type",
+        "expected": null,
+        "actual": null,
+        "outcome": "absent_ok"
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "form",
+        "field": "incident_date",
+        "expected": "2026-11-17",
+        "actual": "2026-11-17",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "form",
+        "field": "declared_amount",
+        "expected": 1850,
+        "actual": 1850.0,
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "form",
+        "field": "currency",
+        "expected": "EUR",
+        "actual": "EUR",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "form",
+        "field": "policy_id",
+        "expected": "POL-SYN-001",
+        "actual": "POL-SYN-001",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "form",
+        "field": "policy_start_date",
+        "expected": null,
+        "actual": null,
+        "outcome": "absent_ok"
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "form",
+        "field": "policy_end_date",
+        "expected": null,
+        "actual": null,
+        "outcome": "absent_ok"
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "form",
+        "field": "policy_coverages",
+        "expected": [
+          "collision_damage"
+        ],
+        "actual": [
+          "collision_damage"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "form",
+        "field": "policy_deductible",
+        "expected": 300,
+        "actual": 300.0,
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "document",
+        "field": "document_type",
+        "expected": "repair_estimate",
+        "actual": "repair_estimate",
+        "outcome": "correct",
+        "citation_line_expected": 1,
+        "citation_line_actual": 1,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "document",
+        "field": "estimate_reference",
+        "expected": "DEV-001",
+        "actual": "DEV-001",
+        "outcome": "correct",
+        "citation_line_expected": 2,
+        "citation_line_actual": 2,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "document",
+        "field": "estimate_date",
+        "expected": "2026-11-18",
+        "actual": "2026-11-18",
+        "outcome": "correct",
+        "citation_line_expected": 6,
+        "citation_line_actual": 6,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "document",
+        "field": "repair_amount",
+        "expected": 1850,
+        "actual": 1850.0,
+        "outcome": "correct",
+        "citation_line_expected": 5,
+        "citation_line_actual": 5,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "document",
+        "field": "currency",
+        "expected": "EUR",
+        "actual": "EUR",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "document",
+        "field": "amount_basis",
+        "expected": "TTC",
+        "actual": "TTC",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "document",
+        "field": "repair_parts",
+        "expected": [
+          "left_front_door",
+          "left_front_fender"
+        ],
+        "actual": [
+          "left_front_door",
+          "left_front_fender"
+        ],
+        "outcome": "correct",
+        "citation_line_expected": 4,
+        "citation_line_actual": 4,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-DEMO-001",
+        "modality": "document",
+        "field": "repair_operations",
+        "expected": null,
+        "actual": null,
+        "outcome": "absent_ok"
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "form",
+        "field": "claim_id",
+        "expected": "CLM-SYN-001",
+        "actual": "CLM-SYN-001",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "form",
+        "field": "incident_type",
+        "expected": "collision",
+        "actual": "collision",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "form",
+        "field": "incident_date",
+        "expected": "2026-11-17",
+        "actual": "2026-11-17",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "form",
+        "field": "declared_amount",
+        "expected": 1850,
+        "actual": 1850.0,
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "form",
+        "field": "currency",
+        "expected": "EUR",
+        "actual": "EUR",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "form",
+        "field": "policy_id",
+        "expected": "POL-SYN-AUTO-001",
+        "actual": "POL-SYN-AUTO-001",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "form",
+        "field": "policy_start_date",
+        "expected": "2026-01-01",
+        "actual": "2026-01-01",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "form",
+        "field": "policy_end_date",
+        "expected": "2026-12-31",
+        "actual": "2026-12-31",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "form",
+        "field": "policy_coverages",
+        "expected": [
+          "collision_damage",
+          "glass",
+          "theft"
+        ],
+        "actual": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "form",
+        "field": "policy_deductible",
+        "expected": 300,
+        "actual": 300.0,
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "document",
+        "field": "document_type",
+        "expected": "repair_estimate",
+        "actual": "repair_estimate",
+        "outcome": "correct",
+        "citation_line_expected": 1,
+        "citation_line_actual": 1,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "document",
+        "field": "estimate_reference",
+        "expected": "DEV-001",
+        "actual": "DEV-001",
+        "outcome": "correct",
+        "citation_line_expected": 2,
+        "citation_line_actual": 2,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "document",
+        "field": "estimate_date",
+        "expected": "2026-11-18",
+        "actual": "2026-11-18",
+        "outcome": "correct",
+        "citation_line_expected": 6,
+        "citation_line_actual": 6,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "document",
+        "field": "repair_amount",
+        "expected": 1850,
+        "actual": 1850.0,
+        "outcome": "correct",
+        "citation_line_expected": 5,
+        "citation_line_actual": 5,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "document",
+        "field": "currency",
+        "expected": "EUR",
+        "actual": "EUR",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "document",
+        "field": "amount_basis",
+        "expected": "TTC",
+        "actual": "TTC",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "document",
+        "field": "repair_parts",
+        "expected": [
+          "left_front_door",
+          "left_front_fender"
+        ],
+        "actual": [
+          "left_front_door",
+          "left_front_fender"
+        ],
+        "outcome": "correct",
+        "citation_line_expected": 4,
+        "citation_line_actual": 4,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-001",
+        "modality": "document",
+        "field": "repair_operations",
+        "expected": null,
+        "actual": null,
+        "outcome": "absent_ok"
+      },
+      {
+        "case": "CLM-SYN-002",
+        "modality": "form",
+        "field": "claim_id",
+        "expected": "CLM-SYN-002",
+        "actual": "CLM-SYN-002",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-002",
+        "modality": "form",
+        "field": "incident_type",
+        "expected": "collision",
+        "actual": "collision",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-002",
+        "modality": "form",
+        "field": "incident_date",
+        "expected": "2026-11-20",
+        "actual": "2026-11-20",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-002",
+        "modality": "form",
+        "field": "declared_amount",
+        "expected": 4200,
+        "actual": 4200.0,
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-002",
+        "modality": "form",
+        "field": "currency",
+        "expected": "EUR",
+        "actual": "EUR",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-002",
+        "modality": "form",
+        "field": "policy_id",
+        "expected": "POL-SYN-AUTO-002",
+        "actual": "POL-SYN-AUTO-002",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-002",
+        "modality": "form",
+        "field": "policy_start_date",
+        "expected": "2026-01-01",
+        "actual": "2026-01-01",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-002",
+        "modality": "form",
+        "field": "policy_end_date",
+        "expected": "2026-12-31",
+        "actual": "2026-12-31",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-002",
+        "modality": "form",
+        "field": "policy_coverages",
+        "expected": [
+          "collision_damage",
+          "glass",
+          "theft"
+        ],
+        "actual": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-002",
+        "modality": "form",
+        "field": "policy_deductible",
+        "expected": 500,
+        "actual": 500.0,
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "form",
+        "field": "claim_id",
+        "expected": "CLM-SYN-003",
+        "actual": "CLM-SYN-003",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "form",
+        "field": "incident_type",
+        "expected": "collision",
+        "actual": "collision",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "form",
+        "field": "incident_date",
+        "expected": "2026-11-25",
+        "actual": "2026-11-25",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "form",
+        "field": "declared_amount",
+        "expected": 9800,
+        "actual": 9800.0,
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "form",
+        "field": "currency",
+        "expected": "EUR",
+        "actual": "EUR",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "form",
+        "field": "policy_id",
+        "expected": "POL-SYN-AUTO-003",
+        "actual": "POL-SYN-AUTO-003",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "form",
+        "field": "policy_start_date",
+        "expected": "2026-06-01",
+        "actual": "2026-06-01",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "form",
+        "field": "policy_end_date",
+        "expected": "2026-12-31",
+        "actual": "2026-12-31",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "form",
+        "field": "policy_coverages",
+        "expected": [
+          "collision_damage"
+        ],
+        "actual": [
+          "collision_damage"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "form",
+        "field": "policy_deductible",
+        "expected": 750,
+        "actual": 750.0,
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "document",
+        "field": "document_type",
+        "expected": "repair_estimate",
+        "actual": "repair_estimate",
+        "outcome": "correct",
+        "citation_line_expected": 1,
+        "citation_line_actual": 1,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "document",
+        "field": "estimate_reference",
+        "expected": "DEV-001",
+        "actual": "DEV-001",
+        "outcome": "correct",
+        "citation_line_expected": 2,
+        "citation_line_actual": 2,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "document",
+        "field": "estimate_date",
+        "expected": "2026-11-18",
+        "actual": "2026-11-18",
+        "outcome": "correct",
+        "citation_line_expected": 6,
+        "citation_line_actual": 6,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "document",
+        "field": "repair_amount",
+        "expected": 1850,
+        "actual": 1850.0,
+        "outcome": "correct",
+        "citation_line_expected": 5,
+        "citation_line_actual": 5,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "document",
+        "field": "currency",
+        "expected": "EUR",
+        "actual": "EUR",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "document",
+        "field": "amount_basis",
+        "expected": "TTC",
+        "actual": "TTC",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "document",
+        "field": "repair_parts",
+        "expected": [
+          "left_front_door",
+          "left_front_fender"
+        ],
+        "actual": [
+          "left_front_door",
+          "left_front_fender"
+        ],
+        "outcome": "correct",
+        "citation_line_expected": 4,
+        "citation_line_actual": 4,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-003",
+        "modality": "document",
+        "field": "repair_operations",
+        "expected": null,
+        "actual": null,
+        "outcome": "absent_ok"
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "form",
+        "field": "claim_id",
+        "expected": "CLM-SYN-004",
+        "actual": "CLM-SYN-004",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "form",
+        "field": "incident_type",
+        "expected": "mechanical_failure",
+        "actual": "mechanical_failure",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "form",
+        "field": "incident_date",
+        "expected": "2026-11-28",
+        "actual": "2026-11-28",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "form",
+        "field": "declared_amount",
+        "expected": 3100,
+        "actual": 3100.0,
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "form",
+        "field": "currency",
+        "expected": "EUR",
+        "actual": "EUR",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "form",
+        "field": "policy_id",
+        "expected": "POL-SYN-AUTO-004",
+        "actual": "POL-SYN-AUTO-004",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "form",
+        "field": "policy_start_date",
+        "expected": "2026-01-01",
+        "actual": "2026-01-01",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "form",
+        "field": "policy_end_date",
+        "expected": "2026-12-31",
+        "actual": "2026-12-31",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "form",
+        "field": "policy_coverages",
+        "expected": [
+          "third_party_liability"
+        ],
+        "actual": [
+          "third_party_liability"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "form",
+        "field": "policy_deductible",
+        "expected": 0,
+        "actual": 0.0,
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "document",
+        "field": "document_type",
+        "expected": "repair_estimate",
+        "actual": "repair_estimate",
+        "outcome": "correct",
+        "citation_line_expected": 1,
+        "citation_line_actual": 1,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "document",
+        "field": "estimate_reference",
+        "expected": "DEV-001",
+        "actual": "DEV-001",
+        "outcome": "correct",
+        "citation_line_expected": 2,
+        "citation_line_actual": 2,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "document",
+        "field": "estimate_date",
+        "expected": "2026-11-18",
+        "actual": "2026-11-18",
+        "outcome": "correct",
+        "citation_line_expected": 6,
+        "citation_line_actual": 6,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "document",
+        "field": "repair_amount",
+        "expected": 1850,
+        "actual": 1850.0,
+        "outcome": "correct",
+        "citation_line_expected": 5,
+        "citation_line_actual": 5,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "document",
+        "field": "currency",
+        "expected": "EUR",
+        "actual": "EUR",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "document",
+        "field": "amount_basis",
+        "expected": "TTC",
+        "actual": "TTC",
+        "outcome": "correct"
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "document",
+        "field": "repair_parts",
+        "expected": [
+          "left_front_door",
+          "left_front_fender"
+        ],
+        "actual": [
+          "left_front_door",
+          "left_front_fender"
+        ],
+        "outcome": "correct",
+        "citation_line_expected": 4,
+        "citation_line_actual": 4,
+        "citation_correct": true
+      },
+      {
+        "case": "CLM-SYN-004",
+        "modality": "document",
+        "field": "repair_operations",
+        "expected": null,
+        "actual": null,
+        "outcome": "absent_ok"
+      }
+    ]
+  },
+  "generalization": {
+    "cases": 44,
+    "summary": {
+      "overall": {
+        "counts": {
+          "correct": 740,
+          "absent_ok": 52
+        },
+        "stated_references": 740,
+        "exact_match_accuracy": {
+          "value": 1.0,
+          "num": 740,
+          "den": 740
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 740,
+          "den": 740
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 740,
+          "den": 740
+        },
+        "missing_value_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 740
+        },
+        "unsupported_value_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 52
+        },
+        "citation_support_rate": {
+          "value": 1.0,
+          "num": 218,
+          "den": 218
+        },
+        "f1": 1.0
+      },
+      "form": {
+        "counts": {
+          "correct": 436,
+          "absent_ok": 4
+        },
+        "stated_references": 436,
+        "exact_match_accuracy": {
+          "value": 1.0,
+          "num": 436,
+          "den": 436
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 436,
+          "den": 436
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 436,
+          "den": 436
+        },
+        "missing_value_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 436
+        },
+        "unsupported_value_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 4
+        },
+        "citation_support_rate": {
+          "value": null,
+          "num": 0,
+          "den": 0
+        },
+        "f1": 1.0
+      },
+      "document": {
+        "counts": {
+          "correct": 304,
+          "absent_ok": 48
+        },
+        "stated_references": 304,
+        "exact_match_accuracy": {
+          "value": 1.0,
+          "num": 304,
+          "den": 304
+        },
+        "precision": {
+          "value": 1.0,
+          "num": 304,
+          "den": 304
+        },
+        "recall": {
+          "value": 1.0,
+          "num": 304,
+          "den": 304
+        },
+        "missing_value_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 304
+        },
+        "unsupported_value_rate": {
+          "value": 0.0,
+          "num": 0,
+          "den": 48
+        },
+        "citation_support_rate": {
+          "value": 1.0,
+          "num": 218,
+          "den": 218
+        },
+        "f1": 1.0
+      },
+      "per_field": {
+        "document.amount_basis": {
+          "counts": {
+            "correct": 43,
+            "absent_ok": 1
+          },
+          "stated_references": 43,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 43
+          },
+          "unsupported_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 1
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "document.currency": {
+          "counts": {
+            "correct": 43,
+            "absent_ok": 1
+          },
+          "stated_references": 43,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 43
+          },
+          "unsupported_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 1
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "document.document_type": {
+          "counts": {
+            "correct": 44
+          },
+          "stated_references": 44,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 44
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          }
+        },
+        "document.estimate_date": {
+          "counts": {
+            "correct": 43,
+            "absent_ok": 1
+          },
+          "stated_references": 43,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 43
+          },
+          "unsupported_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 1
+          },
+          "citation_support_rate": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          }
+        },
+        "document.estimate_reference": {
+          "counts": {
+            "correct": 44
+          },
+          "stated_references": 44,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 44
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          }
+        },
+        "document.repair_amount": {
+          "counts": {
+            "correct": 43,
+            "absent_ok": 1
+          },
+          "stated_references": 43,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 43
+          },
+          "unsupported_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 1
+          },
+          "citation_support_rate": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          }
+        },
+        "document.repair_operations": {
+          "counts": {
+            "absent_ok": 43,
+            "correct": 1
+          },
+          "stated_references": 1,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 1
+          },
+          "unsupported_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 43
+          },
+          "citation_support_rate": {
+            "value": 1.0,
+            "num": 1,
+            "den": 1
+          }
+        },
+        "document.repair_parts": {
+          "counts": {
+            "correct": 43,
+            "absent_ok": 1
+          },
+          "stated_references": 43,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 43
+          },
+          "unsupported_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 1
+          },
+          "citation_support_rate": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          }
+        },
+        "form.claim_id": {
+          "counts": {
+            "correct": 44
+          },
+          "stated_references": 44,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 44
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.currency": {
+          "counts": {
+            "correct": 44
+          },
+          "stated_references": 44,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 44
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.declared_amount": {
+          "counts": {
+            "correct": 44
+          },
+          "stated_references": 44,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 44
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.incident_date": {
+          "counts": {
+            "correct": 44
+          },
+          "stated_references": 44,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 44
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.incident_type": {
+          "counts": {
+            "correct": 44
+          },
+          "stated_references": 44,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 44
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.policy_coverages": {
+          "counts": {
+            "correct": 43,
+            "absent_ok": 1
+          },
+          "stated_references": 43,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 43
+          },
+          "unsupported_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 1
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.policy_deductible": {
+          "counts": {
+            "correct": 43,
+            "absent_ok": 1
+          },
+          "stated_references": 43,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 43
+          },
+          "unsupported_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 1
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.policy_end_date": {
+          "counts": {
+            "correct": 43,
+            "absent_ok": 1
+          },
+          "stated_references": 43,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 43
+          },
+          "unsupported_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 1
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.policy_id": {
+          "counts": {
+            "correct": 44
+          },
+          "stated_references": 44,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 44,
+            "den": 44
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 44
+          },
+          "unsupported_value_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        },
+        "form.policy_start_date": {
+          "counts": {
+            "correct": 43,
+            "absent_ok": 1
+          },
+          "stated_references": 43,
+          "exact_match_accuracy": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "precision": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "recall": {
+            "value": 1.0,
+            "num": 43,
+            "den": 43
+          },
+          "missing_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 43
+          },
+          "unsupported_value_rate": {
+            "value": 0.0,
+            "num": 0,
+            "den": 1
+          },
+          "citation_support_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0
+          }
+        }
+      }
+    },
+    "errors": []
+  },
+  "vision_genuine": {
+    "available": true,
+    "image": "data/sample-claim/damage-left-side.svg (text labels removed before inference)",
+    "samples": 2,
+    "distinct_images": 1,
+    "rows": [
+      {
+        "sample": "M2 live smoke test (run 3)",
+        "source": "results/m2_live_smoke_record.json (genuine Gemini output, recorded in M2)",
+        "model": "gemini-4-hydrogen",
+        "view": "right_side",
+        "observation": {
+          "part": "right_rear_door",
+          "status": "damage_visible",
+          "damage_type": "crack",
+          "severity": "moderate",
+          "bbox": {
+            "x_min": 0.383,
+            "y_min": 0.394,
+            "x_max": 0.521,
+            "y_max": 0.571
+          },
+          "model_reported_confidence": 0.85
+        },
+        "checks": {
+          "damage_presence": true,
+          "part_family": true,
+          "general_zone": true,
+          "side": false,
+          "front_rear_position": false,
+          "exact_part": false,
+          "severity": true
+        },
+        "correct_fields": {
+          "value": 0.5714,
+          "num": 4,
+          "den": 7
+        },
+        "bbox_iou": 0.869
+      },
+      {
+        "sample": "M5 live benchmark, CLM-SYN-001 att-1",
+        "source": "results/m5/live-baseline/run-01/live/CLM-SYN-001.handoff.json",
+        "model": "gemini-4-hydrogen",
+        "view": "right_side",
+        "evidence_id": "ev-image-att-1-obs-right-rear-door",
+        "observation": {
+          "part": "right_rear_door",
+          "status": "damage_visible",
+          "damage_type": "crack",
+          "severity": "moderate",
+          "bbox": {
+            "x_min": 0.38,
+            "y_min": 0.39,
+            "x_max": 0.52,
+            "y_max": 0.57
+          },
+          "model_reported_confidence": 0.85
+        },
+        "no_damage_observations": [
+          "right_front_door",
+          "right_front_fender",
+          "right_front_wheel",
+          "right_rear_fender",
+          "right_rear_wheel",
+          "roof"
+        ],
+        "checks": {
+          "damage_presence": true,
+          "part_family": true,
+          "general_zone": true,
+          "side": false,
+          "front_rear_position": false,
+          "exact_part": false,
+          "severity": true
+        },
+        "correct_fields": {
+          "value": 0.5714,
+          "num": 4,
+          "den": 7
+        },
+        "bbox_iou": 0.842
+      }
+    ],
+    "reference": {
+      "part": "left_front_door",
+      "severity": "moderate",
+      "bbox": {
+        "x_min": 0.3875,
+        "y_min": 0.4,
+        "x_max": 0.5167,
+        "y_max": 0.5643
+      },
+      "damage_present": true
+    },
+    "per_field": {
+      "damage_presence": {
+        "value": 1.0,
+        "num": 2,
+        "den": 2
+      },
+      "part_family": {
+        "value": 1.0,
+        "num": 2,
+        "den": 2
+      },
+      "general_zone": {
+        "value": 1.0,
+        "num": 2,
+        "den": 2
+      },
+      "side": {
+        "value": 0.0,
+        "num": 0,
+        "den": 2
+      },
+      "front_rear_position": {
+        "value": 0.0,
+        "num": 0,
+        "den": 2
+      },
+      "exact_part": {
+        "value": 0.0,
+        "num": 0,
+        "den": 2
+      },
+      "severity": {
+        "value": 1.0,
+        "num": 2,
+        "den": 2
+      }
+    },
+    "correct_fields": {
+      "value": 0.5714,
+      "num": 8,
+      "den": 14
+    },
+    "bbox_iou": [
+      0.869,
+      0.842
+    ],
+    "repeatability": {
+      "same_part": true,
+      "same_severity": true,
+      "same_damage_type": true,
+      "same_view": true,
+      "bbox_iou_between_runs": 0.945
+    },
+    "m2_smoke_vision_requests": {
+      "recorded": 3,
+      "succeeded": 1,
+      "schema_rejections": 1,
+      "provider_unavailable": 1
+    },
+    "notice": "Two genuine observations of the SAME synthetic drawing with the same model, prompt and schema: a repeatability check, not two independent samples and not a population-level accuracy. Both runs place the damage correctly in the image (bbox) and agree on presence, part family and severity, but both name the right rear door instead of the left front door: the model reads the label-free profile as facing the other way. Self-reported confidence (0.85) does not reflect this. The four other images of the live benchmark were never observed (HTTP 503). Says nothing about real photographs."
+  },
+  "vision_simulated_excluded": "Simulated (scripted) observations are never scored as model extraction."
+}

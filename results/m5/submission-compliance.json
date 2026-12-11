@@ -1,0 +1,281 @@
+{
+  "requirements": 32,
+  "status_counts": {
+    "PASS": 25,
+    "PARTIAL": 7,
+    "FAIL": 0
+  },
+  "rows": [
+    {
+      "source": "README",
+      "requirement": "Receive and validate a claim file",
+      "component": "src/vericlaim/ingestion/normalizer.py",
+      "tests": "tests/m2/test_normalizer.py; AT-15",
+      "evidence": "AT-15 PASS",
+      "status": "PASS"
+    },
+    {
+      "source": "README",
+      "requirement": "Analyse at least two modalities (form + document + image)",
+      "component": "src/vericlaim/agents/{form,document,vision}.py",
+      "tests": "tests/m2/; AT-06, AT-10",
+      "evidence": "3 modalities; genuine live vision completed for 1/4 claims needing it (others: HTTP 503, decided without the image); simulated elsewhere",
+      "status": "PARTIAL"
+    },
+    {
+      "source": "README",
+      "requirement": "Structured conclusions in the EvidenceStore",
+      "component": "src/vericlaim/evidence/; contracts/evidence-store.schema.json",
+      "tests": "AT-14",
+      "evidence": "10 EvidenceStores schema-valid",
+      "status": "PASS"
+    },
+    {
+      "source": "README",
+      "requirement": "Retrieve relevant contract clauses and cite evidence",
+      "component": "src/vericlaim/retrieval/",
+      "tests": "AT-09",
+      "evidence": "BM25 + rule applicability; required clauses present 44/44 (generalization)",
+      "status": "PASS"
+    },
+    {
+      "source": "README",
+      "requirement": "Fraud risk score with explainable signals",
+      "component": "src/vericlaim/fraud/dna.py",
+      "tests": "AT-03, AT-08",
+      "evidence": "contributions cite evidence; heuristic index, not a probability",
+      "status": "PASS"
+    },
+    {
+      "source": "README",
+      "requirement": "Decide or route to human review",
+      "component": "src/vericlaim/decision/blind_judge.py",
+      "tests": "AT-01..AT-04",
+      "evidence": "routing 43/44 (generalization)",
+      "status": "PASS"
+    },
+    {
+      "source": "README",
+      "requirement": "Handle a missing file, a contradiction or an invalid output",
+      "component": "M3 rules, TrustGate",
+      "tests": "AT-02, AT-03, AT-14, security matrix",
+      "evidence": "missing estimate -> human review; L3 rejects invalid candidates",
+      "status": "PASS"
+    },
+    {
+      "source": "README",
+      "requirement": "Demonstration, tests and measurements",
+      "component": "app/, tests/, evaluation/",
+      "tests": "pytest suite; results/m5/",
+      "evidence": "see tests and M5 artifacts",
+      "status": "PASS"
+    },
+    {
+      "source": "README",
+      "requirement": "Document choices, limits, latency and cost",
+      "component": "docs/",
+      "tests": "docs/M5_EVALUATION.md",
+      "evidence": "latency measured offline and in one live run (results/m5/live-benchmark.json); cost: free tier, tokens recorded, no invoice",
+      "status": "PARTIAL"
+    },
+    {
+      "source": "SUBMISSION",
+      "requirement": "Readable repository with installation instructions",
+      "component": "docs/QUICKSTART.md",
+      "tests": "AT-18",
+      "evidence": "PARTIAL",
+      "status": "PARTIAL"
+    },
+    {
+      "source": "SUBMISSION",
+      "requirement": "Prototype runnable on at least one complete claim",
+      "component": "app/main.py, scripts/m4_e2e.py",
+      "tests": "AT-01..AT-05",
+      "evidence": "10 official runs published",
+      "status": "PASS"
+    },
+    {
+      "source": "SUBMISSION",
+      "requirement": "EvidenceStore schema or contract",
+      "component": "contracts/evidence-store.schema.json; src/vericlaim/core/",
+      "tests": "AT-14",
+      "evidence": "official schema validated before export",
+      "status": "PASS"
+    },
+    {
+      "source": "SUBMISSION",
+      "requirement": "At least one decision with verifiable citations",
+      "component": "results/example-decision.json",
+      "tests": "AT-14",
+      "evidence": "reproducible from a deterministic run",
+      "status": "PASS"
+    },
+    {
+      "source": "SUBMISSION",
+      "requirement": "Fraud score and signal explanation",
+      "component": "src/vericlaim/fraud/dna.py; app FraudDNA tab",
+      "tests": "AT-08",
+      "evidence": "",
+      "status": "PASS"
+    },
+    {
+      "source": "SUBMISSION",
+      "requirement": "Error or human-review case",
+      "component": "SYN-002, GS-24..GS-33",
+      "tests": "AT-02",
+      "evidence": "",
+      "status": "PASS"
+    },
+    {
+      "source": "SUBMISSION",
+      "requirement": "Evaluation with protocol and figures",
+      "component": "docs/M5_EXPERIMENT_PROTOCOL.md; results/m5/",
+      "tests": "scripts/m5_evaluate.py",
+      "evidence": "",
+      "status": "PASS"
+    },
+    {
+      "source": "SUBMISSION",
+      "requirement": "Limits, cost, latency and risks",
+      "component": "docs/M5_EVALUATION.md, docs/M5_SECURITY.md",
+      "tests": "",
+      "evidence": "cost: free tier, no invoice; live latency from one live benchmark (6 calls, 1 successful) and the M2 smoke test",
+      "status": "PARTIAL"
+    },
+    {
+      "source": "SUBMISSION",
+      "requirement": "No personal data or secret in the repository",
+      "component": ".gitignore; tests/security/",
+      "tests": "security matrix",
+      "evidence": "38/38 threats pass",
+      "status": "PASS"
+    },
+    {
+      "source": "ARCHITECTURE",
+      "requirement": "Deterministic coordinator (no LLM chooses steps)",
+      "component": "src/vericlaim/pipeline/coordinator.py",
+      "tests": "tests/m4/",
+      "evidence": "",
+      "status": "PASS"
+    },
+    {
+      "source": "ARCHITECTURE",
+      "requirement": "Arbiter reads only the validated EvidenceStore",
+      "component": "BlindJudge.decide(snapshot)",
+      "tests": "security: arbiter reading raw files",
+      "evidence": "",
+      "status": "PASS"
+    },
+    {
+      "source": "ARCHITECTURE",
+      "requirement": "Error states invalid_input, low_quality, extraction_failed, citation_invalid, needs_human_review",
+      "component": "src/vericlaim/core/enums.py ErrorCode",
+      "tests": "tests/unit/",
+      "evidence": "",
+      "status": "PASS"
+    },
+    {
+      "source": "RESULTS_EXPECTATIONS",
+      "requirement": "results/example-decision.json with id, decision, route, fraud risk, citations, confidence",
+      "component": "results/example-decision.json",
+      "tests": "AT-14",
+      "evidence": "",
+      "status": "PASS"
+    },
+    {
+      "source": "RESULTS_EXPECTATIONS",
+      "requirement": "Run the four official cases",
+      "component": "scripts/m4_e2e.py",
+      "tests": "AT-01..AT-04",
+      "evidence": "4/4 correct (deterministic and simulated)",
+      "status": "PASS"
+    },
+    {
+      "source": "RESULTS_EXPECTATIONS",
+      "requirement": "Decision accuracy, routing precision, review rate, invalid-citation rate (must be 0)",
+      "component": "evaluation/",
+      "tests": "results/m5/benchmark-summary.json",
+      "evidence": "invalid citations 0 on engine decisions",
+      "status": "PASS"
+    },
+    {
+      "source": "RESULTS_EXPECTATIONS",
+      "requirement": "Fraud precision, recall, F1, confusion matrix, threshold, false positives/negatives",
+      "component": "evaluation/m5/",
+      "tests": "results/m5/fraud-metrics.json",
+      "evidence": "7 positives in the generalization set; small samples",
+      "status": "PASS"
+    },
+    {
+      "source": "RESULTS_EXPECTATIONS",
+      "requirement": "Extraction exact match / precision / recall; schema errors",
+      "component": "evaluation/m5/extraction.py",
+      "tests": "results/m5/extraction-metrics.json",
+      "evidence": "form/document 75/75; genuine vision: 2 runs of the same drawing (presence/family/severity right, side and front/rear wrong)",
+      "status": "PARTIAL"
+    },
+    {
+      "source": "RESULTS_EXPECTATIONS",
+      "requirement": "Mean and p95 latency per claim; failure rate per agent; cost per claim",
+      "component": "evaluation/m5/experiments.py",
+      "tests": "results/m5/performance-metrics.json",
+      "evidence": "offline measured; live: one run, provider-call failure rate 5/6 (HTTP 503)",
+      "status": "PARTIAL"
+    },
+    {
+      "source": "RESULTS_EXPECTATIONS",
+      "requirement": "Behaviour when an image, a document or the model is unavailable",
+      "component": "M2/M3 rules",
+      "tests": "security matrix; AT-02",
+      "evidence": "",
+      "status": "PASS"
+    },
+    {
+      "source": "RESULTS_EXPECTATIONS",
+      "requirement": "Measure on cases not used to tune",
+      "component": "evaluation/m5/generalization/",
+      "tests": "freeze.json",
+      "evidence": "holdout frozen before the first run; developer-authored, not independent",
+      "status": "PARTIAL"
+    },
+    {
+      "source": "EVALUATOR_GUIDE",
+      "requirement": "Validator rejects an invented citation",
+      "component": "TrustGate L2",
+      "tests": "tests/unit/test_trustgate.py::test_invented_citation_rejected",
+      "evidence": "",
+      "status": "PASS"
+    },
+    {
+      "source": "EVALUATOR_GUIDE",
+      "requirement": "Perturbation: remove a document, change a date, unreadable file",
+      "component": "evaluation/m5/generalization",
+      "tests": "GS-24..GS-27, GS-35, security matrix",
+      "evidence": "",
+      "status": "PASS"
+    },
+    {
+      "source": "EVALUATOR_GUIDE",
+      "requirement": "Structurally valid but wrong decisions are caught",
+      "component": "TrustGate L3",
+      "tests": "results/m5/ablation-results.json",
+      "evidence": "L3 rejects 163/163 candidates vs 41 for L1/L2",
+      "status": "PASS"
+    }
+  ],
+  "ignored_files_check": {
+    "checked": [
+      "results/example-decision.json",
+      "results/m3/benchmark.json",
+      "results/m4/e2e-deterministic.json",
+      "evaluation/m5/generalization/scenarios.json",
+      "evaluation/m5/generalization/freeze.json",
+      "docs/QUICKSTART.md",
+      ".streamlit/config.toml",
+      "app/main.py",
+      "uv.lock"
+    ],
+    "ignored": [],
+    "ok": true
+  }
+}

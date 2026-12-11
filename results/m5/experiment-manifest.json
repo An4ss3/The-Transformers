@@ -1,0 +1,215 @@
+{
+  "experiment": "VeriClaim M5 offline evaluation",
+  "timestamp_utc": "2026-12-10T19:05:37+00:00",
+  "source_commit": "6d1677b543191177fe93ce4316be329a2d1735d9",
+  "working_tree_modified": true,
+  "command": "uv run python scripts/m5_evaluate.py --fast",
+  "external_gemini_requests": 0,
+  "external_gemini_requests_note": "this evaluation sends none; the live baseline it reads recorded 6 outbound attempts when the project owner ran it",
+  "modes": [
+    "deterministic",
+    "simulation (scripted MockProvider, SIMULATED vision)"
+  ],
+  "live": {
+    "available": true,
+    "status": "executed once (genuine); see results/m5/live-benchmark.json",
+    "baseline": "results/m5/live-baseline/run-01",
+    "model": "gemini-4-hydrogen",
+    "official_decision_conformity": {
+      "value": 0.75,
+      "num": 3,
+      "den": 4
+    },
+    "published": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "l3_validated": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "evidence_store_schema_valid": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "live_execution": {
+      "live_complete": [
+        "CLM-SYN-001"
+      ],
+      "live_partial": [],
+      "live_failed": [
+        "CLM-DEMO-001",
+        "CLM-SYN-002",
+        "CLM-SYN-003"
+      ],
+      "not_required": [
+        "CLM-SYN-004"
+      ]
+    },
+    "fully_live": 0.25,
+    "fully_live_text": "1/4",
+    "provider_call_success": {
+      "value": 0.1667,
+      "num": 1,
+      "den": 6
+    },
+    "tokens": {
+      "prompt_tokens": 2370,
+      "output_tokens": 352,
+      "thoughts_tokens": 1881,
+      "total_tokens": 4603,
+      "note": "Only the one successful call reports usage. total = prompt + output + thoughts (2370 + 352 + 1881 = 4603)."
+    },
+    "failure_categories": {
+      "provider_unavailable_503": 5,
+      "success": 1
+    },
+    "replay_decision_changes": 0,
+    "replay_classification_changes": [
+      "CLM-SYN-004"
+    ],
+    "notice": "Genuine live benchmark executed once by the project owner (gemini-4-hydrogen, free tier, timeout 30 s, retries 0, global cap 10). Preserved verbatim in results/m5/live-baseline/run-01. The replay re-reasons the SAME saved live evidence with the current code: it evaluates reasoning, it is not a new live extraction and sends no request."
+  },
+  "model": null,
+  "rule_configuration": {
+    "rules_version": "m3-rules-v1",
+    "scoring_version": "frauddna-v1",
+    "config_hash": "f4209351c19e664d1341bc25c462bc9d5ab4b354be86dbdbd0a2fbcda3392246",
+    "thresholds": {
+      "low_below": 0.3,
+      "high_at_or_above": 0.65
+    },
+    "weights": {
+      "financial": 0.35,
+      "temporal": 0.3,
+      "visual": 0.2,
+      "documentary": 0.15,
+      "duplication": 0.1
+    }
+  },
+  "datasets": {
+    "official_claims": {
+      "files": [
+        "data/synthetic-dataset/claims.json",
+        "data/sample-claim/claim.json"
+      ],
+      "sha256_lf": [
+        "abf0fbf41e38f6eba860abaaf157424973486b9ff0c406152d469b4ccfaeac28",
+        "e345e750fb10ed9ae181556b4783579332fd4bac61dd51318cc88df6202d6c33"
+      ]
+    },
+    "official_labels": {
+      "file": "data/synthetic-dataset/expected-results.json",
+      "sha256_lf": "ed787fa5ef29187e6369baffd7e64d05acc213adc229f1b7645e6ba4f864b7b6"
+    },
+    "m3_robustness": {
+      "file": "evaluation/m3/robustness_expectations.json",
+      "sha256_lf": "055346bc2c606811938ad3864125e261bda2c0a15899822e3d899b8148fedc99"
+    },
+    "m5_generalization": {
+      "file": "evaluation/m5/generalization/scenarios.json",
+      "sha256_lf": "3edc6043931d161c6f32f9554027cfe5892b9763f16d4f8618e28553dec3167f",
+      "freeze": {
+        "dataset": "vericlaim-m5-generalization",
+        "version": 1,
+        "file": "evaluation/m5/generalization/scenarios.json",
+        "sha256_lf": "3edc6043931d161c6f32f9554027cfe5892b9763f16d4f8618e28553dec3167f",
+        "frozen_at_utc": "2026-12-10T16:32:35+00:00",
+        "frozen_before_first_engine_run": true,
+        "scenario_count": 44,
+        "splits": {
+          "holdout": 37,
+          "dev": 7
+        },
+        "categories": {
+          "covered": 14,
+          "exclusion": 9,
+          "incomplete": 4,
+          "ambiguous": 6,
+          "fraud": 7,
+          "single_anomaly": 4
+        },
+        "expected_routes": {
+          "automatic": 22,
+          "human_review": 15,
+          "fraud_review": 7
+        },
+        "expected_coverage": {
+          "covered": 14,
+          "not_covered": 10,
+          "undetermined": 20
+        },
+        "fraud_positives": 7
+      }
+    },
+    "m5_visual_controls": {
+      "file": "evaluation/m5/controls/controls.json",
+      "sha256_lf": "8a4669df9f35dcf2d6cec22924f3ed83f86a85a54e006d49f1e9a839378ec781",
+      "freeze": {
+        "file": "evaluation/m5/controls/controls.json",
+        "sha256_lf": "8a4669df9f35dcf2d6cec22924f3ed83f86a85a54e006d49f1e9a839378ec781",
+        "controls": 16,
+        "frozen_at": "2026-12-10T18:55:21.081877Z",
+        "note": "Frozen before the first run of the control set. Labels are never edited after a run; mismatches are reported."
+      }
+    },
+    "live_baseline": {
+      "path": "results/m5/live-baseline/run-01",
+      "manifest_sha256_lf": "f726bf54b740b30f1cbf564ca2320d4048a00533b8b2e50868978854b71e019d",
+      "integrity": {
+        "files": 16,
+        "hash_mismatches": [],
+        "intact": true
+      }
+    },
+    "m5_extraction_reference": {
+      "file": "evaluation/m5/reference/official_extraction_reference.json",
+      "sha256_lf": "f554bfe96bae2c1d6d396524c5df5c3a9a8f7d2e261e70e7ef63de5d3260717b"
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows",
+    "machine": "AMD64"
+  },
+  "artifacts": [
+    "ablation-results.json",
+    "acceptance-report.json",
+    "benchmark-summary.json",
+    "coverage-confusion-matrix.json",
+    "experiment-manifest.json",
+    "extraction-metrics.json",
+    "figures/coverage-confusion-holdout.png",
+    "figures/coverage-confusion-holdout.svg",
+    "figures/fraud-prf.png",
+    "figures/fraud-prf.svg",
+    "figures/hierarchical-ablation.png",
+    "figures/hierarchical-ablation.svg",
+    "figures/l3-ablation.png",
+    "figures/l3-ablation.svg",
+    "figures/latency.png",
+    "figures/latency.svg",
+    "figures/multimodal.png",
+    "figures/multimodal.svg",
+    "figures/routing-confusion-all.png",
+    "figures/routing-confusion-all.svg",
+    "figures/routing-confusion-holdout.png",
+    "figures/routing-confusion-holdout.svg",
+    "figures/threshold-sensitivity.png",
+    "figures/threshold-sensitivity.svg",
+    "fraud-metrics.json",
+    "generalization-first-run.json",
+    "live-benchmark.json",
+    "per-case-results.json",
+    "performance-metrics.json",
+    "routing-confusion-matrix.json",
+    "security-report.json",
+    "submission-compliance.json",
+    "threshold-sensitivity.json",
+    "visual-controls.json"
+  ],
+  "evidence_separation": "official / simulated / live / robustness / generalization are separate keys in every artifact; hypothetical What-If results appear only in ablation-results.json (advisor_whatif) and are labelled."
+}

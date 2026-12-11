@@ -52,7 +52,8 @@ Open http://127.0.0.1:8501 (the server binds to 127.0.0.1 only).
 5. **Exports** tab: download the official decision (only for an L3-validated run), the
    official EvidenceStore (validated against `contracts/evidence-store.schema.json`), the
    application analysis, the audit manifest and the graph. File names carry the mode marker
-   (DETERMINISTIC, SIMULATED, LIVE, LIVE-PARTIAL, LIVE-DEGRADED, HYPOTHETICAL).
+   (DETERMINISTIC, SIMULATED, LIVE, LIVE-PARTIAL, LIVE-DEGRADED, LIVE-NOT-REQUIRED,
+HYPOTHETICAL).
 6. **Evaluation Center** (sidebar) shows the committed benchmark `results/m3/benchmark.json`
    and any local end-to-end runs.
 
@@ -106,17 +107,28 @@ uv run python scripts/m4_e2e.py --mode live --confirm-free-tier-synthetic --max-
 `--max-attempts` is one global cap for the whole benchmark, retries included. Live mode never
 falls back to simulated evidence. Without a usable key, it extracts form and document
 evidence and reports vision as unavailable (marker LIVE-DEGRADED); a run where only some
-calls succeeded is marked LIVE-PARTIAL. See `docs/M4_HANDOFF.md` for the saved artifacts and
+calls succeeded is marked LIVE-PARTIAL; a claim with nothing to infer (no image,
+estimate parsed deterministically) is marked LIVE-NOT-REQUIRED, not degraded. See `docs/M4_HANDOFF.md` for the saved artifacts and
 offline re-evaluation (`--from-handoffs`).
 
 ## Tests
 
 ```
 uv run pytest -p no:cacheprovider --cov=vericlaim --cov-branch
+uv run pytest -p no:cacheprovider -m acceptance   # product acceptance tests AT-01..AT-17
 uv run ruff check .
 ```
 
 Default tests make no external network request and need no key.
+
+## Evaluation (offline)
+
+```
+uv run python scripts/m5_evaluate.py
+```
+
+Writes all M5 metrics, per-case results and figures to `results/m5/` (no Gemini request).
+They are shown in **Evaluation Center > M5 evaluation**. See `docs/M5_EVALUATION.md`.
 
 ## Known limitations
 

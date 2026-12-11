@@ -1,0 +1,981 @@
+{
+  "available": true,
+  "notice": "Genuine live benchmark executed once by the project owner (gemini-4-hydrogen, free tier, timeout 30 s, retries 0, global cap 10). Preserved verbatim in results/m5/live-baseline/run-01. The replay re-reasons the SAME saved live evidence with the current code: it evaluates reasoning, it is not a new live extraction and sends no request.",
+  "baseline": {
+    "path": "results/m5/live-baseline/run-01",
+    "command": "uv run python scripts/m4_e2e.py --mode live --confirm-free-tier-synthetic --max-attempts 10",
+    "configuration": {
+      "GEMINI_MODEL": "gemini-4-hydrogen",
+      "AI_TIMEOUT_SECONDS": "30",
+      "AI_MAX_RETRIES": "0"
+    },
+    "source_state": {
+      "head": "6d1677b543191177fe93ce4316be329a2d1735d9",
+      "branch": "BRANCH_The-Transformers",
+      "working_tree_dirty": true,
+      "tracked_diff_vs_head_sha256": "aa8e4480140b7d22a4b5acdd67d6dab730ac0ef1db1b73a1cfea4ce71ed1d26b",
+      "note": "The run used the uncommitted M5 working tree on top of HEAD; the diff hash was recorded at preservation time, before any further M5 change."
+    },
+    "integrity": {
+      "files": 16,
+      "hash_mismatches": [],
+      "intact": true
+    }
+  },
+  "accounting": {
+    "claims": 5,
+    "official_decision_conformity": {
+      "value": 0.75,
+      "num": 3,
+      "den": 4
+    },
+    "published": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "l3_validated": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "evidence_store_schema_valid": {
+      "value": 1.0,
+      "num": 5,
+      "den": 5
+    },
+    "external_requests": 6,
+    "attempts_used": 6,
+    "mismatches": {
+      "CLM-SYN-001": [
+        "coverage",
+        "route",
+        "citations",
+        "eligible_amount"
+      ]
+    },
+    "live_execution": {
+      "live_complete": [
+        "CLM-SYN-001"
+      ],
+      "live_partial": [],
+      "live_failed": [
+        "CLM-DEMO-001",
+        "CLM-SYN-002",
+        "CLM-SYN-003"
+      ],
+      "not_required": [
+        "CLM-SYN-004"
+      ]
+    },
+    "fully_successful_live_multimodal": {
+      "value": 0.25,
+      "num": 1,
+      "den": 4
+    },
+    "claims_not_requiring_inference": 1,
+    "degraded_decisions_not_live_vision": [
+      "CLM-DEMO-001",
+      "CLM-SYN-002",
+      "CLM-SYN-003"
+    ],
+    "provider_call_success": {
+      "value": 0.1667,
+      "num": 1,
+      "den": 6
+    },
+    "tokens": {
+      "prompt_tokens": 2370,
+      "output_tokens": 352,
+      "thoughts_tokens": 1881,
+      "total_tokens": 4603,
+      "note": "Only the one successful call reports usage. total = prompt + output + thoughts (2370 + 352 + 1881 = 4603)."
+    },
+    "extraction_ms": {
+      "CLM-DEMO-001": 12825.094,
+      "CLM-SYN-001": 13010.07,
+      "CLM-SYN-002": 1775.884,
+      "CLM-SYN-003": 1486.382,
+      "CLM-SYN-004": 2.844
+    },
+    "reasoning_ms": {
+      "CLM-DEMO-001": 4.926,
+      "CLM-SYN-001": 7.472,
+      "CLM-SYN-002": 4.201,
+      "CLM-SYN-003": 5.144,
+      "CLM-SYN-004": 4.093
+    },
+    "extraction_ms_successful_vision_call": 12989.407,
+    "reasoning_ms_stats": {
+      "n": 5,
+      "mean": 5.167,
+      "median": 4.926,
+      "p95": 7.472,
+      "min": 4.093,
+      "max": 7.472
+    },
+    "conformity_caveat": "2 of the 3 matching claims (SYN-002, SYN-003) matched with vision failed: their labels do not depend on the image. SYN-004 needed no inference. The only claim where live vision ran is the mismatch."
+  },
+  "provider_diagnosis": {
+    "calls": 6,
+    "succeeded": 1,
+    "success_rate": {
+      "value": 0.1667,
+      "num": 1,
+      "den": 6
+    },
+    "categories": {
+      "provider_unavailable_503": 5,
+      "success": 1
+    },
+    "failed_latency_ms": {
+      "n": 5,
+      "mean": 3184.485,
+      "median": 2477.308,
+      "p95": 6627.227,
+      "min": 1431.664,
+      "max": 6627.227
+    },
+    "timeout_configured_s": 30.0,
+    "retries_configured": 0,
+    "same_input_outcomes": {
+      "03aa8c99f0cdc1b504bebef5ece87b74e827a89b36994b53ad68b03324c00b06": {
+        "attachment": "damage-left-side.svg",
+        "calls": 3,
+        "succeeded": 1,
+        "claims": [
+          "CLM-DEMO-001",
+          "CLM-SYN-001",
+          "CLM-SYN-003"
+        ]
+      },
+      "474c3c984703798205b19d533a532ead61afa0fde90762547bf572d9c10ea06d": {
+        "attachment": "damage-front-bumper.svg",
+        "calls": 2,
+        "succeeded": 0,
+        "claims": [
+          "CLM-DEMO-001",
+          "CLM-SYN-002"
+        ]
+      },
+      "b59875bd4460195214d7c8d02b4fbe3e450360cc0a663cff3b20fcff01ea76de": {
+        "attachment": "damage-rear-view.svg",
+        "calls": 1,
+        "succeeded": 0,
+        "claims": [
+          "CLM-DEMO-001"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "claim_id": "CLM-DEMO-001",
+        "attachment_id": "att-1",
+        "attachment": "damage-left-side.svg",
+        "attachment_sha256": "03aa8c99f0cdc1b504bebef5ece87b74e827a89b36994b53ad68b03324c00b06",
+        "task": "damage_observation",
+        "model": "gemini-4-hydrogen",
+        "outcome": "provider_unavailable",
+        "http_status": 503,
+        "category": "provider_unavailable_503",
+        "message": "HTTP 503 UNAVAILABLE: service unavailable",
+        "latency_ms": 6627.227,
+        "attempts": 1,
+        "prompt_tokens": null,
+        "output_tokens": null,
+        "thoughts_tokens": null,
+        "total_tokens": null,
+        "gap_before_ms": null
+      },
+      {
+        "claim_id": "CLM-DEMO-001",
+        "attachment_id": "att-2",
+        "attachment": "damage-front-bumper.svg",
+        "attachment_sha256": "474c3c984703798205b19d533a532ead61afa0fde90762547bf572d9c10ea06d",
+        "task": "damage_observation",
+        "model": "gemini-4-hydrogen",
+        "outcome": "provider_unavailable",
+        "http_status": 503,
+        "category": "provider_unavailable_503",
+        "message": "HTTP 503 UNAVAILABLE: service unavailable",
+        "latency_ms": 2477.308,
+        "attempts": 1,
+        "prompt_tokens": null,
+        "output_tokens": null,
+        "thoughts_tokens": null,
+        "total_tokens": null,
+        "gap_before_ms": 0.0
+      },
+      {
+        "claim_id": "CLM-DEMO-001",
+        "attachment_id": "att-3",
+        "attachment": "damage-rear-view.svg",
+        "attachment_sha256": "b59875bd4460195214d7c8d02b4fbe3e450360cc0a663cff3b20fcff01ea76de",
+        "task": "damage_observation",
+        "model": "gemini-4-hydrogen",
+        "outcome": "provider_unavailable",
+        "http_status": 503,
+        "category": "provider_unavailable_503",
+        "message": "HTTP 503 UNAVAILABLE: service unavailable",
+        "latency_ms": 3631.124,
+        "attempts": 1,
+        "prompt_tokens": null,
+        "output_tokens": null,
+        "thoughts_tokens": null,
+        "total_tokens": null,
+        "gap_before_ms": 0.0
+      },
+      {
+        "claim_id": "CLM-SYN-001",
+        "attachment_id": "att-1",
+        "attachment": "damage-left-side.svg",
+        "attachment_sha256": "03aa8c99f0cdc1b504bebef5ece87b74e827a89b36994b53ad68b03324c00b06",
+        "task": "damage_observation",
+        "model": "gemini-4-hydrogen",
+        "outcome": "success",
+        "http_status": 200,
+        "category": "success",
+        "message": null,
+        "latency_ms": 12989.407,
+        "attempts": 1,
+        "prompt_tokens": 2370,
+        "output_tokens": 352,
+        "thoughts_tokens": 1881,
+        "total_tokens": 4603,
+        "gap_before_ms": 123.1
+      },
+      {
+        "claim_id": "CLM-SYN-002",
+        "attachment_id": "att-1",
+        "attachment": "damage-front-bumper.svg",
+        "attachment_sha256": "474c3c984703798205b19d533a532ead61afa0fde90762547bf572d9c10ea06d",
+        "task": "damage_observation",
+        "model": "gemini-4-hydrogen",
+        "outcome": "provider_unavailable",
+        "http_status": 503,
+        "category": "provider_unavailable_503",
+        "message": "HTTP 503 UNAVAILABLE: service unavailable",
+        "latency_ms": 1755.104,
+        "attempts": 1,
+        "prompt_tokens": null,
+        "output_tokens": null,
+        "thoughts_tokens": null,
+        "total_tokens": null,
+        "gap_before_ms": 47.9
+      },
+      {
+        "claim_id": "CLM-SYN-003",
+        "attachment_id": "att-1",
+        "attachment": "damage-left-side.svg",
+        "attachment_sha256": "03aa8c99f0cdc1b504bebef5ece87b74e827a89b36994b53ad68b03324c00b06",
+        "task": "damage_observation",
+        "model": "gemini-4-hydrogen",
+        "outcome": "provider_unavailable",
+        "http_status": 503,
+        "category": "provider_unavailable_503",
+        "message": "HTTP 503 UNAVAILABLE: service unavailable",
+        "latency_ms": 1431.664,
+        "attempts": 1,
+        "prompt_tokens": null,
+        "output_tokens": null,
+        "thoughts_tokens": null,
+        "total_tokens": null,
+        "gap_before_ms": 55.7
+      }
+    ],
+    "findings": [
+      "All 5 failures are HTTP 503 UNAVAILABLE returned by the provider (no 429, no 400, no timeout, no invalid output, no local validation failure).",
+      "Failures returned after 1.4-6.6 s, far below the 30 s timeout: the server answered and refused; the client did not time out.",
+      "The same file (damage-left-side.svg), prompt version and generation schema failed twice (CLM-DEMO-001 att-1, CLM-SYN-003 att-1) and succeeded once (CLM-SYN-001): request content or complexity does not explain the failures.",
+      "Requests were sequential with no pacing (gaps of about 0.1 s between claims). No 429 was returned, so there is no evidence of per-minute quota exhaustion; pacing may still reduce load but cannot be shown to help from these data.",
+      "AI_MAX_RETRIES=0: every 503 was final although the provider class already supports a bounded retry with backoff for 503.",
+      "The recorded message 'service unavailable' is a fixed client label; the provider's own text was not kept. The provider now appends it (sanitized) to 5xx errors, so a future run records the actual cause."
+    ]
+  },
+  "syn001": {
+    "claim_id": "CLM-SYN-001",
+    "inputs": {
+      "claim": "data/synthetic-dataset/claims.json /0: collision on 2026-11-17, 'Lateral impact while parking.', declared 1850 EUR, policy POL-SYN-AUTO-001",
+      "repair_estimate": "data/sample-claim/repair-estimate.txt: DEV-001, 'aile avant gauche et portiere avant gauche', 1850 EUR TTC, 2026-11-18",
+      "image": "data/sample-claim/damage-left-side.svg (label-free rendering sent)",
+      "claimed_location_sources": "repair estimate only (the description states a lateral impact without a side; the form declares no part or zone)"
+    },
+    "reference_observation": {
+      "hand_reference": {
+        "part": "left_front_door",
+        "severity": "moderate",
+        "bbox": {
+          "x_min": 0.3875,
+          "y_min": 0.4,
+          "x_max": 0.5167,
+          "y_max": 0.5643
+        },
+        "damage_present": true
+      },
+      "official_expected_store_image_evidence": [
+        {
+          "evidence_id": "ev-image-left-side-damage",
+          "claim": "L'image synthetique montre un dommage lateral sur la portiere avant gauche.",
+          "confidence": 0.9
+        },
+        {
+          "evidence_id": "ev-image-front-bumper-clear",
+          "claim": "La vue avant ne montre pas de dommage notable sur le pare-chocs.",
+          "confidence": 0.86
+        },
+        {
+          "evidence_id": "ev-image-rear-view-clear",
+          "claim": "La vue arriere ne montre pas de dommage notable.",
+          "confidence": 0.88
+        }
+      ]
+    },
+    "live_image_evidence": [
+      {
+        "evidence_id": "ev-image-att-1-image-quality",
+        "value": "good",
+        "observation_status": null,
+        "part": null,
+        "damage_type": null,
+        "severity": null,
+        "view": "right_side",
+        "quality_state": null,
+        "model_reported_confidence": null,
+        "confidence_used": 0.6,
+        "bbox": null,
+        "simulated": false
+      },
+      {
+        "evidence_id": "ev-image-att-1-visible-parts",
+        "value": [
+          "right_front_door",
+          "right_front_fender",
+          "right_front_wheel",
+          "right_rear_door",
+          "right_rear_fender",
+          "right_rear_wheel",
+          "roof"
+        ],
+        "observation_status": null,
+        "part": null,
+        "damage_type": null,
+        "severity": null,
+        "view": null,
+        "quality_state": null,
+        "model_reported_confidence": null,
+        "confidence_used": 0.6,
+        "bbox": null,
+        "simulated": false
+      },
+      {
+        "evidence_id": "ev-image-att-1-obs-right-rear-door",
+        "value": "damage_visible",
+        "observation_status": "damage_visible",
+        "part": "right_rear_door",
+        "damage_type": "crack",
+        "severity": "moderate",
+        "view": null,
+        "quality_state": null,
+        "model_reported_confidence": 0.85,
+        "confidence_used": 0.85,
+        "bbox": {
+          "x_min": 0.38,
+          "y_min": 0.39,
+          "x_max": 0.52,
+          "y_max": 0.57,
+          "coordinate_system": "normalized_xyxy_model_input",
+          "estimated_by": "model"
+        },
+        "simulated": false
+      },
+      {
+        "evidence_id": "ev-image-att-1-obs-right-front-door",
+        "value": "no_damage_visible",
+        "observation_status": "no_damage_visible",
+        "part": "right_front_door",
+        "damage_type": "none",
+        "severity": "none",
+        "view": null,
+        "quality_state": null,
+        "model_reported_confidence": 0.9,
+        "confidence_used": 0.9,
+        "bbox": null,
+        "simulated": false
+      },
+      {
+        "evidence_id": "ev-image-att-1-obs-roof",
+        "value": "no_damage_visible",
+        "observation_status": "no_damage_visible",
+        "part": "roof",
+        "damage_type": "none",
+        "severity": "none",
+        "view": null,
+        "quality_state": null,
+        "model_reported_confidence": 0.9,
+        "confidence_used": 0.9,
+        "bbox": null,
+        "simulated": false
+      },
+      {
+        "evidence_id": "ev-image-att-1-obs-right-front-fender",
+        "value": "no_damage_visible",
+        "observation_status": "no_damage_visible",
+        "part": "right_front_fender",
+        "damage_type": "none",
+        "severity": "none",
+        "view": null,
+        "quality_state": null,
+        "model_reported_confidence": 0.9,
+        "confidence_used": 0.9,
+        "bbox": null,
+        "simulated": false
+      },
+      {
+        "evidence_id": "ev-image-att-1-obs-right-rear-fender",
+        "value": "no_damage_visible",
+        "observation_status": "no_damage_visible",
+        "part": "right_rear_fender",
+        "damage_type": "none",
+        "severity": "none",
+        "view": null,
+        "quality_state": null,
+        "model_reported_confidence": 0.9,
+        "confidence_used": 0.9,
+        "bbox": null,
+        "simulated": false
+      },
+      {
+        "evidence_id": "ev-image-att-1-obs-right-front-wheel",
+        "value": "no_damage_visible",
+        "observation_status": "no_damage_visible",
+        "part": "right_front_wheel",
+        "damage_type": "none",
+        "severity": "none",
+        "view": null,
+        "quality_state": null,
+        "model_reported_confidence": 0.95,
+        "confidence_used": 0.9,
+        "bbox": null,
+        "simulated": false
+      },
+      {
+        "evidence_id": "ev-image-att-1-obs-right-rear-wheel",
+        "value": "no_damage_visible",
+        "observation_status": "no_damage_visible",
+        "part": "right_rear_wheel",
+        "damage_type": "none",
+        "severity": "none",
+        "view": null,
+        "quality_state": null,
+        "model_reported_confidence": 0.95,
+        "confidence_used": 0.9,
+        "bbox": null,
+        "simulated": false
+      }
+    ],
+    "added_by_live_inference": {
+      "image_evidence_items": 9,
+      "deterministic_image_items": 0,
+      "simulated_image_items": 6,
+      "damaged_parts_observed": [
+        "right_rear_door"
+      ],
+      "no_damage_parts_observed": [
+        "right_front_door",
+        "right_front_fender",
+        "right_front_wheel",
+        "right_rear_fender",
+        "right_rear_wheel",
+        "roof"
+      ]
+    },
+    "visual_findings": {
+      "live": [
+        {
+          "rule_id": "VIS-001",
+          "outcome": "ambiguous",
+          "materiality": "minor",
+          "blocking": true,
+          "fraud_eligible": false,
+          "evidence_ids": [
+            "ev-pdf-att-2-repair-parts",
+            "ev-image-att-1-obs-right-rear-door"
+          ],
+          "limitations": [
+            "observation made on a rendered synthetic drawing",
+            "model-reported orientation (left/right, front/rear) is unreliable"
+          ],
+          "details": {
+            "matching": "hierarchical",
+            "pairs": [
+              {
+                "observed": "right_rear_door",
+                "level": "orientation"
+              }
+            ],
+            "claimed_parts": [
+              "left_front_door",
+              "left_front_fender"
+            ],
+            "claimed_zones": [
+              "left_side"
+            ],
+            "orientation_resolved": false
+          }
+        },
+        {
+          "rule_id": "VIS-002",
+          "outcome": "not_evaluable",
+          "materiality": "none",
+          "blocking": false,
+          "fraud_eligible": false,
+          "evidence_ids": [
+            "ev-pdf-att-2-repair-parts"
+          ],
+          "limitations": [
+            "observation made on a rendered synthetic drawing",
+            "model-reported orientation (left/right, front/rear) is unreliable"
+          ],
+          "details": {
+            "zones": {
+              "left_side": "not_observable"
+            }
+          }
+        },
+        {
+          "rule_id": "VIS-003",
+          "outcome": "not_evaluable",
+          "materiality": "none",
+          "blocking": false,
+          "fraud_eligible": false,
+          "evidence_ids": [],
+          "limitations": [],
+          "details": {}
+        }
+      ],
+      "deterministic": [
+        {
+          "rule_id": "VIS-001",
+          "outcome": "not_evaluable",
+          "materiality": "none",
+          "blocking": false,
+          "fraud_eligible": false,
+          "evidence_ids": [],
+          "limitations": [],
+          "details": {}
+        },
+        {
+          "rule_id": "VIS-002",
+          "outcome": "not_evaluable",
+          "materiality": "none",
+          "blocking": false,
+          "fraud_eligible": false,
+          "evidence_ids": [],
+          "limitations": [],
+          "details": {}
+        },
+        {
+          "rule_id": "VIS-003",
+          "outcome": "not_evaluable",
+          "materiality": "none",
+          "blocking": false,
+          "fraud_eligible": false,
+          "evidence_ids": [],
+          "limitations": [],
+          "details": {}
+        }
+      ],
+      "simulation": [
+        {
+          "rule_id": "VIS-001",
+          "outcome": "consistent",
+          "materiality": "none",
+          "blocking": false,
+          "fraud_eligible": false,
+          "evidence_ids": [
+            "ev-pdf-att-2-repair-parts",
+            "ev-image-att-1-obs-left-front-door"
+          ],
+          "limitations": [
+            "observation made on a rendered synthetic drawing",
+            "model-reported orientation (left/right, front/rear) is unreliable"
+          ],
+          "details": {
+            "matching": "hierarchical",
+            "pairs": [
+              {
+                "observed": "left_front_door",
+                "level": "exact"
+              }
+            ],
+            "claimed_parts": [
+              "left_front_door",
+              "left_front_fender"
+            ],
+            "claimed_zones": [
+              "left_side"
+            ]
+          }
+        },
+        {
+          "rule_id": "VIS-002",
+          "outcome": "consistent",
+          "materiality": "none",
+          "blocking": false,
+          "fraud_eligible": false,
+          "evidence_ids": [
+            "ev-pdf-att-2-repair-parts",
+            "ev-image-att-1-obs-left-front-door",
+            "ev-image-att-1-obs-left-rear-door",
+            "ev-image-att-1-obs-left-front-fender"
+          ],
+          "limitations": [
+            "observation made on a rendered synthetic drawing",
+            "model-reported orientation (left/right, front/rear) is unreliable"
+          ],
+          "details": {
+            "zones": {
+              "left_side": "damage_visible"
+            }
+          }
+        },
+        {
+          "rule_id": "VIS-003",
+          "outcome": "not_evaluable",
+          "materiality": "none",
+          "blocking": false,
+          "fraud_eligible": false,
+          "evidence_ids": [],
+          "limitations": [],
+          "details": {}
+        }
+      ]
+    },
+    "clauses": {
+      "live": {
+        "C-01": "ambiguous",
+        "C-02": "not_applicable",
+        "C-03": "applicable",
+        "C-04": "not_applicable",
+        "C-05": "not_applicable"
+      },
+      "deterministic": {
+        "C-01": "applicable",
+        "C-02": "not_applicable",
+        "C-03": "applicable",
+        "C-04": "not_applicable",
+        "C-05": "applicable"
+      },
+      "simulation": {
+        "C-01": "applicable",
+        "C-02": "not_applicable",
+        "C-03": "applicable",
+        "C-04": "not_applicable",
+        "C-05": "applicable"
+      }
+    },
+    "decisions": {
+      "live": {
+        "marker": "LIVE",
+        "live_status": "live_complete",
+        "coverage": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "eligible_amount_eur": null,
+        "cited_clauses": [
+          "C-01"
+        ],
+        "validation_status": "l3_validated",
+        "correct": false,
+        "mismatches": [
+          "coverage",
+          "route",
+          "citations",
+          "eligible_amount"
+        ]
+      },
+      "deterministic": {
+        "marker": "DETERMINISTIC",
+        "live_status": null,
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "eligible_amount_eur": 1550.0,
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "validation_status": "l3_validated",
+        "correct": true,
+        "mismatches": []
+      },
+      "simulation": {
+        "marker": "SIMULATED",
+        "live_status": null,
+        "coverage": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "eligible_amount_eur": 1550.0,
+        "cited_clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "validation_status": "l3_validated",
+        "correct": true,
+        "mismatches": []
+      }
+    },
+    "decision_chain": [
+      "The model observed the drawing as a right-side view and reported damage (moderate crack) on right_rear_door, bbox IoU 0.842 with the drawn region, confidence 0.85; the six other visible parts, all named right_*, have no damage.",
+      "VIS-001 (hierarchical matching): right_rear_door vs claimed left_front_door / left_front_fender (estimate) is level 'orientation' (same family door, same flank zone; side AND front/rear differ). Outcome ambiguous, materiality minor, not fraud-eligible, blocking because only one stated source (the estimate) gives the location, so orientation_resolved=false.",
+      "VIS-002: the claimed left_side zone has no observation (every observed part is right_*), so presence is not evaluable; no absence is inferred.",
+      "VIS-003: no declared severity, not evaluable.",
+      "C-01 requires the reported damage to be consistent with the declared event; with VIS-001 blocking, C-01 is 'ambiguous', so coverage is undetermined.",
+      "Undetermined coverage with no fraud signal routes to human_review (fraud score 0.0).",
+      "C-05 applies only 'when a covered claim is accepted': it is not_applicable, so it is not cited and no eligible amount is computed (None).",
+      "Citations: L3 validated the decision with no citation issue; every cited evidence exists. The missing C-05 follows from the unresolved coverage, it is not a citation-integrity defect.",
+      "The deterministic run has no image observation (VIS rules not evaluable, non-blocking) and the simulated run observes left_front_door (exact match); both reach covered/automatic/1550 EUR."
+    ],
+    "l3": {
+      "status": "l3_validated",
+      "issues": []
+    },
+    "eligible_amount_eur": null,
+    "assessment": "The human-review route is justified by the evidence and by the pre-registered rule (M3 RB-15: an orientation mismatch without independent confirmation goes to human review). The genuine observation cannot tell a mis-oriented reading of the left front door from a photograph of a different, right rear door; with one stated location source nothing else settles it. Auto-approving would require trusting an attribute the model gets wrong on this drawing (2/2 genuine runs). The mismatch with the official label comes from the model's orientation error, not from an overly strict rule; no rule was changed."
+  },
+  "replay": {
+    "command": "uv run python scripts/m4_e2e.py --from-handoffs results/m5/live-baseline/run-01/live --out results/m5/live-replay/<label>",
+    "new_external_requests": 0,
+    "summary": {
+      "claims": 5,
+      "official_decision_conformity": {
+        "value": 0.75,
+        "num": 3,
+        "den": 4
+      },
+      "published": {
+        "value": 1.0,
+        "num": 5,
+        "den": 5
+      },
+      "l3_validated": {
+        "value": 1.0,
+        "num": 5,
+        "den": 5
+      },
+      "evidence_store_schema_valid": {
+        "value": 1.0,
+        "num": 5,
+        "den": 5
+      },
+      "external_requests": 6,
+      "attempts_used": 6,
+      "mismatches": {
+        "CLM-SYN-001": [
+          "coverage",
+          "route",
+          "citations",
+          "eligible_amount"
+        ]
+      }
+    },
+    "comparison": [
+      {
+        "claim_id": "CLM-DEMO-001",
+        "original": {
+          "marker": "LIVE-DEGRADED",
+          "live_status": null,
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "fraud_score": 0.0,
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-01",
+            "C-02"
+          ],
+          "validation_status": "l3_validated",
+          "correct": null,
+          "mismatches": null
+        },
+        "replay_current_code": {
+          "marker": "LIVE-DEGRADED",
+          "live_status": "live_failed",
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "fraud_score": 0.0,
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-01",
+            "C-02"
+          ],
+          "validation_status": "l3_validated",
+          "correct": null,
+          "mismatches": null
+        },
+        "changed": [],
+        "classification_changed": false
+      },
+      {
+        "claim_id": "CLM-SYN-001",
+        "original": {
+          "marker": "LIVE",
+          "live_status": null,
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "fraud_score": 0.0,
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-01"
+          ],
+          "validation_status": "l3_validated",
+          "correct": false,
+          "mismatches": [
+            "coverage",
+            "route",
+            "citations",
+            "eligible_amount"
+          ]
+        },
+        "replay_current_code": {
+          "marker": "LIVE",
+          "live_status": "live_complete",
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "low",
+          "fraud_score": 0.0,
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-01"
+          ],
+          "validation_status": "l3_validated",
+          "correct": false,
+          "mismatches": [
+            "coverage",
+            "route",
+            "citations",
+            "eligible_amount"
+          ]
+        },
+        "changed": [],
+        "classification_changed": false
+      },
+      {
+        "claim_id": "CLM-SYN-002",
+        "original": {
+          "marker": "LIVE-DEGRADED",
+          "live_status": null,
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "fraud_score": null,
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-03"
+          ],
+          "validation_status": "l3_validated",
+          "correct": true,
+          "mismatches": []
+        },
+        "replay_current_code": {
+          "marker": "LIVE-DEGRADED",
+          "live_status": "live_failed",
+          "coverage": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "fraud_score": null,
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-03"
+          ],
+          "validation_status": "l3_validated",
+          "correct": true,
+          "mismatches": []
+        },
+        "changed": [],
+        "classification_changed": false
+      },
+      {
+        "claim_id": "CLM-SYN-003",
+        "original": {
+          "marker": "LIVE-DEGRADED",
+          "live_status": null,
+          "coverage": "undetermined",
+          "route": "fraud_review",
+          "fraud_risk": "high",
+          "fraud_score": 0.65,
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-01",
+            "C-04"
+          ],
+          "validation_status": "l3_validated",
+          "correct": true,
+          "mismatches": []
+        },
+        "replay_current_code": {
+          "marker": "LIVE-DEGRADED",
+          "live_status": "live_failed",
+          "coverage": "undetermined",
+          "route": "fraud_review",
+          "fraud_risk": "high",
+          "fraud_score": 0.65,
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-01",
+            "C-04"
+          ],
+          "validation_status": "l3_validated",
+          "correct": true,
+          "mismatches": []
+        },
+        "changed": [],
+        "classification_changed": false
+      },
+      {
+        "claim_id": "CLM-SYN-004",
+        "original": {
+          "marker": "LIVE-DEGRADED",
+          "live_status": null,
+          "coverage": "not_covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_score": 0.15,
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-02"
+          ],
+          "validation_status": "l3_validated",
+          "correct": true,
+          "mismatches": []
+        },
+        "replay_current_code": {
+          "marker": "LIVE-NOT-REQUIRED",
+          "live_status": "not_required",
+          "coverage": "not_covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "fraud_score": 0.15,
+          "eligible_amount_eur": null,
+          "cited_clauses": [
+            "C-02"
+          ],
+          "validation_status": "l3_validated",
+          "correct": true,
+          "mismatches": []
+        },
+        "changed": [],
+        "classification_changed": true
+      }
+    ],
+    "decision_changes": 0,
+    "classification_changes": [
+      "CLM-SYN-004"
+    ]
+  }
+}

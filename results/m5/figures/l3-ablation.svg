@@ -1,0 +1,45 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='910' height='500' viewBox='0 0 910 500'>
+<rect width='910' height='500' fill='white'/>
+<text x='24.0' y='32.0' font-family='Helvetica, Arial, sans-serif' font-size='18' fill='#102A43' text-anchor='start' font-weight='bold'>TrustGate: share of invalid candidates rejected</text>
+<text x='24.0' y='54.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748B' text-anchor='start' font-weight='normal'>163 candidates built from 49 valid decisions</text>
+<line x1='70' y1='390' x2='880' y2='390' stroke='#64748B'/>
+<line x1='70' y1='390.0' x2='880' y2='390.0' stroke='#E2E8F0'/>
+<text x='62.0' y='394.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>0.00</text>
+<line x1='70' y1='315.0' x2='880' y2='315.0' stroke='#E2E8F0'/>
+<text x='62.0' y='319.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>0.25</text>
+<line x1='70' y1='240.0' x2='880' y2='240.0' stroke='#E2E8F0'/>
+<text x='62.0' y='244.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>0.50</text>
+<line x1='70' y1='165.0' x2='880' y2='165.0' stroke='#E2E8F0'/>
+<text x='62.0' y='169.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>0.75</text>
+<line x1='70' y1='90.0' x2='880' y2='90.0' stroke='#E2E8F0'/>
+<text x='62.0' y='94.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748B' text-anchor='end' font-weight='normal'>1.00</text>
+<rect x='90.0' y='390.0' width='54.0' height='0.0' rx='3' fill='#2563EB'/>
+<text x='117.0' y='384.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>0.00</text>
+<rect x='150.0' y='90.0' width='54.0' height='300.0' rx='3' fill='#059669'/>
+<text x='177.0' y='84.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>1.00</text>
+<text x='150.0' y='410.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#102A43' text-anchor='middle' font-weight='normal'>fabricated fraud contribution</text>
+<rect x='250.0' y='390.0' width='54.0' height='0.0' rx='3' fill='#2563EB'/>
+<text x='277.0' y='384.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>0.00</text>
+<rect x='310.0' y='90.0' width='54.0' height='300.0' rx='3' fill='#059669'/>
+<text x='337.0' y='84.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>1.00</text>
+<text x='310.0' y='410.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#102A43' text-anchor='middle' font-weight='normal'>incorrect eligible amount</text>
+<rect x='410.0' y='139.0' width='54.0' height='251.0' rx='3' fill='#2563EB'/>
+<text x='437.0' y='133.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>0.84</text>
+<rect x='470.0' y='90.0' width='54.0' height='300.0' rx='3' fill='#059669'/>
+<text x='497.0' y='84.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>1.00</text>
+<text x='470.0' y='410.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#102A43' text-anchor='middle' font-weight='normal'>invalid route</text>
+<rect x='570.0' y='390.0' width='54.0' height='0.0' rx='3' fill='#2563EB'/>
+<text x='597.0' y='384.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>0.00</text>
+<rect x='630.0' y='90.0' width='54.0' height='300.0' rx='3' fill='#059669'/>
+<text x='657.0' y='84.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>1.00</text>
+<text x='630.0' y='410.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#102A43' text-anchor='middle' font-weight='normal'>irrelevant existing citation</text>
+<rect x='730.0' y='390.0' width='54.0' height='0.0' rx='3' fill='#2563EB'/>
+<text x='757.0' y='384.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>0.00</text>
+<rect x='790.0' y='90.0' width='54.0' height='300.0' rx='3' fill='#059669'/>
+<text x='817.0' y='84.0' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#102A43' text-anchor='middle' font-weight='normal'>1.00</text>
+<text x='790.0' y='410.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#102A43' text-anchor='middle' font-weight='normal'>unsupported coverage</text>
+<rect x='70' y='460' width='12' height='12' fill='#2563EB'/>
+<text x='88.0' y='470.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#102A43' text-anchor='start' font-weight='normal'>rejected by L1+L2</text>
+<rect x='230' y='460' width='12' height='12' fill='#059669'/>
+<text x='248.0' y='470.0' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#102A43' text-anchor='start' font-weight='normal'>rejected by L1+L2+L3</text>
+</svg>

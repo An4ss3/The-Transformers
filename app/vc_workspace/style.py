@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 import streamlit as st
@@ -47,7 +48,8 @@ MARKER = {
     "SIMULATED": ("SIMULATED evidence", "violet"),
     "LIVE": ("Live Gemini inference (all calls succeeded)", "green"),
     "LIVE-PARTIAL": ("Live Gemini: some calls failed or images not analysed", "orange"),
-    "LIVE-DEGRADED": ("Live requested: no successful model call", "orange"),
+    "LIVE-DEGRADED": ("Live requested: required model inference failed", "orange"),
+    "LIVE-NOT-REQUIRED": ("Live requested: no model inference needed (no image)", "blue"),
 }
 RELATION_STYLE = {
     "SUPPORTS": (SUCCESS, "solid"),
@@ -86,3 +88,17 @@ def text(value: Any) -> str:
     if isinstance(value, list | tuple):
         return ", ".join(str(v) for v in value)
     return str(value)
+
+
+_MD_SPECIAL = re.compile(r"([\\`*_{}\[\]()#+\-.!|<>~$:])")
+
+
+def md(value: Any) -> str:
+    """Escape untrusted or data-derived text before it reaches a Markdown element.
+
+    Claim descriptions, document text, evidence statements and messages may contain
+    Markdown (images that a browser would fetch, links), Streamlit directives (``:red[]``),
+    LaTeX (``$``) or HTML. Every special character is backslash-escaped so it is displayed
+    literally.
+    """
+    return _MD_SPECIAL.sub(r"\\\1", text(value))
